@@ -25,7 +25,7 @@ Most of the app looks and works the same as on an *iPhone*. These are the differ
 
 ### Not Available on *Android*
 
-* *Apple Watch*, *CarPlay*, the *Dynamic Island* and the app badge
+* *CarPlay*, the *Dynamic Island* and the app badge (the *Apple Watch* app has a *Wear OS* counterpart, see [*Wear OS* Watch](#wear-os-watch))
 * The calendar and contact-image features
 * *LF Hub*
 
@@ -232,6 +232,40 @@ The app is kept on the build page for 14 days. It is not shown under *Code* in y
 ### Updating *LoopFollow*
 
 When a new version is released, open the build page from step 4 and run **Build LoopFollow** again, then install it as in step 5. With the same key, the new version installs over the old one and keeps your settings. Your repository never builds anything by itself.
+
+## *Wear OS* Watch { #wear-os-watch }
+
+*LoopFollow* has a watch app for *Wear OS* 3 or newer (for example *Pixel Watch* and *Galaxy Watch* 4 or newer). It shows the same pages as the [*Apple Watch* app](../setup/apple-watch.md): glucose, graph, statistics and the info table, plus a complication for your watch face, and it can send the same remote commands. Read that page for how the pages and commands work; the differences on *Wear OS* are listed below.
+
+!!! warning "Not medical advice"
+    Remote commands from the watch can deliver insulin. Use them the same way you would from the phone, and follow the guidance of your diabetes care team.
+
+### Requirements
+
+* The watch is paired with the phone in the *Wear OS* app (or the *Galaxy Wearable* app).
+* The watch app and the phone app come from the **same build**, made with the same key. The watch only talks to a *LoopFollow* signed with the same key.
+* A screen lock (PIN or pattern) on the watch, if you want to send insulin from it.
+
+### Install the Watch App
+
+The build page has a second download, **⌚ LoopFollow for Wear OS**. There is no *Play Store* version, so the file is installed on the watch from a computer, or with a sideloading app on the phone. Both use the watch's developer settings:
+
+1. On the watch, open *Settings* > *System* > *About* (or *Software information*) and tap *Build number* 7 times to turn on the developer options.
+1. In *Settings* > *Developer options*, turn on *ADB debugging* and *Wireless debugging*. The watch and the computer (or phone) must be on the same Wi-Fi.
+1. Install the file:
+    * **From a computer** with *adb* ([Android platform tools](https://developer.android.com/tools/releases/platform-tools){: target="_blank" }): tap *Pair new device* under *Wireless debugging* on the watch, then run `adb pair <address shown> <code shown>`, `adb connect <address shown under Wireless debugging>` and `adb install loopfollow-watch-<version>.apk`.
+    * **With a sideloading app** on the phone: follow that app's steps to connect to the watch over *Wireless debugging*, then choose the downloaded watch file.
+1. Turn *ADB debugging* off again on the watch when you are done.
+
+Update the watch app each time you update *LoopFollow* on the phone, with the watch file from the same build.
+
+### Differences from the *Apple Watch* App
+
+* **Confirming insulin**: turn the crown (or the rotating bezel) one full turn in one direction; turning back takes the progress away, and a partial turn starts over after a 3-second pause. The watch must have a screen lock and be unlocked. When the watch can tell that it is on your wrist, the bolus is sent right after the turn; otherwise it asks for your watch PIN or pattern as well.
+* **Watches without a rotating crown or bezel** confirm insulin with a *Send* button followed by the watch PIN or pattern.
+* **Complications**: a short one (BG, with trend and minutes as a small title) and a long one (BG, trend, change and minutes). The watch face chooses the colors, so there is no graph, range color or strike-through for old readings; check the minutes.
+* **Turn off watch commands** in *Remote Settings* with *Allow Commands from the Watch*.
+* **Without the phone** the watch fetches and sends on its own as described on the *Apple Watch* page. *Android* has no *LF Hub*, so the watch always tries the phone first.
 
 <div id="lfab-msgs" hidden>
 <span data-lfab-msg="copied">Long code copied: paste it in the big "Secret" box, then tap "Add secret".</span>
