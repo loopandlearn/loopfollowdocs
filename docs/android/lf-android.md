@@ -74,14 +74,13 @@ Remote control of *Loop* and *Trio* works, with these differences:
 
 ### Other Differences
 
-* The *Nightscout* address must start with `https://`, as on the *iPhone*.
 * [Anonymous Telemetry](../privacy/lf-telemetry.md) works the same way, but the install identifier is a random number created by *LoopFollow*, and the device is reported as maker and model with the *Android* version. It is reset when the app is uninstalled.
 
 - - -
 
 ## Build *LoopFollow* for *Android*
 
-The steps below create your own private copy of the *LoopFollow* builder in *GitHub*, give it your signing key, build the app, and install it. It takes about 10 minutes the first time. Each later build is one button.
+The steps below create your own private copy of the *LoopFollow* builder in *GitHub*, give it your signing key, build the app, and install it. It takes about 10 minutes the first time. Each later build is [one button](#updating-loopfollow).
 
 You do **not** fork *LoopFollow*. The source code is downloaded from [loopandlearn/LoopFollowAndroid](https://github.com/loopandlearn/LoopFollowAndroid){: target="_blank" } at every build.
 
@@ -229,7 +228,7 @@ The app is signed with your own key. **Always use the same key.** *Android* only
 
 The app is kept on the build page for 14 days. It is not shown under *Code* in your repository.
 
-### Updating *LoopFollow*
+### Updating *LoopFollow* { #updating-loopfollow }
 
 When a new version is released, open the build page from step 4 and run **Build LoopFollow** again, then install it as in step 5. With the same key, the new version installs over the old one and keeps your settings. Your repository never builds anything by itself.
 
@@ -265,7 +264,7 @@ Update the watch app each time you update *LoopFollow* on the phone, with the wa
 * **Watches without a rotating crown or bezel** confirm insulin with a *Send* button followed by the watch PIN or pattern.
 * **Complications**: a short one (BG, with trend and minutes as a small title) and a long one (BG, trend, change and minutes). The watch face chooses the colors, so there is no graph, range color or strike-through for old readings; check the minutes.
 * **Turn off watch commands** in *Remote Settings* with *Allow Commands from the Watch*.
-* **Without the phone** the watch fetches and sends on its own as described on the *Apple Watch* page. *Android* has no *LF Hub*, so the watch always tries the phone first.
+* **Without the phone** the watch fetches and sends on its own as described on the [*Apple Watch* page](../setup/apple-watch.md). *Android* has no *LF Hub*, so the watch always tries the phone first.
 
 <div id="lfab-msgs" hidden>
 <span data-lfab-msg="copied">Long code copied: paste it in the big "Secret" box, then tap "Add secret".</span>
