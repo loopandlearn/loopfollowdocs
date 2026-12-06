@@ -63,8 +63,8 @@ Example messages are highlighted by red rectangles in the composite below for re
 The Meal screen sends remote carbs to *Loop*:
 
 * **Carbs Amount** — up to the **Max Carbs** guardrail set in Remote Settings.
-* **Time** — defaults to now; the − / + buttons move it in 5-minute steps, or tap the time to pick it directly. Entries can be backdated up to 12 hours or set up to 1 hour into the future.
-* **Food Type** — the emoji shortcuts also set the absorption time: 🍭 30 minutes, 🌮 3 hours, 🍕 5 hours. The plate opens a custom picker; absorption time can be set between 0.5 and 8 hours.
+* **Time** — defaults to now; the − / + buttons move it in 5-minute steps, or tap the time to pick it directly. Entries can be backdated up to 12 hours or set up to 1 hour into the future (see [Meal Settings](#meal-settings) to allow more).
+* **Food Type** — the emoji shortcuts also set the absorption time: 🍭 30 minutes (adjustable in [Meal Settings](#meal-settings)), 🌮 3 hours, 🍕 5 hours. The plate opens a custom picker; absorption time can be set between 0.5 and 8 hours.
 * **Security** — the current one-time password (OTP) is displayed with its remaining lifetime. Codes rotate every 30 seconds, and each code can authorize only **one** command — after sending, the Send button stays disabled until the next code is issued.
 
 Tapping **Send Carbs** shows a confirmation of the entry before anything is sent.
@@ -91,7 +91,7 @@ Tap the entry to open its details; with the proper configuration, the **Remote a
 | ![Edit Carbs screen](img/lf-lrc-carb-edit.png){width="300"} | ![delete carbs confirmation](img/lf-lrc-carb-delete.png){width="300"} |
 |:--:|:--:|
 
-Carb entries can be edited or deleted from 23 hours after their time to 1 hour before it, so an entry set up to 1 hour into the future can be changed as well.
+Carb entries can be edited or deleted from 23 hours after their time to 1 hour before it, so an entry set up to 1 hour into the future can be changed as well. When **Max Future Carbs** in [Meal Settings](#meal-settings) is longer, the same limit applies to editing.
 
 #### remote-carb-edit Customization
 
@@ -319,6 +319,25 @@ These guardrails are for sending remote commands with *LoopFollow*. There are se
         * The *Loop* phone rejects the request because it exceeds the guardrail
         * A gray dot shows up on the *LoopFollow* screen, tapping it shows the message "Exceeds Maximum allowed bolus in settings"
 
+
+### Meal Settings
+
+!!! info "Available in *LoopFollow* 9.0 and newer"
+
+The Meal Settings section in the *LoopFollow* Settings, Remote screen has two settings for [Remote Meal](#remote-meal). Change them only when the *Loop* app is built with the matching customization.
+
+![Loop meal settings in Remote Settings](img/lf-lrc-meal-settings.png){width="400"}
+{align=center}
+
+| Name | Description |
+|:--|:--|
+| 🍭 Absorption Time | The absorption time set by the 🍭 button. 30 min by default, which matches *Loop*. Choose 2 hr if *Loop* is built with the [2hlollipop Customization](https://www.loopandlearn.org/custom-code/#2hlollipop). |
+| Max Future Carbs | How far into the future carbs can be entered or moved when editing. 1 hr by default, up to 4 hr. Choose 4 hr if *Loop* is built with the [future_carbs_4h Customization](https://www.loopandlearn.org/custom-code/#future-carbs). |
+
+!!! warning "Match the *Loop* app"
+    *Loop* without the future_carbs_4h customization refuses carbs more than 1 hour into the future, even when *LoopFollow* allows them.
+
+Both settings are included when you [export remote settings](../setup/lf-setup.md#export-settings){: target="_blank" }. The watch app keeps 30 minutes for 🍭.
 
 ### Credentials to Enable Loop Remote Control
 
