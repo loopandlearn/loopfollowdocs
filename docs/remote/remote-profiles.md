@@ -83,6 +83,8 @@ Open the *Loop* or *Trio* remote screen and tap **Profiles**.
 | ![list of profiles](img/lf-profiles-list.png){width="300"} | ![scheduled switches under the profile list](img/lf-profiles-scheduled.png){width="300"} |
 
 * **Profiles** lists every profile. The one in use is marked **Active**.
+    * A profile marked **Outside Limits** in orange no longer fits the limits *Loop* or *Trio* shared. See [Profiles outside the limits](#profiles-outside-the-limits).
+    * After you send a switch, the profile shows *Sent, waiting for Loop* (or *Trio*) until the reply arrives. A refused switch shows *Not activated*, and one without a reply *No reply from Loop* (or *Trio*), until you open the profile and read the result.
 * Below the list is the time *Loop* or *Trio* last uploaded the profiles to *Nightscout*. *LoopFollow* shows what was uploaded, so a change made on the looper's phone a moment ago may not be visible yet.
 * **Scheduled Switches** shows the weekly starts. See [Scheduled switches](#scheduled-switches).
 * **New Profile** creates a profile. See [Create a profile](#create-a-profile).
@@ -96,6 +98,21 @@ Tap a profile to see its correction range (or glucose target), carb ratios, basa
 If the profile would give more insulin than the active profile at some time of day, a red **More insulin than "..."** box lists where: for example higher basal rates, lower carb ratios, lower insulin sensitivities or a lower correction range, and the basal total per day.
 
 **Edit** (top right) opens the editor. **Rename Profile** and **Delete Profile** are at the bottom. **Activate Profile** is the large button.
+
+### Profiles outside the limits
+
+A profile saved earlier can stop fitting the limits *Loop* or *Trio* uploads, for example when the maximum basal rate is lowered or a pump with other basal rate steps is connected. *Loop* and *Trio* refuse to activate such a profile.
+
+| Marked in the list | What is outside the limits |
+|:--:|:--:|
+| ![a profile marked Outside Limits in the list](img/lf-profiles-outside-limits.png){width="300"} | ![a profile that Loop would refuse to activate](img/lf-profiles-outside-limits-preview.png){width="300"} |
+
+* The profile list marks it **Outside Limits**, and the profile screen says that the app would refuse to activate it and lists what is outside the limits.
+* If it is the **active** profile, it stays active. Once another profile is activated, it can't be activated again until it is edited.
+* To fix it, edit the profile. Only the settings you change are checked against the limits, so you can correct one setting at a time. In the editor, values that are outside the limits are shown in red with *Outside what is allowed now*.
+* If settings you did not change are still outside the limits, the review says so: the save works, but the profile can't be activated until those are changed too.
+
+Profiles are only marked when *Loop* or *Trio* has uploaded usable limits in the same glucose unit as the profile.
 
 - - -
 
@@ -254,7 +271,7 @@ Only one profile command can be pending at a time. While *LoopFollow* waits, the
 * The profile no longer exists: it was renamed or deleted on the phone.
 * A profile with the same name already exists: choose another name.
 * The active profile or the Default profile can't be deleted.
-* Values outside the limits, basal rates the pump doesn't support or above the maximum basal rate, or a correction range below *Loop*'s glucose safety limit.
+* Values outside the limits, basal rates the pump doesn't support or above the maximum basal rate, or a correction range below *Loop*'s glucose safety limit. A save is only checked in the settings it changes. An activation checks the whole profile, see [Profiles outside the limits](#profiles-outside-the-limits).
 * Insulin delivery is suspended. Activating a profile or changing the active profile writes basal rates to the pump, which is refused while delivery is suspended. Changes to profiles that are not active still work.
 * Pump errors. The app writes the basal rates to the pump before anything else changes, so if the pump can't be reached, the profile is not activated or saved.
 * Another profile change is in progress: wait and try again. This also happens while therapy settings are being saved on the looper's phone.
