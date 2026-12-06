@@ -17,7 +17,7 @@ Open the watch app once while the *iPhone* is nearby, so it can receive what it 
 
 ## Using the Watch App
 
-Turn the Digital Crown, or swipe up and down, to move between the pages: Glucose, Graph, Statistics and Info.
+Turn the Digital Crown, or swipe up and down, to move between the pages: Glucose, Graph, Snooze, Statistics and Info.
 
 ### Glucose
 
@@ -37,7 +37,7 @@ Turn the Digital Crown, or swipe up and down, to move between the pages: Glucose
 * A graph of the last two hours
 * Buttons for remote commands at the bottom, see [Remote Commands](#remote-commands)
 
-When an alarm is sounding on the *iPhone*, its name is shown at the top of the page. Tap it to snooze the alarm on the *iPhone*. The watch app has no alarms of its own.
+When an alarm is sounding on the *iPhone*, its name is shown at the top of the page. Tap it to snooze the alarm on the *iPhone*. The watch app has no alarms of its own. To snooze alarms before they sound, use the [Snooze](#snooze) page.
 
 When you lower your wrist and the screen dims, only the glucose value and the minutes since the reading stay on the screen.
 
@@ -51,6 +51,23 @@ The graph shows readings, boluses (blue triangles), carbs (orange dots), the hig
 
 * Tap the button in the top corner to switch between 1, 3, 6, 12 and 24 hours. The graph starts at 3 hours.
 * Tap the graph to look back in time. The graph opens on a screen of its own, where the Digital Crown moves the marker back in 5-minute steps, up to 24 hours. Below the graph you see the time at the marker, the glucose with a dot in its range color, and any carbs and bolus at that time, followed by the override that was running then. Tap the graph or go back to return.
+
+### Snooze
+
+| Alarms active | Snoozed | Snooze options |
+|:--:|:--:|:--:|
+| ![LoopFollow watch snooze page with alarms active](img/watch-snooze.png){width="200"} | ![LoopFollow watch snooze page while snoozed](img/watch-snooze-snoozed.png){width="200"} | ![LoopFollow watch snooze options](img/watch-snooze-options.png){width="200"} |
+
+The Snooze page does the same as [Snooze All Alarms](lf-features.md#snooze-all-alarms) on the *iPhone*: it silences every alarm until the time you choose, also alarms that have not sounded yet. The page shows *Alarms active*, or the time left and *Snoozed until* with the end time.
+
+Tap the bell to choose:
+
+* **End Snooze** (when snoozed) turns the alarms back on
+* **+ 30 minutes** (when snoozed) extends the snooze
+* **30 minutes**, **1 hour**, **2 hours** or **4 hours**
+* **Until a time…** picks the end time with the Digital Crown or − / +, in quarter hours, up to 24 hours ahead
+
+The snooze is set on the *iPhone*, so the watch must be able to reach it. When the watch is fetching the data itself, the page shows *Snoozing needs the iPhone* in orange.
 
 ### Statistics
 
