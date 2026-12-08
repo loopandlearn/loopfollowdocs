@@ -377,6 +377,8 @@ These items can be chosen for display on the Home screen. A Nightscout Site is r
     * You can drag the rows up and down to suit your preferred order
     * Tap a row to open its detail, where you set its visibility and, for supported rows, [color thresholds](#color-thresholds)
 
+When the Information Table has more rows than fit next to the glucose display, swipe up and down on the table to see the rest. It scrolls row by row: it stops with a whole row at the top, and a row that only partly fits is hidden until you scroll.
+
 | Name | Description | `Loop` / `Trio` / Both |
 |:--|:--|:-:|
 | IOB | Active Insulin, also known as Insulin on Board | Both |
