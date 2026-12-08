@@ -276,6 +276,7 @@ These settings are accessed through the General row in the Settings screen.
 | Display App Badge | When enabled<br>- current glucose is displayed with app icon<br>- select a Background Refresh option or badge will be stale. | 
 | Persistent Notification | Typically disabled<br> When enabled, glucose is reported with every update |
 | Appearance | Choose Light, Dark or System for appearance |
+| App Icon | Choose the Home Screen icon: Classic, Pink, Lavender, Mint, Midnight, Spring, Summer, Autumn or Winter<br>Each icon follows the Home Screen's light, dark or tinted style<br>The Apple Watch app keeps the classic icon<br>See [App Icon](#app-icon) |
 | Display Small Graph | When enabled, a full history graph is displayed under the main plot. The history is determined by the Number of Days Back chosen in the Graph screen. Tap the small graph to move the main graph to that point in time; drag your finger across it to scrub the main graph in real time |
 | Color BG Text | When enabled, use colors to highlight low, in-range and high values |
 | Keep Screen Active | When enabled, override the auto-lock setting<br>This works whether the phone is plugged in or not, so be sure to lock screen manually|
@@ -287,6 +288,20 @@ These settings are accessed through the General row in the Settings screen.
 | Statistics: Stats Period | Shown when Display Stats is enabled. Options are<br>- Last 24 Hours<br>- Today (since midnight): midnight in your time zone, or in the Time Zone Override when it is on<br>The [Apple Watch](apple-watch.md#statistics) statistics use the same period |
 | Time Zone Override | When enabled, another row is displayed<br>Select the time zone for the T1D who is being followed |
 | Speak BG | When enabled, glucose is spoken aloud in selected language<br>Options are available to limit this but see also Persistent Notification |
+
+#### App Icon
+
+To change the icon on the Home Screen:
+
+1. Tap the [Menu](#menu-screen) icon, then **Settings**
+2. Tap **General**
+3. Under Display, tap **App Icon**
+4. Tap the icon you want
+
+The icon on the Home Screen changes right away, and iOS shows a short confirmation.
+
+![App Icon settings](img/lf-app-icon.png){width="300"}
+{align=center}
 
 
 ### Graph
