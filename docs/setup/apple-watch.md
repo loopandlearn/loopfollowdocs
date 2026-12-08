@@ -83,7 +83,7 @@ When the watch is fetching on its own, an orange line shows the time of the *iPh
 ![LoopFollow watch info page](img/watch-info.png){width="200"}
 {align="center"}
 
-The *iPhone* info table: the same rows, in the same order, with the same colors as set up in *Info Display* on the *iPhone*.
+The *iPhone* info table: the same rows, in the same order, with the same colors as set up in *Info Display* on the *iPhone*. This includes the [Ins. Activity](lf-setup.md#insulin-activity) row (*LoopFollow* 9.0 and newer) when it is shown on the *iPhone*.
 
 ## Complications
 

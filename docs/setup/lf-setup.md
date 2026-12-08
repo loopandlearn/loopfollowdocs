@@ -358,6 +358,7 @@ Like IOB, insulin activity is shown relative to your scheduled basal rate. Zero 
 
 * *Trio* uploads insulin activity to *Nightscout*.
 * *Loop* does not, so *LoopFollow* computes it from the boluses and temp basals in *Nightscout* with the **Insulin Model** you choose. Choose the same model that is selected in *Loop*. This needs [Download Treatments](#advanced-settings) to be enabled; with it off, the Insulin Activity graph, the Ins. Activity row and the forecast stay empty for *Loop*.
+    * For *Loop*, the oldest 6 hours 10 minutes of the [Show Days Back](#graph) period stay empty (5 hours 10 minutes with Afrezza). Insulin given before that period may still be acting then, and *LoopFollow* has not downloaded it.
 
 The IOB and Insulin Activity graphs also show a dashed forecast, out to **Hours of Prediction**. It shows where IOB and insulin activity are heading if no more insulin is given, counting the insulin already delivered and the temp basal that is running until it ends. *LoopFollow* computes the forecast for *Loop*. For *Trio* it is shown when *Trio* uploads it to *Nightscout*; versions that do not upload it show no forecast.
 
