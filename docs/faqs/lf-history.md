@@ -2,10 +2,42 @@
 
 ## New Feature Highlights
 
+### Version 9.0.0
+
+!!! important "Browser Builders: one-time update"
+    LF Hub adds one identifier. Before your first build of v9.0.0, run `Add Identifiers`, add the LoopFollow App Group to the `LoopFollow Notification Service` identifier and run `Create Certificates`, as described in [Update to LoopFollow v9](../build/lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }. Until then, the automatic build fails with `The LoopFollow Notification Service identifier is not set up yet`.
+
+!!! tip ""
+    New with *LoopFollow* v9.0.0:
+
+    * [LF Hub](../hub/lf-hub-overview.md){: target="_blank" }: a service that runs online sends the alarms, badge, Live Activity and Speak BG to every phone in the family, so *LoopFollow* does not have to stay running (needs iOS 26 or newer and a hub)
+    * [Remote Profiles](../remote/remote-profiles.md){: target="_blank" }: create, edit, rename, delete and activate *Loop* and *Trio* profiles, and change their scheduled switches
+        * Profiles that no longer fit the limits from *Loop* or *Trio* are marked [Outside Limits](../remote/remote-profiles.md#profiles-outside-the-limits){: target="_blank" }
+        * A sent profile switch shows as waiting in the profile list
+    * [Insulin activity graph and IOB forecast](../setup/lf-setup.md#insulin-activity){: target="_blank" }, with an Ins. Activity row for the Home screen
+    * A [Snooze page](../setup/apple-watch.md#snooze){: target="_blank" } in the Apple Watch app snoozes all alarms ahead of time
+    * [App Icon](../setup/lf-setup.md#app-icon){: target="_blank" }: choose one of 9 Home Screen icons
+    * *Loop* [Meal Settings](../remote/remote-control-loop.md#meal-settings){: target="_blank" }: the 🍭 absorption time and how far ahead carbs can be entered
+    * *Trio* remote meals: **Adjust meal time** replaces Schedule for later, so a meal can be entered earlier or later than now
+    * Anonymous [usage stats](../privacy/lf-telemetry.md){: target="_blank" } are on by default; turn them off in Settings → General Settings → Diagnostics
+    * The running temp basal is shown in the info table while scrubbing the main graph
+    * The info table scrolls row by row and hides rows that only partly fit
+    * A glucose value exactly on the low or high range line shows in range, and alarm thresholds are compared at the displayed precision
+    * Not Looping for *Trio* follows the last enacted determination and also counts temp basal and SMB treatments
+    * The DASH heartbeat is expected every 5 minutes
+    * The Live Activity restarts when iOS removes it after an app update
+    * Smaller log files, kept out of backups
+    * Fixes:
+        * Other audio is no longer ducked after an alarm
+        * A zero-duration temp basal is treated as ended at its start
+        * Night ends at day start when night starts after midnight
+        * The Remote screens stay open while data reloads when Remote is a tab
+        * Sensor and pump change reminders are shown in hours during onboarding
+
 ### Version 8.0.0
 
 !!! important "Browser Builders: one-time update"
-    The Apple Watch app adds 2 identifiers. Before your first build of v8.0.0, run `Add Identifiers` and add the LoopFollow App Group to the `LoopFollow Watch App` and `LoopFollow Watch Complications` identifiers, as described in [Update to LoopFollow v8](../build/lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" }. Until then, the automatic build fails with `The Apple Watch app identifiers are not set up yet`.
+    The Apple Watch app adds two identifiers. Before your first build of v8.0.0, run `Add Identifiers` and add the LoopFollow App Group to the `LoopFollow Watch App` and `LoopFollow Watch Complications` identifiers, as described in [Update to LoopFollow v8](../build/lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" }. Until then, the automatic build fails with `The Apple Watch app identifiers are not set up yet`.
 
 !!! tip ""
     New with *LoopFollow* v8.0.0:
@@ -121,7 +153,8 @@ The feature history is summarized below in reverse chronological order.
 
 | *LoopFollow* Version | Feature Added |
 |:--|:--|
-| 8.0 | Apple Watch app with complications and remote commands - Browser Builders must add the LoopFollow App Group to 2 new identifiers<br>see [Browser Build: Update to LoopFollow v8](../build/lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" }; remote edit or delete of meals and carbs |
+| 9.0 | LF Hub - Browser Builders must add the LoopFollow App Group to one new identifier<br>see [Browser Build: Update to LoopFollow v9](../build/lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }; remote create, edit and delete of *Loop* and *Trio* profiles; insulin activity graph |
+| 8.0 | Apple Watch app with complications and remote commands - Browser Builders must add the LoopFollow App Group to two new identifiers<br>see [Browser Build: Update to LoopFollow v8](../build/lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" }; remote edit or delete of meals and carbs |
 | 7.1 | "This Time" guide lines on previous days; Shortcuts actions for spoken BG; override duration for *Loop* remote overrides |
 | 7.0 | Requires iOS 18 or newer; first-run onboarding guide; graphs rebuilt on native Swift Charts |
 | 6.2 | WebSocket for near real-time *Nightscout* updates; Quick Pick remote buttons; Run Diagnostics for remote setup |
@@ -148,11 +181,19 @@ This section consolidates version requirements for *LoopFollow* to work with *Lo
 
 It also lists updates to the method for using Browser Build.
 
+### *LoopFollow* Version 9.0 and newer
+
+With the addition of LF Hub to *LoopFollow*, the build directions for browser build were updated.
+
+* If you use Browser Build, your automatic build will fail until you run `Add Identifiers` again, add the `LoopFollow App Group` to the new `LoopFollow Notification Service` identifier and run `Create Certificates`.
+* Instructions start here: [Update to LoopFollow v9](../build/lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
+* The *iPhone* app still requires iOS 18 or newer. [LF Hub](../hub/lf-hub-overview.md){: target="_blank" } requires iOS 26 or newer on every phone that uses it.
+
 ### *LoopFollow* Version 8.0 and newer
 
 With the addition of the Apple Watch app to *LoopFollow*, the build directions for browser build were updated.
 
-* If you use Browser Build, your automatic build will fail until you run `Add Identifiers` again and add the `LoopFollow App Group` to the 2 new identifiers: `LoopFollow Watch App` and `LoopFollow Watch Complications`.
+* If you use Browser Build, your automatic build will fail until you run `Add Identifiers` again and add the `LoopFollow App Group` to the two new identifiers: `LoopFollow Watch App` and `LoopFollow Watch Complications`.
 * Instructions start here: [Update to LoopFollow v8](../build/lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" }
 * The Apple Watch app requires watchOS 10 or newer. The *iPhone* app still requires iOS 18 or newer.
 
