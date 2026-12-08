@@ -63,7 +63,7 @@ Example messages are highlighted by red rectangles in the composite below for re
 The Meal screen sends remote carbs to *Loop*:
 
 * **Carbs Amount** — up to the **Max Carbs** guardrail set in Remote Settings.
-* **Time** — defaults to now; the − / + buttons move it in 5-minute steps, or tap the time to pick it directly. Entries can be backdated up to 12 hours or set up to 1 hour into the future (see [Meal Settings](#meal-settings) to allow more).
+* **Time** — defaults to now; the − / + buttons move it in 5-minute steps, or tap the time to pick it directly. Entries can be backdated up to 12 hours or set up to 1 hour into the future (the default; see [Meal Settings](#meal-settings) to allow up to 4 hours).
 * **Food Type** — the emoji shortcuts also set the absorption time: 🍭 30 minutes (adjustable in [Meal Settings](#meal-settings)), 🌮 3 hours, 🍕 5 hours. The plate opens a custom picker; absorption time can be set between 0.5 and 8 hours.
 * **Security** — the current one-time password (OTP) is displayed with its remaining lifetime. Codes rotate every 30 seconds, and each code can authorize only **one** command — after sending, the Send button stays disabled until the next code is issued.
 
