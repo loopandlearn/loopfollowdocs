@@ -719,6 +719,8 @@ After you tap **Share**, the description is saved to a small notice file (with t
 
 The log files are named `LoopFollow YYYY-MM-DD`.
 
+*LoopFollow* (9.0 and newer) keeps only today's and yesterday's log files. Older files are removed when the day changes, and the log files are kept out of iCloud and device backups.
+
 - - -
 
 ## Build Information
