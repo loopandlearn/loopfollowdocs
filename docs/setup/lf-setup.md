@@ -461,6 +461,8 @@ Selects the Low and High thresholds that define your target interval. The percen
 
 When `Custom Range` is selected, the list stays open and shows two extra rows — **Low** and **High** — entered in the glucose unit you chose above. These same Low and High values also drive the Low and High BG lines drawn on the main graph.
 
+A reading exactly on the Low or High line counts as in range and is shown in green, the same as in Time in Range. *LoopFollow* (9.0 and newer) compares the reading and the lines at the precision shown: whole numbers in mg/dL, one decimal in mmol/L. Readings that show the same number always get the same color, on the Home screen and graph, the Live Activity, the watch and in the statistics.
+
 #### Glycemic Metrics
 
 A long-term estimate of average glycemia, computed from the average glucose for the displayed period.

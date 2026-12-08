@@ -85,12 +85,16 @@ The table below lists every alarm type available in *LoopFollow*, organized by g
 
 | Alarm | Description |
 |:--|:--|
-| Low BG Alert | Alerts when BG goes below a limit, now or in the [forecast](#predictive-low-alert) |
-| High BG Alert | Alerts when BG rises above a limit |
+| Low BG Alert | Alerts when BG is at or below a limit, now or in the [forecast](#predictive-low-alert) |
+| High BG Alert | Alerts when BG is at or above a limit |
 | Fast Drop Alert | Rapid downward BG trend |
 | Fast Rise Alert | Rapid upward BG trend |
 | Missed Reading Alert | No CGM data for a configurable number of minutes |
 | Temporary Alert | One-time BG limit alert (above and/or below) |
+
+With *LoopFollow* 9.0 and newer, the BG alarms compare the reading and the limit at the precision shown: whole numbers in mg/dL, one decimal in mmol/L. A Low limit of 3.9 mmol/L fires for every reading that shows 3.9, so an alarm agrees with the number on screen. Fast Drop and Fast Rise round the change the same way, and so does [Speak BG](lf-setup.md#general).
+
+A reading exactly on an alarm limit alarms, while a reading exactly on a range line is shown in range. If your Low alarm and the Low range line use the same value, a reading on that value is green and still alarms.
 
 #### Insulin / Food
 
