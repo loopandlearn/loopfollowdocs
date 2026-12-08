@@ -547,6 +547,11 @@ Export Nightscout Settings, Export Dexcom Share Settings, Export Remote Settings
 
 > Export APNS Settings requires a valid APNS Key ID and APNS Key to be configured first. It transfers only the APNS credentials, so a caregiver setting up a second device can reuse the same key without re-entering it. Importing APNS settings overwrites the existing APNS Key ID and APNS Key on the receiving phone.
 
+> An APN key only works for apps of the Apple Developer account (team) it belongs to. With *LoopFollow* 9.0 and newer:
+>
+> * An APNS settings export carries its team. A *LoopFollow* built with another Apple Developer account refuses it with "The APNS settings … belong to a LoopFollow built with another Apple Developer account".
+> * When the looping app is built with another Apple Developer account than *LoopFollow*, Export Remote Settings also carries *LoopFollow*'s own key, so a phone with a *LoopFollow* from the same build gets it. That key never replaces a key the receiving phone already has.
+
 Export Alarm Settings will let you select up to 5 alarms at a time to export. If you re-enter the export screen after a successful export, it will mark the exported alarms so that you can export more alarms if needed
 
 ![Alarm Export](img/alarms-export-first.png){width="300"}
@@ -577,13 +582,15 @@ Features which need APN:
 * Remote Control
 * [LF Hub](../hub/lf-hub-overview.md){: target="_blank" } (on the phone that sets up the hub)
 
+A phone that joined *LF Hub* with an invite gets the *Live Activity* and alarms through the key an admin shares, and its APN settings show *Shared by LF Hub*. Remote control still needs a key entered on that phone.
+
 Details about creating APN credentials are found in the [Remote Control Overview](../remote/remote-control-overview.md#apple-push-notifications-system-apns){: target="_blank" }
 
 ### Live Activity
 
 The Live Activity feature for *LoopFollow* has the following requirements or it will not update reliably and should not be used.
 
-* **APN Credentials** must be entered
+* **APN Credentials** must be entered, or, on a phone that joined [LF Hub](../hub/lf-hub-overview.md){: target="_blank" } with an invite, shared by the hub
 * **Background Refresh** must be enabled
     * Caregivers use Silent Tune or a Bluetooth heartbeat to keep the app alive in the background, or [LF Hub](../hub/lf-hub-overview.md){: target="_blank" }, which keeps the Live Activity up to date while *LoopFollow* is closed
     * If background refresh is not working, the app notifies the user and they should assume Live Activity is also not refreshing
