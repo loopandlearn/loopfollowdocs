@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Documentation of LoopFollow, a companion for Loop and Trio AID systems for iOS." name="description"/>
+<meta content="Loop and Learn" name="author"/>
+<link href="https://loopfollowdocs.org/android/lf-android/" rel="canonical"/>
+<link href="../../build/lf-browser-build/" rel="prev"/>
+<link href="../../privacy/lf-telemetry/" rel="next"/>
+<link href="../../assets/images/favicon.ico" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
+<title>LoopFollow for Android - LoopFollowDocs</title>
+<link href="../../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../assets/stylesheets/primary_color.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/extra.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="light-blue" data-md-color-primary="medium-blue" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#loopfollow-for-android">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+</div>
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="LoopFollowDocs" class="md-header__button md-logo" data-md-component="logo" href="../.." title="LoopFollowDocs">
+<img alt="logo" src="../../assets/images/loopfollow-logo.png"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            LoopFollowDocs
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              LoopFollow for Android
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="light-blue" data-md-color-media="(prefers-color-scheme)" data-md-color-primary="medium-blue" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</label>
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="light-blue" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="medium-blue" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_2" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</label>
+<input aria-label="Switch to auto (use System Preferences)" class="md-option" data-md-color-accent="light-blue" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="medium-blue" data-md-color-scheme="slate" id="__palette_2" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to auto (use System Preferences)">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<a aria-label="Share" class="md-search__icon md-icon" data-clipboard="" data-clipboard-text="" data-md-component="search-share" href="javascript:void(0)" tabindex="-1" title="Share">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"></path></svg>
+</a>
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/loopandlearn/loopfollowdocs/" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</div>
+<div class="md-source__repository">
+    loopandlearn/loopfollowdocs
+  </div>
+</a>
+</div>
+</nav>
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../..">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../setup/lf-setup/">
+          
+  
+  
+    
+  
+  Setup and Features
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../remote/remote-control-overview/">
+          
+  
+  
+    
+  
+  Remote Control
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../build/build-options/">
+          
+  
+  
+    
+  
+  Build
+
+        </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="./">
+          
+  
+  
+    
+  
+  Android
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../privacy/lf-telemetry/">
+          
+  
+  
+    
+  
+  Privacy
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../hub/lf-hub-overview/">
+          
+  
+  
+    
+  
+  LF Hub
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../faqs/lf-faqs/">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../translate/">
+          
+  
+  
+    
+  
+  Translate
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="LoopFollowDocs" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="LoopFollowDocs">
+<img alt="logo" src="../../assets/images/loopfollow-logo.png"/>
+</a>
+    LoopFollowDocs
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/loopandlearn/loopfollowdocs/" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</div>
+<div class="md-source__repository">
+    loopandlearn/loopfollowdocs
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+<a class="md-nav__link" href="../../setup/lf-setup/">
+<span class="md-ellipsis">
+    
+  
+    Setup and Features
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+<a class="md-nav__link" href="../../remote/remote-control-overview/">
+<span class="md-ellipsis">
+    
+  
+    Remote Control
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+<a class="md-nav__link" href="../../build/build-options/">
+<span class="md-ellipsis">
+    
+  
+    Build
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Android
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Android
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    LoopFollow for Android
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    LoopFollow for Android
+  
+
+    
+  </span>
+</a>
+<nav aria-label="On this Page" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      On this Page
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#loopfollow-for-android">
+<span class="md-ellipsis">
+      
+        LoopFollow for Android
+      
+    </span>
+</a>
+<nav aria-label="LoopFollow for Android" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#requirements">
+<span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-is-different-from-the-iphone-app">
+<span class="md-ellipsis">
+      
+        What is Different from the iPhone App
+      
+    </span>
+</a>
+<nav aria-label="What is Different from the iPhone App" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#not-available-on-android">
+<span class="md-ellipsis">
+      
+        Not Available on Android
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#persistent-glucose-notification">
+<span class="md-ellipsis">
+      
+        Persistent Glucose Notification
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#widget-and-screensaver">
+<span class="md-ellipsis">
+      
+        Widget and Screensaver
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#keeping-loopfollow-running">
+<span class="md-ellipsis">
+      
+        Keeping LoopFollow Running
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#alarms">
+<span class="md-ellipsis">
+      
+        Alarms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#remote-control">
+<span class="md-ellipsis">
+      
+        Remote Control
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#your-settings-and-passwords">
+<span class="md-ellipsis">
+      
+        Your Settings and Passwords
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#other-differences">
+<span class="md-ellipsis">
+      
+        Other Differences
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#build-loopfollow-for-android">
+<span class="md-ellipsis">
+      
+        Build LoopFollow for Android
+      
+    </span>
+</a>
+<nav aria-label="Build LoopFollow for Android" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#build-step-1">
+<span class="md-ellipsis">
+      
+        Step 1 – Create Your Private Build Repository
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#build-step-2">
+<span class="md-ellipsis">
+      
+        Step 2 – Your Signing Key
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#build-step-3">
+<span class="md-ellipsis">
+      
+        Step 3 – Give the Key to Your Repository
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#build-step-4">
+<span class="md-ellipsis">
+      
+        Step 4 – Build the App
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#build-step-5">
+<span class="md-ellipsis">
+      
+        Step 5 – Install on Your Phone
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#updating-loopfollow">
+<span class="md-ellipsis">
+      
+        Updating LoopFollow
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#wear-os-watch">
+<span class="md-ellipsis">
+      
+        Wear OS Watch
+      
+    </span>
+</a>
+<nav aria-label="Wear OS Watch" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#requirements_1">
+<span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#install-the-watch-app">
+<span class="md-ellipsis">
+      
+        Install the Watch App
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#differences-from-the-apple-watch-app">
+<span class="md-ellipsis">
+      
+        Differences from the Apple Watch App
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+<a class="md-nav__link" href="../../privacy/lf-telemetry/">
+<span class="md-ellipsis">
+    
+  
+    Privacy
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+<a class="md-nav__link" href="../../hub/lf-hub-overview/">
+<span class="md-ellipsis">
+    
+  
+    LF Hub
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+<a class="md-nav__link" href="../../faqs/lf-faqs/">
+<span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+<a class="md-nav__link" href="../../translate/">
+<span class="md-ellipsis">
+    
+  
+    Translate
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="On this Page" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      On this Page
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#loopfollow-for-android">
+<span class="md-ellipsis">
+      
+        LoopFollow for Android
+      
+    </span>
+</a>
+<nav aria-label="LoopFollow for Android" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#requirements">
+<span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-is-different-from-the-iphone-app">
+<span class="md-ellipsis">
+      
+        What is Different from the iPhone App
+      
+    </span>
+</a>
+<nav aria-label="What is Different from the iPhone App" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#not-available-on-android">
+<span class="md-ellipsis">
+      
+        Not Available on Android
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#persistent-glucose-notification">
+<span class="md-ellipsis">
+      
+        Persistent Glucose Notification
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#widget-and-screensaver">
+<span class="md-ellipsis">
+      
+        Widget and Screensaver
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#keeping-loopfollow-running">
+<span class="md-ellipsis">
+      
+        Keeping LoopFollow Running
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#alarms">
+<span class="md-ellipsis">
+      
+        Alarms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#remote-control">
+<span class="md-ellipsis">
+      
+        Remote Control
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#your-settings-and-passwords">
+<span class="md-ellipsis">
+      
+        Your Settings and Passwords
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#other-differences">
+<span class="md-ellipsis">
+      
+        Other Differences
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#build-loopfollow-for-android">
+<span class="md-ellipsis">
+      
+        Build LoopFollow for Android
+      
+    </span>
+</a>
+<nav aria-label="Build LoopFollow for Android" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#build-step-1">
+<span class="md-ellipsis">
+      
+        Step 1 – Create Your Private Build Repository
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#build-step-2">
+<span class="md-ellipsis">
+      
+        Step 2 – Your Signing Key
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#build-step-3">
+<span class="md-ellipsis">
+      
+        Step 3 – Give the Key to Your Repository
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#build-step-4">
+<span class="md-ellipsis">
+      
+        Step 4 – Build the App
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#build-step-5">
+<span class="md-ellipsis">
+      
+        Step 5 – Install on Your Phone
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#updating-loopfollow">
+<span class="md-ellipsis">
+      
+        Updating LoopFollow
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#wear-os-watch">
+<span class="md-ellipsis">
+      
+        Wear OS Watch
+      
+    </span>
+</a>
+<nav aria-label="Wear OS Watch" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#requirements_1">
+<span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#install-the-watch-app">
+<span class="md-ellipsis">
+      
+        Install the Watch App
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#differences-from-the-apple-watch-app">
+<span class="md-ellipsis">
+      
+        Differences from the Apple Watch App
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<a class="md-content__button md-icon" href="https://github.com/loopandlearn/loopfollowdocs/edit/master/docs/android/lf-android.md" rel="edit" title="Edit this page">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
+</a>
+<h1>LoopFollow for Android</h1>
+<h2 id="loopfollow-for-android"><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> for <em>Android</em><a class="headerlink" href="#loopfollow-for-android" title="Link to this section for reference">¶</a></h2>
+<p><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> for <em>Android</em> is the <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> app for <em>Android</em> phones. It follows the <em><abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr></em> app feature by feature: the same home screen and graph, alarms, statistics, <abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr> and Dexcom Share data, remote control of <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> and <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>, and the same settings, including <abbr title="a machine-readable code consisting of an array of black and white squares">QR</abbr> codes for moving settings between phones.</p>
+<p>Like <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> for <em><abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr></em>, it is not in an app store. You build it yourself, for free, in your own <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em> account, and install it on your phone. This page explains how, and what is different from the <em>iPhone</em> version.</p>
+<div class="admonition warning">
+<p class="admonition-title">Not a medical device</p>
+<p><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> is a tool for following glucose and loop data. It is not a medical device.</p>
+<p><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> alarms are an extra layer, not your main alarm. A phone can delay or stop an app, lose its connection or run out of battery. Make sure other alarms are set up, for example in the <abbr title="continuous glucose monitor, wearable medical device that measures and reports glucose in interstitial fluid">CGM</abbr> app or the loop app.</p>
+</div>
+<h3 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Link to this section for reference">¶</a></h3>
+<ul>
+<li>An <em>Android</em> phone with <em>Android</em> 12 or newer</li>
+<li>A free <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em> account</li>
+<li>A web browser: <em>Chrome</em> on your phone or any browser on a computer</li>
+</ul>
+<p>You do not need an <em>Apple Developer</em> account, a computer or any program to build <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> for <em>Android</em>.</p>
+<hr/>
+<h2 id="what-is-different-from-the-iphone-app">What is Different from the <em>iPhone</em> App<a class="headerlink" href="#what-is-different-from-the-iphone-app" title="Link to this section for reference">¶</a></h2>
+<p>Most of the app looks and works the same as on an <em>iPhone</em>. These are the differences you will notice.</p>
+<h3 id="not-available-on-android">Not Available on <em>Android</em><a class="headerlink" href="#not-available-on-android" title="Link to this section for reference">¶</a></h3>
+<ul>
+<li><em>CarPlay</em>, the <em>Dynamic Island</em> and the app badge (the <em>Apple Watch</em> app has a <em>Wear OS</em> counterpart, see <a href="#wear-os-watch"><em>Wear OS</em> Watch</a>)</li>
+<li>The calendar and contact-image features</li>
+<li><em><abbr title="a service that runs online around the clock, watches one person's glucose data and sends alarms, the badge and the Live Activity to the family's phones">LF Hub</abbr></em></li>
+</ul>
+<h3 id="persistent-glucose-notification">Persistent Glucose Notification<a class="headerlink" href="#persistent-glucose-notification" title="Link to this section for reference">¶</a></h3>
+<p>On <em>Android</em>, <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> shows your glucose information in a notification that stays while the app is running. The notification is updated automatically whenever new glucose data arrives. Its settings are under <em>Settings</em> &gt; <em>Live Activity</em>, the same name as on the <em>iPhone</em>.</p>
+<ul>
+<li>The notification is on by default. If you turn it off, <em>Android</em> still shows a small notification with only the app name. <em>Android</em> requires this for apps that keep running in the background.</li>
+<li>Glucose readings that are 12 minutes old or older are shown with a strikethrough.</li>
+<li>On <em>Android</em> 16 and newer, glucose and trend are also shown in a small chip in the status bar.</li>
+</ul>
+<h3 id="widget-and-screensaver">Widget and Screensaver<a class="headerlink" href="#widget-and-screensaver" title="Link to this section for reference">¶</a></h3>
+<ul>
+<li>The <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> widget shows glucose, trend, change and the age of the reading on the home screen, and on the lock screen on phones that allow lock screen widgets. Touch and hold an empty spot on the home screen, choose <em>Widgets</em> and pick <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>.</li>
+<li>The <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> screensaver shows the same in large type while the phone is charging. Choose it in the phone's display settings under <em>Screen saver</em>. Not all phones have screensavers.</li>
+</ul>
+<h3 id="keeping-loopfollow-running">Keeping <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> Running<a class="headerlink" href="#keeping-loopfollow-running" title="Link to this section for reference">¶</a></h3>
+<p><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> keeps running in the background so it can download data and sound alarms. <em>Android</em> phones can still stop or delay apps to save battery.</p>
+<ul>
+<li>When asked, allow notifications and full-screen alerts. <em>Settings</em> &gt; <em>Background Refresh</em> shows whether they are allowed, with a button to the right system page. <em>Alarm Settings</em> and a banner on the home screen tell you if one is turned off.</li>
+<li>During setup, <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> asks <em>Android</em> to let it run without battery restrictions. Choose <strong>Allow</strong>. Without it, <em>Android</em> can pause <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> and alarms can be late. If you skipped this, a banner on the home screen reminds you: go to <em>Settings</em> &gt; <em>Background Refresh</em>, tap <strong>Unrestricted battery use</strong> and allow it.</li>
+<li>Some phone makers add their own battery savers. If alarms are late or missing, check your phone's battery settings for <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>.</li>
+</ul>
+<h3 id="alarms">Alarms<a class="headerlink" href="#alarms" title="Link to this section for reference">¶</a></h3>
+<ul>
+<li>Alarms play on the phone's alarm volume.</li>
+<li>While an alarm is sounding, the Snoozer is shown over the lock screen so you can snooze without unlocking. Everything else in the app needs the phone unlocked.</li>
+<li>With <strong>Volume Buttons Snooze Alarms</strong> turned on in <em>Alarm Settings</em>, the volume buttons snooze an alarm, as on the <em>iPhone</em>. Play/pause buttons on headphones and in cars do not.</li>
+</ul>
+<h3 id="remote-control">Remote Control<a class="headerlink" href="#remote-control" title="Link to this section for reference">¶</a></h3>
+<p>Remote control of <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> and <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> works, with these differences:</p>
+<ul>
+<li>You always enter the APNS Key ID and APNS Key in the remote settings, since the <em>Android</em> app is not built with an <em>Apple Developer</em> account. See <a href="../../remote/remote-control-overview/">Remote Control Overview</a>.</li>
+<li>The <em>Android</em> app cannot receive the confirmation that <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> sends back. After you send a command, <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> shows "Command Sent", and the result shows once <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> uploads it to <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em>. <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> checks <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em> more often for a while after each command.</li>
+<li>Editing or deleting a meal or carb entry, and switching a profile, have no "waiting" state. Check the result in <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em> data before you send the command again.</li>
+</ul>
+<h3 id="your-settings-and-passwords">Your Settings and Passwords<a class="headerlink" href="#your-settings-and-passwords" title="Link to this section for reference">¶</a></h3>
+<ul>
+<li>The <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em> token, <em>Dexcom</em> password, APNS keys and other secrets are stored encrypted on the phone.</li>
+<li><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> data is not included in <em>Android</em> backups or in a transfer to a new phone. To move to a new phone, or to keep a copy of your settings, use <em>Settings</em> &gt; <em>Import/Export</em> and the <abbr title="a machine-readable code consisting of an array of black and white squares">QR</abbr> codes. The <abbr title="a machine-readable code consisting of an array of black and white squares">QR</abbr> codes hold your secrets: keep them private.</li>
+<li>Settings are exported in parts: <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em>, <em>Dexcom Share</em>, remote, APNS and alarm settings. Export and scan each part you use.</li>
+<li>The <abbr title="a machine-readable code consisting of an array of black and white squares">QR</abbr> code is scanned with the camera of the phone that receives the settings, so it must be shown on another screen. Moving to a new build on the same phone? Take a picture of each <abbr title="a machine-readable code consisting of an array of black and white squares">QR</abbr> code first, and show it on a computer or another device while you scan it.</li>
+<li><abbr title="a machine-readable code consisting of an array of black and white squares">QR</abbr> codes made on an <em>iPhone</em> work on <em>Android</em>, and the other way around.</li>
+</ul>
+<h3 id="other-differences">Other Differences<a class="headerlink" href="#other-differences" title="Link to this section for reference">¶</a></h3>
+<ul>
+<li><a href="../../privacy/lf-telemetry/">Anonymous Telemetry</a> works the same way, but the install identifier is a random number created by <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>, and the device is reported as maker and model with the <em>Android</em> version. It is reset when the app is uninstalled.</li>
+</ul>
+<hr/>
+<h2 id="build-loopfollow-for-android">Build <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> for <em>Android</em><a class="headerlink" href="#build-loopfollow-for-android" title="Link to this section for reference">¶</a></h2>
+<p>The steps below create your own private copy of the <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> builder in <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em>, give it your signing key, build the app, and install it. It takes about 10 minutes the first time. Each later build is <a href="#updating-loopfollow">one button</a>.</p>
+<p>You do <strong>not</strong> <abbr title="a copy of code in a github repository other than the original">fork</abbr> <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>. The source code is downloaded from <a href="https://github.com/loopandlearn/LoopFollowAndroid" target="_blank">loopandlearn/LoopFollowAndroid</a> at every build.</p>
+<div class="admonition warning">
+<p class="admonition-title">Your build <abbr title="contains project files and each file's revision history">repository</abbr> must stay private</p>
+<p>Everything a build produces can be downloaded by anyone who can see the <abbr title="contains project files and each file's revision history">repository</abbr>. The button in step 1 creates a private <abbr title="contains project files and each file's revision history">repository</abbr>. Never change it to public, and do not <abbr title="a copy of code in a github repository other than the original">fork</abbr> the builder instead: a <abbr title="a copy of code in a github repository other than the original">fork</abbr> is always public.</p>
+<p>A private <abbr title="contains project files and each file's revision history">repository</abbr> gets 2000 free <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em> Actions minutes per month, enough for many builds.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Everything here runs in your browser</p>
+<p>Your key and passwords are never sent anywhere, except into the <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em> secret you paste them into yourself. Only your <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em> username is sent to <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em>, to check that it exists.</p>
+</div>
+<h3 id="build-step-1">Step 1 – Create Your Private Build Repository<a class="headerlink" href="#build-step-1" title="Link to this section for reference">¶</a></h3>
+<p>First log in to <a href="https://github.com" target="_blank"><abbr title="an online service for storing repositories, accessible from a browser">github.com</abbr></a> in this browser. No account? Create one for free.</p>
+<p><label class="lfab-label" for="lfab-user">Your <abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr> username</label>
+<input autocomplete="username" class="lfab-input" id="lfab-user" placeholder="my-github-name" spellcheck="false" type="text"/>
+<span class="lfab-msg" id="lfab-userMsg"></span></p>
+<p>Use your username, shown in your <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em> profile, not your email.</p>
+<p><label class="lfab-label" for="lfab-repo">Name of your <abbr title="contains project files and each file's revision history">repository</abbr></label>
+<input class="lfab-input" id="lfab-repo" placeholder="my-loopfollow-android" spellcheck="false" type="text"/></p>
+<p>Keep the suggestion. It has <em>android</em> in the name, so you can tell it apart from a <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> <abbr title="a copy of code in a github repository other than the original">fork</abbr> for the <em>iPhone</em> in the same account. Already created your <abbr title="contains project files and each file's revision history">repository</abbr> with another name? Type that exact name here.</p>
+<details class="note">
+<summary>Rename an existing <abbr title="contains project files and each file's revision history">repository</abbr></summary>
+<p>You can rename your build <abbr title="contains project files and each file's revision history">repository</abbr> in <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em>: open it, then <em>Settings</em> &gt; <em>General</em> &gt; <em>Repository name</em>. The key secret and your builds stay. Type the new name above afterwards, so the buttons on this page open the right <abbr title="contains project files and each file's revision history">repository</abbr>.</p>
+</details>
+<p>Your <abbr title="contains project files and each file's revision history">repository</abbr>: <code class="lfab-repoUrl"></code></p>
+<p><a class="lfab-btn" href="https://github.com/new" id="lfab-createRepo" rel="noopener" target="_blank">Create my private <abbr title="contains project files and each file's revision history">repository</abbr></a></p>
+<p>On the <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em> page that opens, everything is already filled in: the template <code>loopandlearn/LoopFollowAndroid-Builder</code>, your account as owner, the name, and <strong>Private</strong>. Do not change anything, and leave <strong>Include all branches</strong> unticked.</p>
+<ol>
+<li>Click the green <strong>Create <abbr title="contains project files and each file's revision history">repository</abbr></strong> button.</li>
+<li><em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em> shows your new <abbr title="contains project files and each file's revision history">repository</abbr> with a folder <code>.github</code> and a file <code>README.md</code>. Come back to this page for step 2.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Your new <abbr title="contains project files and each file's revision history">repository</abbr> is empty (no files)?</p>
+<p>It was not created from the template. Delete it (<em>Settings</em> &gt; bottom of the page &gt; <em>Delete this <abbr title="contains project files and each file's revision history">repository</abbr></em>), then tap <strong>Create my private <abbr title="contains project files and each file's revision history">repository</abbr></strong> again.</p>
+</div>
+<details class="note">
+<summary>Updating your copy (only when this page says so)</summary>
+<p>The build steps are updated for you: at every build, your <abbr title="contains project files and each file's revision history">repository</abbr> runs the version released by <abbr title="A support group with mentors and developers who support the OS-AID community">Loop and Learn</abbr>, and nothing in your <abbr title="contains project files and each file's revision history">repository</abbr> changes. You only replace your <abbr title="a set of instructions to GitHub to perform an action; the instruction files are found in the .github/workflows folder of the repository">workflow</abbr> file when the <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> documentation announces it.</p>
+<ol>
+<li>Open the <a href="https://github.com/loopandlearn/LoopFollowAndroid-Builder/blob/main/.github/workflows/build.yml" target="_blank">newest <abbr title="a set of instructions to GitHub to perform an action; the instruction files are found in the .github/workflows folder of the repository">workflow</abbr></a> and copy the whole text.</li>
+<li><a class="lfab-btn lfab-secondary" href="#build-step-1" id="lfab-openWorkflowFile" rel="noopener" target="_blank">Open my <abbr title="a set of instructions to GitHub to perform an action; the instruction files are found in the .github/workflows folder of the repository">workflow</abbr> file</a> and edit it (the pencil, or <em>Edit file</em> in the <strong>⋯</strong> menu).</li>
+<li>Replace the whole text with the copied <abbr title="a set of instructions to GitHub to perform an action; the instruction files are found in the .github/workflows folder of the repository">workflow</abbr>, then click <strong>Commit changes…</strong> twice. Your <code>KEYSTORE_SET</code> secret stays as it is.</li>
+</ol>
+</details>
+<h3 id="build-step-2">Step 2 – Your Signing Key<a class="headerlink" href="#build-step-2" title="Link to this section for reference">¶</a></h3>
+<p>The app is signed with your own key. <strong>Always use the same key.</strong> <em>Android</em> only installs an update signed with the same key as the app on the phone. With another key, you must uninstall <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> first, which removes its settings.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">Create a new key</label><label for="__tabbed_1_2">I already have a key</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>First time building <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> for <em>Android</em>? A new key is created here in your browser. Nothing is sent anywhere.</p>
+<p><label class="lfab-label" for="lfab-newPass">Choose a password (at least 8 characters, no spaces, no accented letters)</label>
+<input autocomplete="new-password" class="lfab-input" id="lfab-newPass" type="password"/></p>
+<p><label class="lfab-label" for="lfab-newPass2">Repeat the password</label>
+<input autocomplete="new-password" class="lfab-input" id="lfab-newPass2" type="password"/></p>
+<p><button class="lfab-btn" id="lfab-newGo" type="button">Create key</button> <span class="lfab-msg" id="lfab-newMsg"></span></p>
+<div class="lfab-box" hidden="" id="lfab-backupBox" markdown="">
+<p><strong>Save a backup of your key!</strong></p>
+<p>Download the file. Keep these three together, somewhere safe off your phone, for example in your own cloud storage:</p>
+<ul>
+<li>the file <code>loopfollow-keystore.jks</code></li>
+<li>your password</li>
+<li>the alias of the key: <strong><code>key0</code></strong></li>
+</ul>
+<p>You need all three to build <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> again if you ever lose your build <abbr title="contains project files and each file's revision history">repository</abbr>.</p>
+<p><button class="lfab-btn" id="lfab-downloadKs" type="button">Download backup (loopfollow-keystore.jks)</button></p>
+</div>
+</div>
+<div class="tabbed-block">
+<p>For example the backup from an earlier build (<code>.jks</code>).</p>
+<p><label class="lfab-label" for="lfab-ksFile">Key file</label>
+<input accept=".jks,.keystore,.p12,.pfx,application/octet-stream" id="lfab-ksFile" type="file"/></p>
+<p><label class="lfab-label" for="lfab-ksPass">Key file password</label>
+<input autocomplete="off" class="lfab-input" id="lfab-ksPass" type="password"/></p>
+<p><label class="lfab-label" for="lfab-ksAlias">Key alias</label>
+<select class="lfab-input" hidden="" id="lfab-ksAliasSel"></select>
+<input autocomplete="off" class="lfab-input" id="lfab-ksAlias" placeholder="key0" spellcheck="false" type="text"/></p>
+<p><label class="lfab-check"><input checked="" id="lfab-samePass" type="checkbox"/> Key password is the same as the key file password</label></p>
+<p></p><div hidden="" id="lfab-keyPassWrap">
+<label class="lfab-label" for="lfab-keyPass">Key password</label>
+<input autocomplete="off" class="lfab-input" id="lfab-keyPass" type="password"/>
+</div>
+<p><button class="lfab-btn" id="lfab-haveGo" type="button">Check and continue</button> <span class="lfab-msg" id="lfab-haveMsg"></span></p>
+</div>
+</div>
+</div>
+<h3 id="build-step-3">Step 3 – Give the Key to Your Repository<a class="headerlink" href="#build-step-3" title="Link to this section for reference">¶</a></h3>
+<p><span id="lfab-s3wait">Finish step 2 first.</span></p>
+<div hidden="hidden" id="lfab-s3ready">
+<ol>
+<li>
+<p><a class="lfab-btn lfab-secondary" href="#build-step-1" id="lfab-openSecrets" rel="noopener" target="_blank">Open the secrets page</a> of <code class="lfab-repoUrl"></code></p>
+<p>"Page not found" (404)? Check that you are logged in to <abbr title="an online service for storing repositories, accessible from a browser">github.com</abbr> in this browser: <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em> shows 404 for private repositories when you are not. Otherwise the username or <abbr title="contains project files and each file's revision history">repository</abbr> name in step 1 does not match your <abbr title="contains project files and each file's revision history">repository</abbr>.</p>
+</li>
+<li>
+<p>Tap <strong>Copy name</strong>, then paste it into the small <strong>Name</strong> field: <code>KEYSTORE_SET</code> <button class="lfab-btn lfab-secondary" data-lfab-copy="name" type="button">Copy name</button></p>
+</li>
+<li>
+<p>Tap <strong>Copy secret</strong>, then paste the long code into the big <strong>Secret</strong> box: <code id="lfab-secretPreview"></code> <button class="lfab-btn" data-lfab-copy="secret" type="button">Copy secret</button> <span class="lfab-msg" id="lfab-copyMsg"></span></p>
+<p>The secret is a very long code (thousands of characters), not the word KEYSTORE_SET.</p>
+</li>
+<li>
+<p>Tap <strong>Add secret</strong>. You never need to do this again.</p>
+</li>
+</ol>
+</div>
+<h3 id="build-step-4">Step 4 – Build the App<a class="headerlink" href="#build-step-4" title="Link to this section for reference">¶</a></h3>
+<ol>
+<li><a class="lfab-btn" href="#build-step-1" id="lfab-openActions" rel="noopener" target="_blank">Open the build page</a> of <code class="lfab-repoUrl"></code></li>
+<li>Check that the page shows your <em>Android</em> build <abbr title="contains project files and each file's revision history">repository</abbr>, not a <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> <abbr title="a copy of code in a github repository other than the original">fork</abbr> for the <em>iPhone</em>. If asked, click the green button to enable workflows. Use <strong>Build <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></strong> in the list. Ignore <strong><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> Builder</strong>: it holds the build steps and has no <strong>Run <abbr title="a set of instructions to GitHub to perform an action; the instruction files are found in the .github/workflows folder of the repository">workflow</abbr></strong> button.</li>
+<li>Click <strong>Run <abbr title="a set of instructions to GitHub to perform an action; the instruction files are found in the .github/workflows folder of the repository">workflow</abbr></strong>. Check the choices, then click the green <strong>Run <abbr title="a set of instructions to GitHub to perform an action; the instruction files are found in the .github/workflows folder of the repository">workflow</abbr></strong> button:<ul>
+<li><strong><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> version</strong>: keep <code>main</code>, the released version.
+  <code>dev</code> builds the development version, where new features are tested before a release. It is for experienced users and has minimal support. To go back from <code>dev</code> to <code>main</code>, wait until <code>main</code> has a newer version, or export your settings and uninstall first: <em>Android</em> does not install an older version over a newer one.</li>
+<li><strong>Which app</strong>: keep <code>LoopFollow</code>. Following more than one person? Choose <code>Second</code> or <code>Third</code> to build a separate app with its own settings, next to the first one. Use the same key for all of them.</li>
+<li><strong>Name under the app icon</strong>: leave it empty for <code>LoopFollow</code>, <code>LoopFollow_Second</code> or <code>LoopFollow_Third</code>, or type your own.</li>
+</ul>
+</li>
+<li>Wait about 10 minutes. A green check means it is done.</li>
+</ol>
+<h3 id="build-step-5">Step 5 – Install on Your Phone<a class="headerlink" href="#build-step-5" title="Link to this section for reference">¶</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Already have <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> on this phone?</p>
+<p>Before you install a build made with a <strong>different key</strong> than the app on your phone, export your settings with <em>Settings</em> &gt; <em>Import/Export</em>. You have to uninstall the old app first, which removes its settings. An update with the same key keeps your settings.</p>
+</div>
+<ol>
+<li>Open this page on your phone, in <em>Chrome</em>, not in the <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em> app. The <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em> app cannot download builds. Log in to <abbr title="an online service for storing repositories, accessible from a browser">github.com</abbr> if asked.</li>
+<li><a class="lfab-btn lfab-secondary" href="#build-step-1" id="lfab-openRuns" rel="noopener" target="_blank">Open my builds</a></li>
+<li>Tap the newest build with a green check.</li>
+<li>Tap the link <strong>📱 Download <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> …</strong> in the build summary.</li>
+<li>When the download is done, tap the file and choose <strong>Install</strong>. If asked, allow installing apps from this source.</li>
+<li>Open <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> and follow the setup. Allow notifications and full-screen alerts, and allow unrestricted battery use (see <a href="#keeping-loopfollow-running">Keeping <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> Running</a>).</li>
+</ol>
+<p>The app is kept on the build page for 14 days. It is not shown under <em>Code</em> in your <abbr title="contains project files and each file's revision history">repository</abbr>.</p>
+<h3 id="updating-loopfollow">Updating <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em><a class="headerlink" href="#updating-loopfollow" title="Link to this section for reference">¶</a></h3>
+<p>When a new version is released, open the build page from step 4 and run <strong>Build <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></strong> again, then install it as in step 5. With the same key, the new version installs over the old one and keeps your settings. Your <abbr title="contains project files and each file's revision history">repository</abbr> never builds anything by itself.</p>
+<h2 id="wear-os-watch"><em>Wear OS</em> Watch<a class="headerlink" href="#wear-os-watch" title="Link to this section for reference">¶</a></h2>
+<p><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> has a watch app for <em>Wear OS</em> 3 or newer (for example <em>Pixel Watch</em> and <em>Galaxy Watch</em> 4 or newer). It shows the same pages as the <a href="../../setup/apple-watch/"><em>Apple Watch</em> app</a>: glucose, graph, statistics and the info table, plus a complication for your watch face, and it can send the same remote commands. Read that page for how the pages and commands work; the differences on <em>Wear OS</em> are listed below.</p>
+<div class="admonition warning">
+<p class="admonition-title">Not medical advice</p>
+<p>Remote commands from the watch can deliver insulin. Use them the same way you would from the phone, and follow the guidance of your diabetes care team.</p>
+</div>
+<h3 id="requirements_1">Requirements<a class="headerlink" href="#requirements_1" title="Link to this section for reference">¶</a></h3>
+<ul>
+<li>The watch is paired with the phone in the <em>Wear OS</em> app (or the <em>Galaxy Wearable</em> app).</li>
+<li>The watch app and the phone app come from the <strong>same build</strong>, made with the same key. The watch only talks to a <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> signed with the same key.</li>
+<li>A screen lock (PIN or pattern) on the watch, if you want to send insulin from it.</li>
+</ul>
+<h3 id="install-the-watch-app">Install the Watch App<a class="headerlink" href="#install-the-watch-app" title="Link to this section for reference">¶</a></h3>
+<p>The build page has a second download, <strong>⌚ <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> for Wear OS</strong>. There is no <em>Play Store</em> version, so the file is installed on the watch from a computer, or with a sideloading app on the phone. Both use the watch's developer settings:</p>
+<ol>
+<li>On the watch, open <em>Settings</em> &gt; <em>System</em> &gt; <em>About</em> (or <em>Software information</em>) and tap <em>Build number</em> 7 times to turn on the developer options.</li>
+<li>In <em>Settings</em> &gt; <em>Developer options</em>, turn on <em>ADB debugging</em> and <em>Wireless debugging</em>. The watch and the computer (or phone) must be on the same Wi-Fi.</li>
+<li>Install the file:<ul>
+<li><strong>From a computer</strong> with <em>adb</em> (<a href="https://developer.android.com/tools/releases/platform-tools" target="_blank">Android platform tools</a>): tap <em>Pair new device</em> under <em>Wireless debugging</em> on the watch, then run <code>adb pair &lt;address shown&gt; &lt;code shown&gt;</code>, <code>adb connect &lt;address shown under Wireless debugging&gt;</code> and <code>adb install loopfollow-watch-&lt;version&gt;.apk</code>.</li>
+<li><strong>With a sideloading app</strong> on the phone: follow that app's steps to connect to the watch over <em>Wireless debugging</em>, then choose the downloaded watch file.</li>
+</ul>
+</li>
+<li>Turn <em>ADB debugging</em> off again on the watch when you are done.</li>
+</ol>
+<p>Update the watch app each time you update <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> on the phone, with the watch file from the same build.</p>
+<h3 id="differences-from-the-apple-watch-app">Differences from the <em>Apple Watch</em> App<a class="headerlink" href="#differences-from-the-apple-watch-app" title="Link to this section for reference">¶</a></h3>
+<ul>
+<li><strong>Confirming insulin</strong>: turn the crown (or the rotating bezel) one full turn in one direction; turning back takes the progress away, and a partial turn starts over after a 3-second pause. The watch must have a screen lock and be unlocked. When the watch can tell that it is on your wrist, the bolus is sent right after the turn; otherwise it asks for your watch PIN or pattern as well.</li>
+<li><strong>Watches without a rotating crown or bezel</strong> confirm insulin with a <em>Send</em> button followed by the watch PIN or pattern.</li>
+<li><strong>Complications</strong>: a short one (BG, with trend and minutes as a small title) and a long one (BG, trend, change and minutes). The watch face chooses the colors, so there is no graph, range color or strike-through for old readings; check the minutes.</li>
+<li><strong>Turn off watch commands</strong> in <em>Remote Settings</em> with <em>Allow Commands from the Watch</em>.</li>
+<li><strong>Without the phone</strong> the watch fetches and sends on its own as described on the <a href="../../setup/apple-watch/"><em>Apple Watch</em> page</a>. <em>Android</em> has no <em><abbr title="a service that runs online around the clock, watches one person's glucose data and sends alarms, the badge and the Live Activity to the family's phones">LF Hub</abbr></em>, so the watch always tries the phone first.</li>
+</ul>
+<div hidden="" id="lfab-msgs">
+<span data-lfab-msg="copied">Long code copied: paste it in the big "Secret" box, then tap "Add secret".</span>
+<span data-lfab-msg="copiedName">Name copied: paste it in the small "Name" field.</span>
+<span data-lfab-msg="copiedShort">Copied ✓</span>
+<span data-lfab-msg="userOk">✓ GitHub user found.</span>
+<span data-lfab-msg="userBad">✗ No GitHub user with this name. Use your username, not your email.</span>
+<span data-lfab-msg="needUser">Enter your GitHub username in step 1 first.</span>
+<span data-lfab-msg="errPipe">Passwords and alias cannot contain the character |</span>
+<span data-lfab-msg="errNoFile">Choose your key file.</span>
+<span data-lfab-msg="errEmpty">Fill in password and alias.</span>
+<span data-lfab-msg="errPass">Wrong key file password.</span>
+<span data-lfab-msg="errKeyPass">Wrong key password.</span>
+<span data-lfab-msg="errAlias">Alias not found in the key file. Available: {aliases}</span>
+<span data-lfab-msg="errFormat">This does not look like a key file.</span>
+<span data-lfab-msg="okHave">Key OK! Continue with step 3.</span>
+<span data-lfab-msg="okHaveUnchecked">Key read. The password is checked when you build. Continue with step 3.</span>
+<span data-lfab-msg="errShort">The password must be at least 8 characters.</span>
+<span data-lfab-msg="errAscii">Use only a–z, A–Z, 0–9 and symbols such as ! ? # – no spaces, no accented letters and not |</span>
+<span data-lfab-msg="errMatch">The passwords do not match.</span>
+<span data-lfab-msg="working">Creating key…</span>
+<span data-lfab-msg="okNew">Key created. Download the backup below, then continue with step 3.</span>
+</div>
+<p><small>The builder and these setup steps are based on <a href="https://github.com/nightscout/aaps-builder" target="_blank">AAPS Builder</a> (AGPL-3.0).</small></p>
+</article>
+</div>
+<script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+</main>
+<footer class="md-footer">
+<nav aria-label="Footer" class="md-footer__inner md-grid">
+<a aria-label="Previous: LoopFollow Browser Build" class="md-footer__link md-footer__link--prev" href="../../build/lf-browser-build/">
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</div>
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Previous
+              </span>
+<div class="md-ellipsis">
+                LoopFollow Browser Build
+              </div>
+</div>
+</a>
+<a aria-label="Next: Anonymous Telemetry" class="md-footer__link md-footer__link--next" href="../../privacy/lf-telemetry/">
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Next
+              </span>
+<div class="md-ellipsis">
+                Anonymous Telemetry
+              </div>
+</div>
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+</div>
+</a>
+</nav>
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Loop and Learn
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+<div class="md-social">
+<a class="md-social__link" href="https://github.com/loopandlearn/LoopFollow" rel="noopener" target="_blank" title="LoopFollow on GitHub">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</a>
+<a class="md-social__link" href="https://www.facebook.com/groups/loopfollowlnl" rel="noopener" target="_blank" title="LoopFollow on Facebook">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256c0 120 82.7 220.8 194.2 248.5V334.2h-52.8V256h52.8v-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287v175.9C413.8 494.8 512 386.9 512 256"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<div class="md-progress" data-md-component="progress" role="progressbar"></div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["announce.dismiss", "content.action.edit", "content.code.copy", "content.tabs.link", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.instant.progress", "navigation.prune", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.4.0"}</script>
+<script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script src="../../assets/javascripts/mathjax.js"></script>
+<script src="../../assets/javascripts/mkdocs-exporter.js"></script>
+<script src="../../assets/javascripts/lf-android-builder.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script src="../../js/open_in_new_tab.js"></script>
+</body>
+</html>
