@@ -2,8 +2,8 @@
 
 This page explains what *LoopFollow* does in Hub mode, what the *Ready* list means, and what happens when something stops working. For what *LF Hub* is, see [What is LF Hub](lf-hub-overview.md). For the setup steps, see [Set Up and Invite](lf-hub-onboarding.md).
 
-!!! important "In the `dev` branch"
-    *LF Hub* is available when you build the `dev` branch of *LoopFollow*. On the current release there is no *LF Hub* row in *Settings*.
+!!! info "Available in *LoopFollow* 9.0 and newer"
+    Earlier versions have no *LF Hub* row in *Settings*.
 
 - - -
 

@@ -7,8 +7,8 @@ With **Profiles** in *LoopFollow* you can look at the therapy profiles saved in 
 
     This page explains how the feature works. It is not medical advice. Agree on each profile, on any change to one, and on the scheduled switches with the care team before you use them, and agree with the person using *Loop* or *Trio* (or their family) on who may make remote changes.
 
-!!! info "In development"
-    Remote profile editing is new. It needs a *LoopFollow* version that includes it, and a *Loop* or *Trio* version with therapy profiles that accepts the profile commands. See [What you need](#what-you-need).
+!!! info "Available in *LoopFollow* 9.0 and newer"
+    Remote profile editing also needs a *Loop* or *Trio* version with therapy profiles that accepts the profile commands. See [What you need](#what-you-need).
 
 ### Quick Access
 
@@ -45,7 +45,7 @@ With **Profiles** in *LoopFollow* you can look at the therapy profiles saved in 
 ### On the caregiver phone
 
 * *LoopFollow* with remote control set up for *Loop* (see [Loop Remote Control](remote-control-loop.md)) or for *Trio* (see [Trio Remote Control](remote-control-trio.md)).
-* A *LoopFollow* version that includes remote profile editing.
+* *LoopFollow* 9.0 or newer.
 * Face ID, Touch ID or a passcode on the phone. Every profile command must be confirmed with one of them.
 
 ### For *Loop*
