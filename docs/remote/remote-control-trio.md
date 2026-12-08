@@ -86,7 +86,7 @@ Tapping **Send Meal** shows a confirmation that summarizes the whole entry. If a
 
 When the meal time is adjusted, any bolus included in the meal is enacted immediately. Only the carb entry uses the adjusted time.
 
-![scheduled meal warning](img/lf-trc-scheduled-meal.png){width="300"}
+![note that the bolus is enacted right away when the meal time is adjusted](img/lf-trc-scheduled-meal.png){width="300"}
 {align=center}
 
 ### Edit or Delete a Meal
