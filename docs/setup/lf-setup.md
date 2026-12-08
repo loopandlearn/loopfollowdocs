@@ -88,6 +88,7 @@ Once you’ve configured your settings, your Home screen will look as beautiful 
     * The glucose display and the Information Display show the values at that time. They are shaded gray and the time is shown with a clock symbol, so they are not mistaken for current values.
     * The forecast the looping app made at that time is drawn on the graph.
     * Rows with no stored value for that time show `—`. For *Loop*, ISF, CR and Target come from the current profile at that time of day.
+    * The Basal row shows the rate drawn on the graph at that time, including a temp basal that was running then.
     * Lift your finger to return to the current values. Alarms and the Live Activity always use the current values.
 
 To show these past values, *LoopFollow* keeps a copy of the looping app's *Nightscout* status records for the [Show Days Back](#graph) period on the phone. It downloads them once and after that only what is new. Changing the *Nightscout* address clears the copy. When an update of *LoopFollow* stores more values in the copy, as the update that adds [insulin activity](#insulin-activity) does, the whole period is downloaded again once after updating.
