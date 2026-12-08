@@ -292,6 +292,15 @@ These settings are accessed through the General row in the Settings screen.
 
 #### App Icon
 
+To change the icon on the Home Screen:
+
+1. Tap the [Menu](#menu-screen) icon, then **Settings**
+2. Tap **General**
+3. Under Display, tap **App Icon**
+4. Tap the icon you want
+
+The icon on the Home Screen changes right away, and iOS shows a short confirmation.
+
 ![App Icon settings](img/lf-app-icon.png){width="300"}
 {align=center}
 
