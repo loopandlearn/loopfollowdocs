@@ -23,7 +23,7 @@
     * The running temp basal is shown in the info table while scrubbing the main graph
     * The info table scrolls row by row and hides rows that only partly fit
     * A glucose value exactly on the low or high range line shows in range, and alarm thresholds are compared at the displayed precision
-    * Not Looping for *Trio* follows the last enacted determination and also counts temp basal and SMB treatments
+    * [Not Looping for *Trio*](../setup/lf-setup.md#when-trio-counts-as-looping){: target="_blank" } follows the last enacted determination, temp basal and SMB treatments, and cycles that keep a temp basal *Trio* set. A manual temp basal shows Not Looping again about 15 minutes after it starts
     * The DASH heartbeat is expected every 5 minutes
     * The Live Activity restarts when iOS removes it after an app update
     * Smaller log files, kept out of backups

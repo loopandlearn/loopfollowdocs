@@ -101,11 +101,27 @@ A symbol below the glucose age shows the status of the last `loop`, next to the 
 | ↻ | The last `loop` completed |
 | ⏀ | Open loop: Closed Loop is turned off in the looping app, so it suggests changes but does not adjust insulin automatically |
 | X | The last `loop` failed |
-| ⚠️ Not Looping! | No `loop` has been reported for 15 minutes or more |
+| ⚠️ Not Looping! | No `loop` has been reported for 15 minutes or more. For *Trio*, see [When Trio Counts as Looping](#when-trio-counts-as-looping) |
 
 *LoopFollow* reads open loop from what the looping app uploads to *Nightscout*: *Trio* reports it in each status record, and *Loop* reports its Closed Loop setting in the *Nightscout* profile.
 
 While in open loop, *Trio* does not upload its full insulin-on-board details, so the IOB row shows the value from *Trio*'s latest suggestion. No temporary basals are set in open loop, so the Basal row shows the scheduled basal from the profile.
+
+#### When *Trio* Counts as Looping
+
+*Trio* uploads a status record to *Nightscout* after every `loop`, also when it could not reach the pump. So *LoopFollow* (9.0 and newer) counts a *Trio* `loop` as completed only when one of these shows it:
+
+* *Trio* reports that it enacted a change on the pump
+* *Trio* uploads a temp basal or an automatic bolus (SMB) treatment, which shows the pump was reached
+* *Trio* keeps the temp basal it set and gives no bolus, while that temp basal is still running. This needs nothing from the pump, so *Trio* often uploads nothing else
+
+What this means:
+
+* A suspended pump counts as not looping, because *Trio* enacts nothing while the pump is suspended.
+* When the pump cannot be reached, Not Looping shows once *Trio* needs a change from the pump, or when the running temp basal ends.
+* A temp basal set by hand in *Trio* is uploaded like one *Trio* set, but *Trio* enacts nothing while it runs. The ⚠️ Not Looping! symbol shows about 15 minutes after a manual temp basal starts, and the Not Looping alarm after the time set in the alarm.
+
+The temp basals and automatic boluses are read with the other treatments, so keep [Download Treatments](#advanced-settings) enabled. With it off, a *Trio* loop that works but needs no pump change can show Not Looping.
 
 ### CGM Sensor States
 
