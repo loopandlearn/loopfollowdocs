@@ -50,8 +50,8 @@ With **Profiles** in *LoopFollow* you can look at the therapy profiles saved in 
 
 ### For *Loop*
 
-* A *Loop* version with therapy profiles (Settings → Profiles). Therapy profiles are not yet part of a released *Loop* version; they are proposed for *Loop*'s development branch.
-    * A *Loop* built with the older **Profile Save & Load** customization (added with the Loop and Learn Customization Select script) lets *LoopFollow* show and activate profiles, but not create, edit, rename or delete them, or change scheduled switches. See [Profiles Customization](https://www.loopandlearn.org/loop-features-in-development/#profiles).
+* *Loop* built with the [Profiles Customization](https://www.loopandlearn.org/loop-features-in-development/#profiles), added with the Loop and Learn Customization Select script. It adds therapy profiles to *Loop* (Settings → Profiles).
+    * A *Loop* built with an earlier version of the customization lets *LoopFollow* show and activate profiles, but not create, edit, rename or delete them, or change scheduled switches. Build *Loop* again with the current customization.
 * Remote commands set up and working in *Loop* (the same set-up as remote carbs and bolus).
 * A pump connected in *Loop*, and a **maximum basal rate** set in *Loop*'s Therapy Settings.
 

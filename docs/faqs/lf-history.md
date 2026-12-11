@@ -12,6 +12,7 @@
 
     * [LF Hub](../hub/lf-hub-overview.md){: target="_blank" }: a service that runs online sends the alarms, badge, Live Activity and Speak BG to every phone in the family, so *LoopFollow* does not have to stay running (needs iOS 26 or newer and a hub)
     * [Remote Profiles](../remote/remote-profiles.md){: target="_blank" }: create, edit, rename, delete and activate *Loop* and *Trio* profiles, and change their scheduled switches
+        * Needs *Loop* built with the [Profiles Customization](https://www.loopandlearn.org/loop-features-in-development/#profiles){: target="_blank" }, or a *Trio* version with therapy profiles. At the time of this release, *Trio* has them only in its `dev` branch. See [What you need](../remote/remote-profiles.md#what-you-need){: target="_blank" }
         * Profiles that no longer fit the limits from *Loop* or *Trio* are marked [Outside Limits](../remote/remote-profiles.md#profiles-outside-the-limits){: target="_blank" }
         * A sent profile switch shows as waiting in the profile list
     * [Insulin activity graph and IOB forecast](../setup/lf-setup.md#insulin-activity){: target="_blank" }, with an Ins. Activity row for the Home screen
@@ -154,7 +155,7 @@ The feature history is summarized below in reverse chronological order.
 
 | *LoopFollow* Version | Feature Added |
 |:--|:--|
-| 9.0 | LF Hub - Browser Builders must add the LoopFollow App Group to one new identifier<br>see [Browser Build: Update to LoopFollow v9](../build/lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }; remote create, edit and delete of *Loop* and *Trio* profiles; insulin activity graph |
+| 9.0 | LF Hub - Browser Builders must add the LoopFollow App Group to one new identifier<br>see [Browser Build: Update to LoopFollow v9](../build/lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }; remote create, edit and delete of *Loop* and *Trio* profiles (*Loop* with the Profiles Customization; *Trio* not yet released); insulin activity graph |
 | 8.0 | Apple Watch app with complications and remote commands - Browser Builders must add the LoopFollow App Group to two new identifiers<br>see [Browser Build: Update to LoopFollow v8](../build/lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" }; remote edit or delete of meals and carbs |
 | 7.1 | "This Time" guide lines on previous days; Shortcuts actions for spoken BG; override duration for *Loop* remote overrides |
 | 7.0 | Requires iOS 18 or newer; first-run onboarding guide; graphs rebuilt on native Swift Charts |

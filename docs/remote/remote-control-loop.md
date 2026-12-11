@@ -182,8 +182,9 @@ While an override is active, it is listed in an **Active Override** section with
 ### Profiles
 
 !!! info "Available in *LoopFollow* 8.0 and newer"
+    Creating, editing, renaming and deleting profiles and changing scheduled switches are available in *LoopFollow* 9.0 and newer.
 
-The **Profiles** button opens the profiles saved in *Loop*. With a *Loop* that has therapy profiles, you can review, activate, create, edit, rename and delete them, and change the weekly scheduled switches. With a *Loop* built with the older Profile Save & Load customization, you can only review and activate them.
+The **Profiles** button opens the profiles saved in *Loop*. With *Loop* built with the [Profiles Customization](https://www.loopandlearn.org/loop-features-in-development/#profiles), you can review, activate, create, edit, rename and delete them, and change the weekly scheduled switches. With a *Loop* built with an earlier version of the customization, you can only review and activate them.
 
 Activating a profile, editing the active profile, or a scheduled switch changes insulin dosing right away. Agree on profiles and any change to them with the care team.
 
