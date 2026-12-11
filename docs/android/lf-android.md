@@ -62,7 +62,8 @@ Remote control of *Loop* and *Trio* works, with these differences:
 
 * You always enter the APNS Key ID and APNS Key in the remote settings, since the *Android* app is not built with an *Apple Developer* account. See [Remote Control Overview](../remote/remote-control-overview.md).
 * The *Android* app cannot receive the confirmation that *Loop* or *Trio* sends back. After you send a command, *LoopFollow* shows "Command Sent", and the result shows once *Loop* or *Trio* uploads it to *Nightscout*. *LoopFollow* checks *Nightscout* more often for a while after each command.
-* Editing or deleting a meal or carb entry, and switching a profile, have no "waiting" state. Check the result in *Nightscout* data before you send the command again.
+* Editing or deleting a meal or carb entry, and the other profile commands, have no "waiting" state. Check the result in *Nightscout* data before you send the command again.
+* After a profile switch, the profile list shows *Sent, waiting for Loop* (or *Trio*) until the uploaded profiles show it active, for at most two minutes. There is no *Not activated* or *No reply* state.
 
 ### Your Settings and Passwords
 
