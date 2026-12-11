@@ -33,6 +33,7 @@
         * Night ends at day start when night starts after midnight
         * The Remote screens stay open while data reloads when Remote is a tab
         * Sensor and pump change reminders are shown in hours during onboarding
+        * The Apple Watch app no longer stops when it fetches from Nightscout on its own on some watches
 
 ### Version 8.0.0
 
