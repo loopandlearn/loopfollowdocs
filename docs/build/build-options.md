@@ -4,9 +4,9 @@
 
 * Browser Build: 
     * If you have never built, see [*LoopFollow* Browser Build](lf-browser-build.md)
-    * If you are updating from v5.x or older, you must follow the one-time steps to [Update to *LoopFollow* v6](lf-browser-build.md#update-to-loopfollow-v6){: target="_blank" }, [Update to *LoopFollow* v8](lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" } and [Update to *LoopFollow* v9](lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
-    * If you are updating from v6.x or v7.x, you need to follow the one-time steps to [Update to *LoopFollow* v8](lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" } and [Update to *LoopFollow* v9](lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
     * If you are updating from v8.x, you need to follow the one-time steps to [Update to *LoopFollow* v9](lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
+        * If you are updating from v6.x or v7.x, you need to follow the one-time steps to [Update to *LoopFollow* v8](lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" } and [Update to *LoopFollow* v9](lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
+        * If you are updating from v5.x or older, you must follow the one-time steps to [Update to *LoopFollow* v6](lf-browser-build.md#update-to-loopfollow-v6){: target="_blank" }, [Update to *LoopFollow* v8](lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" } and [Update to *LoopFollow* v9](lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
 * Mac-Xcode: [Build *LoopFollow* Script for Mac-Xcode](#build-loopfollow-script-for-mac-xcode)
 
 ### Build *LoopFollow* Script for Mac-Xcode

@@ -17,7 +17,7 @@ Open the watch app once while the *iPhone* is nearby, so it can receive what it 
 
 ## Using the Watch App
 
-Turn the Digital Crown, or swipe up and down, to move between the pages: Glucose, Graph, Snooze, Statistics and Info.
+Turn the Digital Crown, or swipe up and down, to move between the pages: [Glucose](#glucose), [Graph](#graph), [Snooze](#snooze), [Statistics](#statistics) and [Info](#info).
 
 ### Glucose
 
