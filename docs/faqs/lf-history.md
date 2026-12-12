@@ -20,6 +20,7 @@
     * [App Icon](../setup/lf-setup.md#app-icon){: target="_blank" }: choose one of 9 Home Screen icons
     * *Loop* [Meal Settings](../remote/remote-control-loop.md#meal-settings){: target="_blank" }: the 🍭 absorption time and how far ahead carbs can be entered
     * *Trio* remote meals: **Adjust meal time** replaces Schedule for later, so a meal can be entered earlier or later than now
+    * Remote bolus and carb commands carry the newest treatment *LoopFollow* had seen, so the AID app can refuse a command when insulin or carbs were added that you had not seen. *Loop* commands now expire after 12 minutes; *Loop* needs the [Remote Window customization](../remote/remote-command-errors.md#remote-window-customization){: target="_blank" } to use the extra time and the check
     * Anonymous [usage stats](../privacy/lf-telemetry.md){: target="_blank" } are on by default; turn them off in Settings → General Settings → Diagnostics
     * The running temp basal is shown in the info table while scrubbing the main graph
     * The info table scrolls row by row and hides rows that only partly fit
