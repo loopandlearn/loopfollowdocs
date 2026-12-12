@@ -561,20 +561,24 @@
 <h1>Anonymous Telemetry</h1>
 <hr/>
 <h2 id="loopfollow-anonymous-telemetry"><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> Anonymous Telemetry<a class="headerlink" href="#loopfollow-anonymous-telemetry" title="Link to this section for reference">¶</a></h2>
-<p><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> can send a small anonymous report once a day so the
-maintainers can see which app and <em><abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr></em> versions are still in active use.
-The data helps make decisions like when it's safe to drop support for
-older <em><abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr></em> releases. <strong>No glucose data, no credentials, no logs leave
-your device.</strong></p>
-<p>This is opt-out: the first time the app comes to the foreground after
-installing or updating to a version that supports telemetry, you'll see
-a one-time prompt to choose Yes or No. You can change your mind any
-time in <em>Settings</em> &gt; <em>General Settings</em> &gt; <em>Diagnostics</em>.</p>
+<p><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> sends a small anonymous report to the maintainers, once a
+day and after you install a new version. It tells them which app and
+<em><abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr></em> versions are in active use and how quickly people update. That
+helps decide, for example, when it's safe to drop support for an older
+<em><abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr></em> release, and shows early whether a new version is working well.
+<strong>No glucose data, no credentials, no logs leave your device.</strong></p>
+<p>Usage stats are <strong>on by default</strong>. You can turn them off at any time in
+<em>Settings</em> &gt; <em>General Settings</em> &gt; <em>Diagnostics</em> &gt; <em>Send anonymous usage
+stats</em>. If you already chose <strong>No thanks</strong> or turned the toggle off in
+an earlier version, that choice is kept. When usage stats are off,
+nothing is sent.</p>
 <hr/>
 <h2 id="what-is-sent">What is sent<a class="headerlink" href="#what-is-sent" title="Link to this section for reference">¶</a></h2>
-<p>A typical check-in looks like this — you can see the exact <abbr title="JavaScript Object Notation; a standard data interchange format that is text-based and human readable">JSON</abbr> your
-own install would send under <em>Settings</em> &gt; <em>General Settings</em> &gt;
-<em>Diagnostics</em> &gt; <em>What's sent</em>.</p>
+<p>A typical report looks like this. You can see the exact report your own
+install would send under <em>Settings</em> &gt; <em>General Settings</em> &gt; <em>Diagnostics</em></p>
+<blockquote>
+<p><em>What's sent</em>.</p>
+</blockquote>
 <table>
 <thead>
 <tr>
@@ -586,13 +590,18 @@ own install would send under <em>Settings</em> &gt; <em>General Settings</em> &g
 <tbody>
 <tr>
 <td style="text-align: left;">App version</td>
-<td style="text-align: left;"><code>6.0.7</code></td>
+<td style="text-align: left;"><code>8.0.1</code></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr>
 <td style="text-align: left;">Build date</td>
-<td style="text-align: left;"><code>2026-04-15</code></td>
-<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>2026-11-03</code></td>
+<td style="text-align: left;">The day this copy of the app was built.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Build <abbr title="a formal change to files in a repository; each commit has an alphanumeric identifier (SHA-1)">commit</abbr></td>
+<td style="text-align: left;"><code>46a9ed3</code></td>
+<td style="text-align: left;">A short code that identifies the exact source code the app was built from.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><abbr title="a method to distribute apps without direct connection">TestFlight</abbr> or not</td>
@@ -601,13 +610,13 @@ own install would send under <em>Settings</em> &gt; <em>General Settings</em> &g
 </tr>
 <tr>
 <td style="text-align: left;">Instance</td>
-<td style="text-align: left;"><code>LoopFollow</code> / <code>LoopFollow_2</code> / ...</td>
-<td style="text-align: left;">If you have multiple <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> installs side by side, this distinguishes them.</td>
+<td style="text-align: left;"><code>LoopFollow</code> / <code>LoopFollow_.Second</code> / ...</td>
+<td style="text-align: left;">If you have more than one <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> installed side by side, this tells them apart.</td>
 </tr>
 <tr>
 <td style="text-align: left;">IDFV</td>
 <td style="text-align: left;">Apple per-vendor UUID</td>
-<td style="text-align: left;">Apple's <code>identifierForVendor</code> — opaque, scoped to <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>'s bundle prefix, and resets when all of this developer's apps are removed from the device. Combined with the <em>Instance</em> field above, identifies a specific install.</td>
+<td style="text-align: left;">Apple's <code>identifierForVendor</code>: an opaque code that is the same for all apps from this developer on your device, and resets when all of them are removed. Together with <em>Instance</em>, it identifies one install.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Device</td>
@@ -627,7 +636,7 @@ own install would send under <em>Settings</em> &gt; <em>General Settings</em> &g
 <tr>
 <td style="text-align: left;">Following app</td>
 <td style="text-align: left;"><code>Loop</code> / <code>Trio</code> / ...</td>
-<td style="text-align: left;">Which closed-loop app <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> is following, if known. Field is omitted when not yet detected.</td>
+<td style="text-align: left;">Which automated insulin delivery app <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> is following, if known. Left out when not yet detected.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Uses <em>Dexcom</em></td>
@@ -642,7 +651,7 @@ own install would send under <em>Settings</em> &gt; <em>General Settings</em> &g
 <tr>
 <td style="text-align: left;">Background-refresh method</td>
 <td style="text-align: left;"><code>Silent Tune</code></td>
-<td style="text-align: left;">Which background-refresh strategy is selected.</td>
+<td style="text-align: left;">Which background-refresh method is selected.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Display units</td>
@@ -651,8 +660,8 @@ own install would send under <em>Settings</em> &gt; <em>General Settings</em> &g
 </tr>
 <tr>
 <td style="text-align: left;">Remote-command type</td>
-<td style="text-align: left;"><code>none</code> / <code>Loop APNS</code> / ...</td>
-<td style="text-align: left;">Which remote-command path is configured.</td>
+<td style="text-align: left;"><code>None</code> / <code>Loop APNS</code> / ...</td>
+<td style="text-align: left;">Which remote-command method is configured.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Appearance</td>
@@ -667,14 +676,20 @@ own install would send under <em>Settings</em> &gt; <em>General Settings</em> &g
 <tr>
 <td style="text-align: left;">Cold launches in past 7 days</td>
 <td style="text-align: left;"><code>12</code></td>
-<td style="text-align: left;">A count of process restarts; high values can flag stability issues.</td>
+<td style="text-align: left;">How many times the app was started from scratch in the last 7 days. High values can point to stability problems.</td>
 </tr>
 </tbody>
 </table>
+<p>Each report also says what triggered it, for example <code>cold_launch</code> (the
+app started), <code>foreground</code> (the app was opened), <code>build_change</code> (first
+start of a new version) or <code>timer</code> (the daily check). If the previous
+attempt to send failed, it includes a short error category such as
+<code>checkin_request_failed</code>.</p>
 <p>The server adds two fields when it stores each report:</p>
 <ul>
 <li><code>receivedAt</code> — the time the report was received.</li>
-<li><code>dayBucket</code> — a date label (e.g. <code>2026-04-29</code>) used to deduplicate.</li>
+<li><code>dayBucket</code> — the date (in UTC), used to keep at most one report per
+  install, day and version.</li>
 </ul>
 <hr/>
 <h2 id="what-is-not-sent">What is <strong>not</strong> sent<a class="headerlink" href="#what-is-not-sent" title="Link to this section for reference">¶</a></h2>
@@ -686,37 +701,37 @@ own install would send under <em>Settings</em> &gt; <em>General Settings</em> &g
 <li>No time zone.</li>
 <li>No remote-command secrets, no APNS keys.</li>
 <li>No GPS or location data.</li>
-<li><strong>No logs.</strong> Logs are never sent automatically. The existing <em>Settings</em> &gt; <em>Logs</em> sharing flow is unchanged and only triggered by you.</li>
+<li><strong>No logs.</strong> Logs are never sent automatically. The <em>Settings</em> &gt; <em>Logs</em> sharing flow is unchanged and only triggered by you.</li>
 </ul>
-<p>The receiving server also does not log your IP address — the <em>NGINX</em>
-edge zeroes the last octet of <em>IPv4</em> addresses and only retains the
+<p>The receiving server also does not log your IP address: the <em>NGINX</em>
+edge zeroes the last octet of <em>IPv4</em> addresses and keeps only the
 <code>/64</code> prefix of <em>IPv6</em> addresses before anything is written to disk.</p>
 <hr/>
 <h2 id="where-it-goes">Where it goes<a class="headerlink" href="#where-it-goes" title="Link to this section for reference">¶</a></h2>
-<p>Reports are sent over <em>HTTPS</em> to <strong><code>https://lf.bjorkert.se/api/telemetry/checkin</code></strong>,
-which is self-hosted by the maintainer. There is no third-party
-analytics service involved.</p>
+<p>Reports are sent over <em>HTTPS</em> to <strong><code>https://lf.bjorkert.se/api/telemetry/</code></strong>,
+which is self-hosted by the maintainer. No third-party analytics
+service is involved. Stored reports are kept on that server and are
+not shared.</p>
 <hr/>
 <h2 id="how-to-opt-out">How to opt out<a class="headerlink" href="#how-to-opt-out" title="Link to this section for reference">¶</a></h2>
-<p>The toggle lives at <em>Settings</em> &gt; <em>General Settings</em> &gt; <em>Diagnostics</em> &gt;
-<em>Send anonymous usage stats</em>. Turning it off is immediate and persistent.</p>
+<p>The toggle is at <em>Settings</em> &gt; <em>General Settings</em> &gt; <em>Diagnostics</em> &gt;
+<em>Send anonymous usage stats</em>. Turning it off takes effect immediately
+and stays off. From then on nothing is sent.</p>
 <p>The <em>Diagnostics</em> section also has:</p>
 <ul>
-<li><em>What's sent</em> — renders the exact <em><abbr title="JavaScript Object Notation; a standard data interchange format that is text-based and human readable">JSON</abbr></em> your install would send right now,
-  with a <em>Copy</em> button if you want to inspect it more closely.</li>
+<li><em>What's sent</em> — shows exactly what your install would send right now,
+  with a <em>Copy</em> button if you want to look at it more closely.</li>
 <li><em>Privacy</em> — a shorter in-app version of this page.</li>
 </ul>
 <hr/>
 <h2 id="how-often">How often<a class="headerlink" href="#how-often" title="Link to this section for reference">¶</a></h2>
-<p>A check-in is sent at most once every 24 hours, or once after a new
-build is installed (whichever fires first). It runs in the background
-while the app is active or refreshing in the background — <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>
-schedules the next check-in based on when the last one was actually
-sent, so a relaunch a few hours after the previous send simply waits
-out the remainder of the 24 hours.</p>
-<p>If a send fails (network error, the server is unreachable, etc.) the
-last-sent timestamp is not updated, so the next scheduled check tries
-again.</p>
+<p>At most once every 24 hours, plus once on the first start of a new
+version. <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> checks whether a report is due when the app
+starts, when you open it, and while it refreshes in the background, so
+a report goes out even if the app is rarely opened.</p>
+<p>If sending fails (no network, server unreachable, and so on), the app
+waits an hour before it tries again, and the next report includes the
+error category so the maintainers can see why reports go missing.</p>
 <hr/>
 <h2 id="for-the-curious">For the curious<a class="headerlink" href="#for-the-curious" title="Link to this section for reference">¶</a></h2>
 <p>The <em><abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr></em> implementation lives at

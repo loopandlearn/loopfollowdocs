@@ -1138,7 +1138,6 @@
 <li><strong>Recommended alarms</strong> — a set of useful alarms is offered with sensible defaults and a single control each: <strong>Low glucose</strong>, <strong>Urgent low</strong>, <strong>High glucose</strong>, <strong>Fast drop</strong>, and <strong>Missed readings</strong>. When following <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em>, alarms that rely on loop/uploader data are also offered: <strong>Not looping</strong>, <strong>Looping phone battery</strong>, <strong><abbr title="Insulin on Board, affects automated insulin delivery: the current active insulin (above or below the basal rate)">IOB</abbr></strong>, <strong><abbr title="Carbs on Board, affects automated insulin delivery">COB</abbr></strong>, <strong>Sensor change</strong>, <strong>Pump change</strong>, and <strong>Pump insulin</strong>. Alarm types you already have are not offered again.</li>
 <li><strong>Tabs</strong> — arrange which features sit in the tab bar. You can always reach everything through the <a href="#menu-screen">Menu</a>.</li>
 <li><strong>Notifications</strong> — <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> explains why it needs notifications for alarms, then asks <abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr> for permission. Choose <strong>Enable Notifications</strong> or <strong>Not now</strong>.</li>
-<li><strong>Privacy</strong> — optionally share anonymous diagnostics to help improve <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>. Choose <strong>Yes, send anonymous stats</strong> or <strong>No thanks</strong>; you can change this any time in Settings → General → Diagnostics. See <a href="../../privacy/lf-telemetry/" target="_blank">Telemetry</a> for exactly what is and isn't shared.</li>
 <li><strong>You're all set</strong> — a summary with a <strong>Finish</strong> button, plus a few features worth exploring next.</li>
 </ol>
 <p align="center"><img alt="Choose a data source step" src="../img/onboarding-data-source.png" width="280"/>
@@ -1192,11 +1191,12 @@
 <li>The glucose display and the Information Display show the values at that time. They are shaded gray and the time is shown with a clock symbol, so they are not mistaken for current values.</li>
 <li>The forecast the looping app made at that time is drawn on the graph.</li>
 <li>Rows with no stored value for that time show <code>—</code>. For <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em>, <abbr title="Insulin Sensitivity Factor; how many points your blood sugar will drop for each unit of insulin; sometimes called Correction Factor">ISF</abbr>, <abbr title="Carb Ratio; how many grams of carbs are covered by one unit of rapid-acting insulin">CR</abbr> and Target come from the current profile at that time of day.</li>
+<li>The Basal row shows the rate drawn on the graph at that time, including a temp basal that was running then.</li>
 <li>Lift your finger to return to the current values. Alarms and the Live Activity always use the current values.</li>
 </ul>
 </li>
 </ul>
-<p>To show these past values, <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> keeps a copy of the looping app's <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em> status records for the <a href="#graph">Show Days Back</a> period on the phone. It downloads them once and after that only what is new. Changing the <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em> address clears the copy.</p>
+<p>To show these past values, <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> keeps a copy of the looping app's <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em> status records for the <a href="#graph">Show Days Back</a> period on the phone. It downloads them once and after that only what is new. Changing the <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em> address clears the copy. When an update of <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> stores more values in the copy, as the update that adds <a href="#insulin-activity">insulin activity</a> does, the whole period is downloaded again once after updating.</p>
 <h3 id="loop-status"><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr> Status<a class="headerlink" href="#loop-status" title="Link to this section for reference">¶</a></h3>
 <p>A symbol below the glucose age shows the status of the last <code>loop</code>, next to the eventual glucose forecast:</p>
 <table>
@@ -1221,12 +1221,26 @@
 </tr>
 <tr>
 <td style="text-align: center;">⚠️ Not Looping!</td>
-<td style="text-align: left;">No <code>loop</code> has been reported for 15 minutes or more</td>
+<td style="text-align: left;">No <code>loop</code> has been reported for 15 minutes or more. For <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>, see <a href="#when-trio-counts-as-looping">When <abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr> Counts as Looping</a></td>
 </tr>
 </tbody>
 </table>
 <p><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> reads open loop from what the looping app uploads to <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em>: <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> reports it in each status record, and <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> reports its Closed <abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr> setting in the <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em> profile.</p>
 <p>While in open loop, <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> does not upload its full insulin-on-board details, so the <abbr title="Insulin on Board, affects automated insulin delivery: the current active insulin (above or below the basal rate)">IOB</abbr> row shows the value from <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>'s latest suggestion. No temporary basals are set in open loop, so the Basal row shows the scheduled basal from the profile.</p>
+<h4 id="when-trio-counts-as-looping">When <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> Counts as Looping<a class="headerlink" href="#when-trio-counts-as-looping" title="Link to this section for reference">¶</a></h4>
+<p><em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> uploads a status record to <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em> after every <code>loop</code>, also when it could not reach the pump. So <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> (9.0 and newer) counts a <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> <code>loop</code> as completed only when one of these shows it:</p>
+<ul>
+<li><em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> reports that it enacted a change on the pump</li>
+<li><em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> uploads a temp basal or an automatic bolus (SMB) treatment, which shows the pump was reached</li>
+<li><em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> keeps the temp basal it set and gives no bolus, while that temp basal is still running. This needs nothing from the pump, so <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> often uploads nothing else</li>
+</ul>
+<p>What this means:</p>
+<ul>
+<li>A suspended pump counts as not looping, because <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> enacts nothing while the pump is suspended.</li>
+<li>When the pump cannot be reached, Not Looping shows once <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> needs a change from the pump, or when the running temp basal ends.</li>
+<li>A temp basal set by hand in <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> is uploaded like one <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> set, but <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> enacts nothing while it runs. The ⚠️ Not Looping! symbol shows about 15 minutes after a manual temp basal starts, and the Not Looping alarm after the time set in the alarm.</li>
+</ul>
+<p>The temp basals and automatic boluses are read with the other treatments, so keep <a href="#advanced-settings">Download Treatments</a> enabled. With it off, a <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> loop that works but needs no pump change can show Not Looping.</p>
 <h3 id="cgm-sensor-states"><abbr title="continuous glucose monitor, wearable medical device that measures and reports glucose in interstitial fluid">CGM</abbr> Sensor States<a class="headerlink" href="#cgm-sensor-states" title="Link to this section for reference">¶</a></h3>
 <p>When the <abbr title="continuous glucose monitor, wearable medical device that measures and reports glucose in interstitial fluid">CGM</abbr> has no reliable reading, <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> and <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> can upload a note to <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em> with the state the <abbr title="continuous glucose monitor, wearable medical device that measures and reports glucose in interstitial fluid">CGM</abbr> reported, for example <code>CGM: temporarySensorIssue</code>. <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> (8.0 and newer) shows these states:</p>
 <ul>
@@ -1498,6 +1512,10 @@ When you enter your credentials, <em><abbr title="LoopFollow combines custom ale
 <td style="text-align: left;">Choose Light, Dark or System for appearance</td>
 </tr>
 <tr>
+<td style="text-align: left;">App Icon</td>
+<td style="text-align: left;">Choose the Home Screen icon: Classic, Pink, Lavender, Mint, Midnight, Spring, Summer, Autumn or Winter<br/>Each icon follows the Home Screen's light, dark or tinted style<br/>The Apple Watch app keeps the classic icon<br/>See <a href="#app-icon">App Icon</a></td>
+</tr>
+<tr>
 <td style="text-align: left;">Display Small Graph</td>
 <td style="text-align: left;">When enabled, a full history graph is displayed under the main plot. The history is determined by the Number of Days Back chosen in the Graph screen. Tap the small graph to move the main graph to that point in time; drag your finger across it to scrub the main graph in real time</td>
 </tr>
@@ -1543,6 +1561,16 @@ When you enter your credentials, <em><abbr title="LoopFollow combines custom ale
 </tr>
 </tbody>
 </table>
+<h4 id="app-icon">App Icon<a class="headerlink" href="#app-icon" title="Link to this section for reference">¶</a></h4>
+<p>To change the icon on the Home Screen:</p>
+<ol>
+<li>Tap the <a href="#menu-screen">Menu</a> icon, then <strong>Settings</strong></li>
+<li>Tap <strong>General</strong></li>
+<li>Under Display, tap <strong>App Icon</strong></li>
+<li>Tap the icon you want</li>
+</ol>
+<p>The icon on the Home Screen changes right away, and <abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr> shows a short confirmation.</p>
+<p align="center"><img alt="App Icon settings" src="../img/lf-app-icon.png" width="300"/></p>
 <h3 id="graph">Graph<a class="headerlink" href="#graph" title="Link to this section for reference">¶</a></h3>
 <p>These settings are accessed through the Graph row in the Settings screen.</p>
 <table>
@@ -1602,6 +1630,14 @@ When you enter your credentials, <em><abbr title="LoopFollow combines custom ale
 <td style="text-align: left;">Graph of carbs on board over time; default off</td>
 </tr>
 <tr>
+<td style="text-align: left;">Show Insulin Activity Graph</td>
+<td style="text-align: left;">Graph of <a href="#insulin-activity">insulin activity</a> over time, in U/h; default off</td>
+</tr>
+<tr>
+<td style="text-align: left;">Insulin Model</td>
+<td style="text-align: left;">The insulin model <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> uses to compute insulin activity and the <abbr title="Insulin on Board, affects automated insulin delivery: the current active insulin (above or below the basal rate)">IOB</abbr> forecast for <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em>. Choose the same model that is selected in <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em><br/><code>Loop</code> only; default Rapid-Acting – Adults</td>
+</tr>
+<tr>
 <td style="text-align: left;">Show Smoothed BG</td>
 <td style="text-align: left;">Line on the main graph with the glucose value the algorithm used at each <code>loop</code>. In <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> this is the smoothed glucose<br/><code>Trio</code> only; default off</td>
 </tr>
@@ -1611,7 +1647,7 @@ When you enter your credentials, <em><abbr title="LoopFollow combines custom ale
 </tr>
 <tr>
 <td style="text-align: left;">Curve Placement</td>
-<td style="text-align: left;">Shown when an <abbr title="Insulin on Board, affects automated insulin delivery: the current active insulin (above or below the basal rate)">IOB</abbr>, <abbr title="Carbs on Board, affects automated insulin delivery">COB</abbr> or Sensitivity Ratio graph is on<br/><strong>Separate Graphs</strong>: each curve gets its own small graph with its own scale under the main graph<br/><strong>In Main Graph</strong>: the curves are drawn as lines at the bottom of the main graph, below the low line, each scaled to its own range. Negative <abbr title="Insulin on Board, affects automated insulin delivery: the current active insulin (above or below the basal rate)">IOB</abbr> is drawn upward in pink</td>
+<td style="text-align: left;">Shown when an <abbr title="Insulin on Board, affects automated insulin delivery: the current active insulin (above or below the basal rate)">IOB</abbr>, <abbr title="Carbs on Board, affects automated insulin delivery">COB</abbr>, Insulin Activity or Sensitivity Ratio graph is on<br/><strong>Separate Graphs</strong>: each curve gets its own small graph with its own scale under the main graph<br/><strong>In Main Graph</strong>: the curves are drawn as lines at the bottom of the main graph, below the low line, each scaled to its own range. Negative <abbr title="Insulin on Board, affects automated insulin delivery: the current active insulin (above or below the basal rate)">IOB</abbr> is drawn upward in pink and negative insulin activity upward in brown</td>
 </tr>
 <tr>
 <td style="text-align: left;">Height</td>
@@ -1635,6 +1671,21 @@ When you enter your credentials, <em><abbr title="LoopFollow combines custom ale
 </tr>
 </tbody>
 </table>
+<h4 id="insulin-activity">Insulin Activity<a class="headerlink" href="#insulin-activity" title="Link to this section for reference">¶</a></h4>
+<p><abbr title="Insulin on Board, affects automated insulin delivery: the current active insulin (above or below the basal rate)">IOB</abbr> (insulin on board) is how much insulin is still left to act. It jumps up as soon as a bolus is given. Insulin activity is how much insulin is acting right now, in units per hour (U/h). After a bolus it starts at zero, peaks later and then slowly tails off.</p>
+<p>Like <abbr title="Insulin on Board, affects automated insulin delivery: the current active insulin (above or below the basal rate)">IOB</abbr>, insulin activity is shown relative to your scheduled basal rate. Zero means insulin is acting the same as it would with your scheduled basal alone. Negative values mean less than that, for example while the looping app has lowered or stopped basal. With an unchanged basal rate, insulin activity can go no lower than minus the basal rate, which means almost no insulin is acting.</p>
+<ul>
+<li><em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> uploads insulin activity to <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em>.</li>
+<li><em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> does not, so <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> computes it from the boluses and temp basals in <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em> with the <strong>Insulin Model</strong> you choose. Choose the same model that is selected in <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em>. This needs <a href="#advanced-settings">Download Treatments</a> to be enabled; with it off, the Insulin Activity graph, the Ins. Activity row and the forecast stay empty for <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em>.<ul>
+<li>For <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em>, the oldest 6 hours 10 minutes of the <a href="#graph">Show Days Back</a> period stay empty (5 hours 10 minutes with Afrezza). Insulin given before that period may still be acting then, and <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> has not downloaded it.</li>
+</ul>
+</li>
+</ul>
+<p>The <abbr title="Insulin on Board, affects automated insulin delivery: the current active insulin (above or below the basal rate)">IOB</abbr> and Insulin Activity graphs also show a dashed forecast, out to <strong>Hours of Prediction</strong>. It shows where <abbr title="Insulin on Board, affects automated insulin delivery: the current active insulin (above or below the basal rate)">IOB</abbr> and insulin activity are heading if no more insulin is given, counting the insulin already delivered and the temp basal that is running until it ends. <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> computes the forecast for <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em>. For <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> it is shown when <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> uploads it to <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em>; versions that do not upload it show no forecast.</p>
+<div class="admonition warning">
+<p class="admonition-title">Not medical advice</p>
+<p>Insulin activity and the forecast are calculated from a model of how insulin is usually absorbed, not measured in the body. How fast insulin acts varies with injection site, exercise, temperature and more. Talk with your care team about questions on dosing.</p>
+</div>
 <h3 id="information-display">Information Display<a class="headerlink" href="#information-display" title="Link to this section for reference">¶</a></h3>
 <p>These items can be chosen for display on the Home screen. A <abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr> Site is required and must be accessible or the table is blank. </p>
 <blockquote>
@@ -1648,6 +1699,7 @@ When you enter your credentials, <em><abbr title="LoopFollow combines custom ale
 <li>Tap a row to open its detail, where you set its visibility and, for supported rows, <a href="#color-thresholds">color thresholds</a></li>
 </ul>
 </div>
+<p>When the Information Table has more rows than fit next to the glucose display, swipe up and down on the table to see the rest. It scrolls row by row: it stops with a whole row at the top, and a row that only partly fits is hidden until you scroll.</p>
 <table>
 <thead>
 <tr>
@@ -1767,6 +1819,11 @@ When you enter your credentials, <em><abbr title="LoopFollow combines custom ale
 <td style="text-align: left;">Glucose value the algorithm used in the last <code>loop</code>. In <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> this is the smoothed glucose. Hidden by default</td>
 <td style="text-align: center;"><code>Trio</code></td>
 </tr>
+<tr>
+<td style="text-align: left;">Ins. Activity</td>
+<td style="text-align: left;"><a href="#insulin-activity">Insulin activity</a> right now, in U/h. Hidden by default</td>
+<td style="text-align: center;">Both</td>
+</tr>
 </tbody>
 </table>
 <div class="admonition note">
@@ -1791,6 +1848,11 @@ When you enter your credentials, <em><abbr title="LoopFollow combines custom ale
 <td style="text-align: left;"><abbr title="Insulin on Board, affects automated insulin delivery: the current active insulin (above or below the basal rate)">IOB</abbr></td>
 <td style="text-align: center;">high</td>
 <td style="text-align: left;">3 / 5 U</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ins. Activity</td>
+<td style="text-align: center;">high</td>
+<td style="text-align: left;">2 / 4 U/h</td>
 </tr>
 <tr>
 <td style="text-align: left;"><abbr title="Carbs on Board, affects automated insulin delivery">COB</abbr></td>
@@ -1897,6 +1959,7 @@ When you enter your credentials, <em><abbr title="LoopFollow combines custom ale
 </tbody>
 </table>
 <p>When <code>Custom Range</code> is selected, the list stays open and shows two extra rows — <strong>Low</strong> and <strong>High</strong> — entered in the glucose unit you chose above. These same Low and High values also drive the Low and High BG lines drawn on the main graph.</p>
+<p>A reading exactly on the Low or High line counts as in range and is shown in green, the same as in Time in Range. <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> (9.0 and newer) compares the reading and the lines at the precision shown: whole numbers in mg/dL, one decimal in mmol/L. Readings that show the same number always get the same color, on the Home screen and graph, the Live Activity, the watch and in the statistics.</p>
 <h4 id="glycemic-metrics">Glycemic Metrics<a class="headerlink" href="#glycemic-metrics" title="Link to this section for reference">¶</a></h4>
 <p>A long-term estimate of average glycemia, computed from the average glucose for the displayed period.</p>
 <table>
@@ -2016,6 +2079,11 @@ When you enter your credentials, <em><abbr title="LoopFollow combines custom ale
 <p>Export <abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr> Settings, Export Dexcom Share Settings, Export Remote Settings and Export APNS Settings will show a <abbr title="a machine-readable code consisting of an array of black and white squares">QR</abbr> code directly that you can scan with the receiving phone.</p>
 <blockquote>
 <p>Export APNS Settings requires a valid APNS Key ID and APNS Key to be configured first. It transfers only the APNS credentials, so a caregiver setting up a second device can reuse the same key without re-entering it. Importing APNS settings overwrites the existing APNS Key ID and APNS Key on the receiving phone.</p>
+<p>An <abbr title="Apple Push Notification service">APN</abbr> key only works for apps of the Apple Developer account (team) it belongs to. With <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> 9.0 and newer:</p>
+<ul>
+<li>An APNS settings export carries its team. A <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> built with another Apple Developer account refuses it with "The APNS settings … belong to a <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> built with another Apple Developer account".</li>
+<li>When the looping app is built with another Apple Developer account than <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>, Export Remote Settings also carries <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>'s own key, so a phone with a <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> from the same build gets it. That key never replaces a key the receiving phone already has.</li>
+</ul>
 </blockquote>
 <p>Export Alarm Settings will let you select up to 5 alarms at a time to export. If you re-enter the export screen after a successful export, it will mark the exported alarms so that you can export more alarms if needed</p>
 <p align="right"><img alt="Alarm Export" src="../img/alarms-export-first.png" width="300"/>
@@ -2037,11 +2105,12 @@ When you enter your credentials, <em><abbr title="LoopFollow combines custom ale
 <li>Remote Control</li>
 <li><a href="../../hub/lf-hub-overview/" target="_blank"><abbr title="a service that runs online around the clock, watches one person's glucose data and sends alarms, the badge and the Live Activity to the family's phones">LF Hub</abbr></a> (on the phone that sets up the hub)</li>
 </ul>
+<p>A phone that joined <em><abbr title="a service that runs online around the clock, watches one person's glucose data and sends alarms, the badge and the Live Activity to the family's phones">LF Hub</abbr></em> with an invite gets the <em>Live Activity</em> and alarms through the key an admin shares, and its <abbr title="Apple Push Notification service">APN</abbr> settings show <em>Shared by <abbr title="a service that runs online around the clock, watches one person's glucose data and sends alarms, the badge and the Live Activity to the family's phones">LF Hub</abbr></em>. Remote control still needs a key entered on that phone.</p>
 <p>Details about creating <abbr title="Apple Push Notification service">APN</abbr> credentials are found in the <a href="../../remote/remote-control-overview/#apple-push-notifications-system-apns" target="_blank">Remote Control Overview</a></p>
 <h3 id="live-activity">Live Activity<a class="headerlink" href="#live-activity" title="Link to this section for reference">¶</a></h3>
 <p>The Live Activity feature for <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> has the following requirements or it will not update reliably and should not be used.</p>
 <ul>
-<li><strong><abbr title="Apple Push Notification service">APN</abbr> Credentials</strong> must be entered</li>
+<li><strong><abbr title="Apple Push Notification service">APN</abbr> Credentials</strong> must be entered, or, on a phone that joined <a href="../../hub/lf-hub-overview/" target="_blank"><abbr title="a service that runs online around the clock, watches one person's glucose data and sends alarms, the badge and the Live Activity to the family's phones">LF Hub</abbr></a> with an invite, shared by the hub</li>
 <li><strong>Background Refresh</strong> must be enabled<ul>
 <li>Caregivers use Silent Tune or a Bluetooth heartbeat to keep the app alive in the background, or <a href="../../hub/lf-hub-overview/" target="_blank"><abbr title="a service that runs online around the clock, watches one person's glucose data and sends alarms, the badge and the Live Activity to the family's phones">LF Hub</abbr></a>, which keeps the Live Activity up to date while <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> is closed</li>
 <li>If background refresh is not working, the app notifies the user and they should assume Live Activity is also not refreshing</li>
@@ -2248,6 +2317,7 @@ It is still useful for Carplay.</p>
 <p>When you choose Share Logs, <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> first asks you to describe the problem — what time it happened, what you did, and what you expected to happen that didn't. A short description makes it much easier for someone to help.</p>
 <p>After you tap <strong>Share</strong>, the description is saved to a small notice file (with the current date, app version, and build identifier) and the <abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr> share sheet opens with that file together with today's and yesterday's log files. You can then send everything to the device or app of your choice. Leaving the description empty is allowed; the notice file simply records that no description was provided.</p>
 <p>The log files are named <code>LoopFollow YYYY-MM-DD</code>.</p>
+<p><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> (9.0 and newer) keeps only today's and yesterday's log files. Older files are removed when the day changes, and the log files are kept out of iCloud and device backups.</p>
 <hr/>
 <h2 id="build-information">Build Information<a class="headerlink" href="#build-information" title="Link to this section for reference">¶</a></h2>
 <p>This section reports the <code>Version</code> you are using, indicates the <code>Latest Version</code>. In addition, it reports when this app will expire, when it was built and provides details of the <abbr title="version of code within a single repository or workspace repository">branch</abbr> name and <abbr title="a formal change to files in a repository; each commit has an alphanumeric identifier (SHA-1)">commit</abbr> identifier.</p>

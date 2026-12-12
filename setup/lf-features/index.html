@@ -852,7 +852,7 @@
 </ul>
 <h3 id="clearing-and-dismissing">Clearing and dismissing<a class="headerlink" href="#clearing-and-dismissing" title="Link to this section for reference">¶</a></h3>
 <ul>
-<li>A banner clears <strong>automatically</strong> when its source recovers (the next successful download, or a clean heartbeat window) or when you remove that source (<abbr title="website address (Uniform Resource Locator)">URL</abbr>/credentials cleared, device disconnected).</li>
+<li>A banner clears <strong>automatically</strong> when its source recovers (the next successful download, or at most one late heartbeat in the last hour) or when you remove that source (<abbr title="website address (Uniform Resource Locator)">URL</abbr>/credentials cleared, device disconnected).</li>
 <li>Tapping <strong>✕</strong> hides the banner. The same problem stays hidden for about 30 minutes and then reappears if it is still occurring; a <em>different</em> problem appears right away.</li>
 <li>When more than one source has a problem, the most serious message is shown first; dismissing it reveals the next one.</li>
 </ul>
@@ -924,11 +924,11 @@
 <tbody>
 <tr>
 <td style="text-align: left;">Low BG Alert</td>
-<td style="text-align: left;">Alerts when BG goes below a limit, now or in the <a href="#predictive-low-alert">forecast</a></td>
+<td style="text-align: left;">Alerts when BG is at or below a limit, now or in the <a href="#predictive-low-alert">forecast</a></td>
 </tr>
 <tr>
 <td style="text-align: left;">High BG Alert</td>
-<td style="text-align: left;">Alerts when BG rises above a limit</td>
+<td style="text-align: left;">Alerts when BG is at or above a limit</td>
 </tr>
 <tr>
 <td style="text-align: left;">Fast Drop Alert</td>
@@ -948,6 +948,8 @@
 </tr>
 </tbody>
 </table>
+<p>With <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> 9.0 and newer, the BG alarms compare the reading and the limit at the precision shown: whole numbers in mg/dL, one decimal in mmol/L. A Low limit of 3.9 mmol/L fires for every reading that shows 3.9, so an alarm agrees with the number on screen. Fast Drop and Fast Rise round the change the same way, and so does <a href="../lf-setup/#general">Speak BG</a>.</p>
+<p>A reading exactly on an alarm limit alarms, while a reading exactly on a range line is shown in range. If your Low alarm and the Low range line use the same value, a reading on that value is green and still alarms.</p>
 <h4 id="insulin-food">Insulin / Food<a class="headerlink" href="#insulin-food" title="Link to this section for reference">¶</a></h4>
 <table>
 <thead>
@@ -1014,7 +1016,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">Not Looping Alert</td>
-<td style="text-align: left;"><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr> hasn't completed within a configurable number of minutes</td>
+<td style="text-align: left;"><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr> hasn't completed within a configurable number of minutes<br/>For <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>, see <a href="../lf-setup/#when-trio-counts-as-looping">When <abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr> Counts as Looping</a></td>
 </tr>
 <tr>
 <td style="text-align: left;">Looping app expiration</td>
@@ -1125,7 +1127,7 @@ Quick access is provided using these links once you have configured <em><abbr ti
 <li>Dexcom G7/ONE+ sensor</li>
 </ul>
 </li>
-<li><abbr title="Insulet tubeless insulin pump">Omnipod</abbr> DASH pod within Bluetooth range (provides a heartbeat about every 3 minutes)</li>
+<li><abbr title="Insulet tubeless insulin pump">Omnipod</abbr> DASH pod within Bluetooth range (provides a heartbeat about every 5 minutes)</li>
 </ul>
 <p>If you use <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> on your Looping phone for the features offered, you can connect to your own Dexcom device. You don’t need to use an expired device in addition.</p>
 <h4 id="how-do-i-configure-bluetooth-heartbeat">How do I configure Bluetooth Heartbeat?<a class="headerlink" href="#how-do-i-configure-bluetooth-heartbeat" title="Link to this section for reference">¶</a></h4>

@@ -512,6 +512,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#meal-settings">
+<span class="md-ellipsis">
+      
+        Meal Settings
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#credentials-to-enable-loop-remote-control">
 <span class="md-ellipsis">
       
@@ -626,6 +635,18 @@
     
   
     Trio Remote Control
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../remote-profiles/">
+<span class="md-ellipsis">
+    
+  
+    Remote Profiles
   
 
     
@@ -915,6 +936,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#meal-settings">
+<span class="md-ellipsis">
+      
+        Meal Settings
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#credentials-to-enable-loop-remote-control">
 <span class="md-ellipsis">
       
@@ -1092,8 +1122,8 @@
 <p>The Meal screen sends remote carbs to <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em>:</p>
 <ul>
 <li><strong>Carbs Amount</strong> — up to the <strong>Max Carbs</strong> guardrail set in Remote Settings.</li>
-<li><strong>Time</strong> — defaults to now; the − / + buttons move it in 5-minute steps, or tap the time to pick it directly. Entries can be backdated up to 12 hours or set up to 1 hour into the future.</li>
-<li><strong>Food Type</strong> — the emoji shortcuts also set the absorption time: 🍭 30 minutes, 🌮 3 hours, 🍕 5 hours. The plate opens a custom picker; absorption time can be set between 0.5 and 8 hours.</li>
+<li><strong>Time</strong> — defaults to now; the − / + buttons move it in 5-minute steps, or tap the time to pick it directly. Entries can be backdated up to 12 hours or set up to 1 hour into the future (the default; see <a href="#meal-settings">Meal Settings</a> to allow up to 4 hours).</li>
+<li><strong>Food Type</strong> — the emoji shortcuts also set the absorption time: 🍭 30 minutes (adjustable in <a href="#meal-settings">Meal Settings</a>), 🌮 3 hours, 🍕 5 hours. The plate opens a custom picker; absorption time can be set between 0.5 and 8 hours.</li>
 <li><strong>Security</strong> — the current one-time password (OTP) is displayed with its remaining lifetime. Codes rotate every 30 seconds, and each code can authorize only <strong>one</strong> command — after sending, the Send button stays disabled until the next code is issued.</li>
 </ul>
 <p>Tapping <strong>Send Carbs</strong> shows a confirmation of the entry before anything is sent.</p>
@@ -1127,7 +1157,7 @@
 </tr>
 </tbody>
 </table>
-<p>Carb entries can be edited or deleted from 23 hours after their time to 1 hour before it, so an entry set up to 1 hour into the future can be changed as well.</p>
+<p>Carb entries can be edited or deleted from 23 hours after their time to 1 hour before it, so an entry set up to 1 hour into the future can be changed as well. When <strong>Max Future Carbs</strong> in <a href="#meal-settings">Meal Settings</a> is longer, the same limit applies to editing.</p>
 <h4 id="remote-carb-edit-customization">remote-carb-edit Customization<a class="headerlink" href="#remote-carb-edit-customization" title="Link to this section for reference">¶</a></h4>
 <p>The capability described above requires the remote_carb_edit customization in the <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> app as well as <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> version 8.0 or newer. When the customization is not applied, the carb entry details show "Editing carbs needs the remote carb edit customization in <abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr>."</p>
 <ul>
@@ -1210,36 +1240,11 @@ or <strong>Quick-Pick Meals</strong> in the app for a short in-screen explanatio
 <h3 id="profiles">Profiles<a class="headerlink" href="#profiles" title="Link to this section for reference">¶</a></h3>
 <div class="admonition info">
 <p class="admonition-title">Available in <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> 8.0 and newer</p>
+<p>Creating, editing, renaming and deleting profiles and changing scheduled switches are available in <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> 9.0 and newer.</p>
 </div>
-<p>The <strong>Profiles</strong> button enables remote modification of the active profile in <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> when the associated <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> app is built using the <a href="#profiles-customization">profiles customization</a>.</p>
-<p>This new feature lists the profiles saved in <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> under <em>Saved profiles</em>, with the active one marked <em>Active</em>. <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> reads them from what <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> uploads to <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em>, and the time of that upload is shown under the list.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">Saved profiles</th>
-<th style="text-align: center;">Review before activating</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;"><img alt="list of saved Loop profiles" src="../img/lf-lrc-profiles.png" width="300"/></td>
-<td style="text-align: center;"><img alt="preview of a Loop profile" src="../img/lf-lrc-profile-preview.png" width="300"/></td>
-</tr>
-</tbody>
-</table>
-<p>Tap a profile to review it before anything is sent. The screen shows the values <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> will use: correction range, carb ratios, basal rates with the daily total, and insulin sensitivities.</p>
-<ul>
-<li>Tap <strong>Activate Profile</strong> and confirm. You must then confirm your identity with Face ID, Touch ID or your passcode before the command is sent.</li>
-<li><em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> replaces its correction range, carb ratios, basal rates and insulin sensitivities with the profile's values, and writes the basal rates to the pump.</li>
-<li>While <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> waits for <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em>'s reply, the button shows <em>Waiting for <abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr>...</em>. Only one profile switch can be pending at a time.</li>
-<li>The reply is shown as <em>Profile Activated</em>, <em>Profile Not Activated</em> with the reason, or <em>No Reply From <abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em>.</li>
-</ul>
-<h4 id="profiles-customization">profiles Customization<a class="headerlink" href="#profiles-customization" title="Link to this section for reference">¶</a></h4>
-<p>Switching profiles needs <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> built with the Profile Save &amp; Load customization, added with the <abbr title="A support group with mentors and developers who support the OS-AID community">Loop and Learn</abbr> Customization Select script. Without it, the button is gray, and tapping it shows <em>Profiles Not Available</em>. If no profiles are listed, save them in <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> under Settings → Profiles.</p>
-<p>The profiles Customization was updated in 2026 October so you may need to update your <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> build with the a fresh customization as well as building a version of <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> version 8.0 or newer on the caregiver phone.</p>
-<ul>
-<li><a href="https://www.loopandlearn.org/loop-features-in-development/#profiles">Profiles Customization</a></li>
-</ul>
+<p>The <strong>Profiles</strong> button opens the profiles saved in <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em>. With <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> built with the <a href="https://www.loopandlearn.org/loop-features-in-development/#profiles">Profiles Customization</a>, you can review, activate, create, edit, rename and delete them, and change the weekly scheduled switches. With a <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> built with an earlier version of the customization, you can only review and activate them.</p>
+<p>Activating a profile, editing the active profile, or a scheduled switch changes insulin dosing right away. Agree on profiles and any change to them with the care team.</p>
+<p>See <a href="../remote-profiles/">Remote Profiles</a> for how it works, what <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> needs, and what the replies mean.</p>
 <hr/>
 <h2 id="faqs-for-remote-commands">FAQs for Remote Commands<a class="headerlink" href="#faqs-for-remote-commands" title="Link to this section for reference">¶</a></h2>
 <ol>
@@ -1375,6 +1380,35 @@ or <strong>Quick-Pick Meals</strong> in the app for a short in-screen explanatio
 </li>
 </ul>
 </div>
+<h3 id="meal-settings">Meal Settings<a class="headerlink" href="#meal-settings" title="Link to this section for reference">¶</a></h3>
+<div class="admonition info">
+<p class="admonition-title">Available in <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> 9.0 and newer</p>
+</div>
+<p>The Meal Settings section in the <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> Settings, Remote screen has two settings for <a href="#remote-meal">Remote Meal</a>. Change them only when the <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> app is built with the matching customization.</p>
+<p align="center"><img alt="Loop meal settings in Remote Settings" src="../img/lf-lrc-meal-settings.png" width="400"/></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">🍭 Absorption Time</td>
+<td style="text-align: left;">The absorption time set by the 🍭 button. 30 min by default, which matches <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em>. Choose 2 hr if <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> is built with the <a href="https://www.loopandlearn.org/custom-code/#2hlollipop">2hlollipop Customization</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max Future Carbs</td>
+<td style="text-align: left;">How far into the future carbs can be entered or moved when editing. 1 hr by default, up to 4 hr. Choose 4 hr if <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> is built with the <a href="https://www.loopandlearn.org/custom-code/#future-carbs">future_carbs_4h Customization</a>.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Match the <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> app</p>
+<p><em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> without the future_carbs_4h customization refuses carbs more than 1 hour into the future, even when <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> allows them.</p>
+</div>
+<p>Both settings are included when you <a href="../../setup/lf-setup/#export-settings" target="_blank">export remote settings</a>. The watch app keeps 30 minutes for 🍭.</p>
 <h3 id="credentials-to-enable-loop-remote-control">Credentials to Enable <abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr> Remote Control<a class="headerlink" href="#credentials-to-enable-loop-remote-control" title="Link to this section for reference">¶</a></h3>
 <p>When you select <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> Remote Control as the Remote Type in the <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> app, you must fill in the following under <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> Settings, <abbr title="Apple Push Notification service">APN</abbr> and <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> Settings, Remote Control.</p>
 <ul>

@@ -386,6 +386,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#snooze">
+<span class="md-ellipsis">
+      
+        Snooze
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#statistics">
 <span class="md-ellipsis">
       
@@ -644,6 +653,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#snooze">
+<span class="md-ellipsis">
+      
+        Snooze
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#statistics">
 <span class="md-ellipsis">
       
@@ -766,7 +784,7 @@
 <p>The watch app comes with <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>. If it does not appear on your watch after you install or update <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>, open the <em>Watch</em> app on your <em>iPhone</em>, scroll to <em>Available Apps</em> and tap <em>Install</em> next to <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>.</p>
 <p>Open the watch app once while the <em>iPhone</em> is nearby, so it can receive what it needs to work without the <em>iPhone</em>. Until the <em>iPhone</em> has sent its first data, the watch shows <em>Waiting for <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> on iPhone</em>.</p>
 <h2 id="using-the-watch-app">Using the Watch App<a class="headerlink" href="#using-the-watch-app" title="Link to this section for reference">¶</a></h2>
-<p>Turn the Digital Crown, or swipe up and down, to move between the pages: Glucose, Graph, Statistics and Info.</p>
+<p>Turn the Digital Crown, or swipe up and down, to move between the pages: <a href="#glucose">Glucose</a>, <a href="#graph">Graph</a>, <a href="#snooze">Snooze</a>, <a href="#statistics">Statistics</a> and <a href="#info">Info</a>.</p>
 <h3 id="glucose">Glucose<a class="headerlink" href="#glucose" title="Link to this section for reference">¶</a></h3>
 <table>
 <thead>
@@ -801,7 +819,7 @@
 <li>A graph of the last two hours</li>
 <li>Buttons for remote commands at the bottom, see <a href="#remote-commands">Remote Commands</a></li>
 </ul>
-<p>When an alarm is sounding on the <em>iPhone</em>, its name is shown at the top of the page. Tap it to snooze the alarm on the <em>iPhone</em>. The watch app has no alarms of its own.</p>
+<p>When an alarm is sounding on the <em>iPhone</em>, its name is shown at the top of the page. Tap it to snooze the alarm on the <em>iPhone</em>. The watch app has no alarms of its own. To snooze alarms before they sound, use the <a href="#snooze">Snooze</a> page.</p>
 <p>When you lower your wrist and the screen dims, only the glucose value and the minutes since the reading stay on the screen.</p>
 <h3 id="graph">Graph<a class="headerlink" href="#graph" title="Link to this section for reference">¶</a></h3>
 <table>
@@ -825,13 +843,39 @@
 <li>Tap the button in the top corner to switch between 1, 3, 6, 12 and 24 hours. The graph starts at 3 hours.</li>
 <li>Tap the graph to look back in time. The graph opens on a screen of its own, where the Digital Crown moves the marker back in 5-minute steps, up to 24 hours. Below the graph you see the time at the marker, the glucose with a dot in its range color, and any carbs and bolus at that time, followed by the override that was running then. Tap the graph or go back to return.</li>
 </ul>
+<h3 id="snooze">Snooze<a class="headerlink" href="#snooze" title="Link to this section for reference">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Alarms active</th>
+<th style="text-align: center;">Snoozed</th>
+<th style="text-align: center;">Snooze options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="LoopFollow watch snooze page with alarms active" src="../img/watch-snooze.png" width="200"/></td>
+<td style="text-align: center;"><img alt="LoopFollow watch snooze page while snoozed" src="../img/watch-snooze-snoozed.png" width="200"/></td>
+<td style="text-align: center;"><img alt="LoopFollow watch snooze options" src="../img/watch-snooze-options.png" width="200"/></td>
+</tr>
+</tbody>
+</table>
+<p>The Snooze page does the same as <a href="../lf-features/#snooze-all-alarms">Snooze All Alarms</a> on the <em>iPhone</em>: it silences every alarm until the time you choose, also alarms that have not sounded yet. The page shows <em>Alarms active</em>, or the time left and <em>Snoozed until</em> with the end time.</p>
+<p>Tap the bell to choose:</p>
+<ul>
+<li><strong>End Snooze</strong> (when snoozed) turns the alarms back on</li>
+<li><strong>+ 30 minutes</strong> (when snoozed) extends the snooze</li>
+<li><strong>30 minutes</strong>, <strong>1 hour</strong>, <strong>2 hours</strong> or <strong>4 hours</strong></li>
+<li><strong>Until a time…</strong> picks the end time with the Digital Crown or − / +, in quarter hours, up to 24 hours ahead</li>
+</ul>
+<p>The snooze is set on the <em>iPhone</em>, so the watch must be able to reach it. When the watch is fetching the data itself, the page shows <em>Snoozing needs the iPhone</em> in orange.</p>
 <h3 id="statistics">Statistics<a class="headerlink" href="#statistics" title="Link to this section for reference">¶</a></h3>
 <p align="center"><img alt="LoopFollow watch statistics page" src="../img/watch-stats.png" width="200"/></p>
 <p>The same statistics as under the graph on the <em>iPhone</em>: time low, in range and high, average glucose, GMI or estimated A1C, and standard deviation. They cover the same period as on the <em>iPhone</em>: the last 24 hours, or today since midnight, as chosen with <em>Stats Period</em> in <a href="../lf-setup/#general">Settings: General</a>.</p>
 <p>When the watch is fetching on its own, an orange line shows the time of the <em>iPhone</em>'s latest statistics, for example <em>From the iPhone at 14:05</em>.</p>
 <h3 id="info">Info<a class="headerlink" href="#info" title="Link to this section for reference">¶</a></h3>
 <p align="center"><img alt="LoopFollow watch info page" src="../img/watch-info.png" width="200"/></p>
-<p>The <em>iPhone</em> info table: the same rows, in the same order, with the same colors as set up in <em>Info Display</em> on the <em>iPhone</em>.</p>
+<p>The <em>iPhone</em> info table: the same rows, in the same order, with the same colors as set up in <em>Info Display</em> on the <em>iPhone</em>. This includes the <a href="../lf-setup/#insulin-activity">Ins. Activity</a> row (<em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> 9.0 and newer) when it is shown on the <em>iPhone</em>.</p>
 <h2 id="complications">Complications<a class="headerlink" href="#complications" title="Link to this section for reference">¶</a></h2>
 <p>You can add <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> to your watch face. Edit the watch face, choose a complication slot and pick <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>. All sizes show glucose, trend and the minutes since the reading. The rectangular, corner and inline sizes also show the change since the previous reading, and the rectangular size adds a two-hour graph.</p>
 <p><abbr title="Apple watch operating system; must be compatible with phone iOS">watchOS</abbr> decides how often complications refresh, so a complication can lag behind the watch app. Always check the minutes shown next to the value. See <a href="../../faqs/lf-faqs/#watch-complication">Why does the watch complication lag behind?</a></p>

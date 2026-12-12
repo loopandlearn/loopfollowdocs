@@ -412,6 +412,15 @@
 <nav aria-label="New Feature Highlights" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#version-900">
+<span class="md-ellipsis">
+      
+        Version 9.0.0
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#version-800">
 <span class="md-ellipsis">
       
@@ -496,6 +505,15 @@
 </a>
 <nav aria-label="Version Compatibility" class="md-nav">
 <ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#loopfollow-version-90-and-newer">
+<span class="md-ellipsis">
+      
+        LoopFollow Version 9.0 and newer
+      
+    </span>
+</a>
+</li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#loopfollow-version-80-and-newer">
 <span class="md-ellipsis">
@@ -600,6 +618,15 @@
 <nav aria-label="New Feature Highlights" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#version-900">
+<span class="md-ellipsis">
+      
+        Version 9.0.0
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#version-800">
 <span class="md-ellipsis">
       
@@ -685,6 +712,15 @@
 <nav aria-label="Version Compatibility" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#loopfollow-version-90-and-newer">
+<span class="md-ellipsis">
+      
+        LoopFollow Version 9.0 and newer
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#loopfollow-version-80-and-newer">
 <span class="md-ellipsis">
       
@@ -745,10 +781,50 @@
 <h1>History</h1>
 <hr/>
 <h2 id="new-feature-highlights">New Feature Highlights<a class="headerlink" href="#new-feature-highlights" title="Link to this section for reference">¶</a></h2>
+<h3 id="version-900">Version 9.0.0<a class="headerlink" href="#version-900" title="Link to this section for reference">¶</a></h3>
+<div class="admonition important">
+<p class="admonition-title">Browser Builders: one-time update</p>
+<p><abbr title="a service that runs online around the clock, watches one person's glucose data and sends alarms, the badge and the Live Activity to the family's phones">LF Hub</abbr> adds one identifier. Before your first build of v9.0.0, run <code>Add Identifiers</code>, add the <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> <abbr title="a unique identifier that Apple users for a given app, yours has your TEAMID embedded in it">App Group</abbr> to the <code>LoopFollow Notification Service</code> identifier and run <code>Create Certificates</code>, as described in <a href="../../build/lf-browser-build/#update-to-loopfollow-v9" target="_blank">Update to <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> v9</a>. Until then, the automatic build fails with <code>The LoopFollow Notification Service identifier is not set up yet</code>.</p>
+</div>
+<div class="admonition tip">
+<p>New with <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> v9.0.0:</p>
+<ul>
+<li><a href="../../hub/lf-hub-overview/" target="_blank"><abbr title="a service that runs online around the clock, watches one person's glucose data and sends alarms, the badge and the Live Activity to the family's phones">LF Hub</abbr></a>: a service that runs online sends the alarms, badge, Live Activity and Speak BG to every phone in the family, so <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> does not have to stay running (needs <abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr> 26 or newer and a hub)</li>
+<li><a href="../../remote/remote-profiles/" target="_blank">Remote Profiles</a>: create, edit, rename, delete and activate <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> and <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> profiles, and change their scheduled switches<ul>
+<li>Needs <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> built with the <a href="https://www.loopandlearn.org/loop-features-in-development/#profiles" target="_blank">Profiles Customization</a>, or a <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> version with therapy profiles. At the time of this release, <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> has them only in its <code>dev</code> <abbr title="version of code within a single repository or workspace repository">branch</abbr>. See <a href="../../remote/remote-profiles/#what-you-need" target="_blank">What you need</a></li>
+<li>Profiles that no longer fit the limits from <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> are marked <a href="../../remote/remote-profiles/#profiles-outside-the-limits" target="_blank">Outside Limits</a></li>
+<li>A sent profile switch shows as waiting in the profile list</li>
+</ul>
+</li>
+<li><a href="../../setup/lf-setup/#insulin-activity" target="_blank">Insulin activity graph and <abbr title="Insulin on Board, affects automated insulin delivery: the current active insulin (above or below the basal rate)">IOB</abbr> forecast</a>, with an Ins. Activity row for the Home screen</li>
+<li>A <a href="../../setup/apple-watch/#snooze" target="_blank">Snooze page</a> in the Apple Watch app snoozes all alarms ahead of time</li>
+<li><a href="../../setup/lf-setup/#app-icon" target="_blank">App Icon</a>: choose one of 9 Home Screen icons</li>
+<li><em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> <a href="../../remote/remote-control-loop/#meal-settings" target="_blank">Meal Settings</a>: the 🍭 absorption time and how far ahead carbs can be entered</li>
+<li><em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> remote meals: <strong>Adjust meal time</strong> replaces Schedule for later, so a meal can be entered earlier or later than now</li>
+<li>Remote bolus and carb commands carry the newest treatment <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> had seen, so the AID app can refuse a command when insulin or carbs were added that you had not seen. <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> commands now expire after 12 minutes; <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> needs the <a href="../../remote/remote-command-errors/#remote-window-customization" target="_blank">Remote Window customization</a> to use the extra time and the check</li>
+<li>Anonymous <a href="../../privacy/lf-telemetry/" target="_blank">usage stats</a> are on by default; turn them off in Settings → General Settings → Diagnostics</li>
+<li>The running temp basal is shown in the info table while scrubbing the main graph</li>
+<li>The info table scrolls row by row and hides rows that only partly fit</li>
+<li>A glucose value exactly on the low or high range line shows in range, and alarm thresholds are compared at the displayed precision</li>
+<li><a href="../../setup/lf-setup/#when-trio-counts-as-looping" target="_blank">Not Looping for <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em></a> follows the last enacted determination, temp basal and SMB treatments, and cycles that keep a temp basal <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> set. A manual temp basal shows Not Looping again about 15 minutes after it starts</li>
+<li>The DASH heartbeat is expected every 5 minutes</li>
+<li>The Live Activity restarts when <abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr> removes it after an app update</li>
+<li>Smaller log files, kept out of backups</li>
+<li>Fixes:<ul>
+<li>Other audio is no longer ducked after an alarm</li>
+<li>A zero-duration temp basal is treated as ended at its start</li>
+<li>Night ends at day start when night starts after midnight</li>
+<li>The Remote screens stay open while data reloads when Remote is a tab</li>
+<li>Sensor and pump change reminders are shown in hours during onboarding</li>
+<li>The Apple Watch app no longer stops when it fetches from <abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr> on its own on some watches</li>
+</ul>
+</li>
+</ul>
+</div>
 <h3 id="version-800">Version 8.0.0<a class="headerlink" href="#version-800" title="Link to this section for reference">¶</a></h3>
 <div class="admonition important">
 <p class="admonition-title">Browser Builders: one-time update</p>
-<p>The Apple Watch app adds 2 identifiers. Before your first build of v8.0.0, run <code>Add Identifiers</code> and add the <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> <abbr title="a unique identifier that Apple users for a given app, yours has your TEAMID embedded in it">App Group</abbr> to the <code>LoopFollow Watch App</code> and <code>LoopFollow Watch Complications</code> identifiers, as described in <a href="../../build/lf-browser-build/#update-to-loopfollow-v8" target="_blank">Update to <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> v8</a>. Until then, the automatic build fails with <code>The Apple Watch app identifiers are not set up yet</code>.</p>
+<p>The Apple Watch app adds two identifiers. Before your first build of v8.0.0, run <code>Add Identifiers</code> and add the <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> <abbr title="a unique identifier that Apple users for a given app, yours has your TEAMID embedded in it">App Group</abbr> to the <code>LoopFollow Watch App</code> and <code>LoopFollow Watch Complications</code> identifiers, as described in <a href="../../build/lf-browser-build/#update-to-loopfollow-v8" target="_blank">Update to <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> v8</a>. Until then, the automatic build fails with <code>The Apple Watch app identifiers are not set up yet</code>.</p>
 </div>
 <div class="admonition tip">
 <p>New with <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> v8.0.0:</p>
@@ -877,8 +953,12 @@
 </thead>
 <tbody>
 <tr>
+<td style="text-align: left;">9.0</td>
+<td style="text-align: left;"><abbr title="a service that runs online around the clock, watches one person's glucose data and sends alarms, the badge and the Live Activity to the family's phones">LF Hub</abbr> - Browser Builders must add the <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> <abbr title="a unique identifier that Apple users for a given app, yours has your TEAMID embedded in it">App Group</abbr> to one new identifier<br/>see <a href="../../build/lf-browser-build/#update-to-loopfollow-v9" target="_blank">Browser Build: Update to <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> v9</a>; remote create, edit and delete of <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> and <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> profiles (<em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> with the Profiles Customization; <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> not yet released); insulin activity graph</td>
+</tr>
+<tr>
 <td style="text-align: left;">8.0</td>
-<td style="text-align: left;">Apple Watch app with complications and remote commands - Browser Builders must add the <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> <abbr title="a unique identifier that Apple users for a given app, yours has your TEAMID embedded in it">App Group</abbr> to 2 new identifiers<br/>see <a href="../../build/lf-browser-build/#update-to-loopfollow-v8" target="_blank">Browser Build: Update to <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> v8</a>; remote edit or delete of meals and carbs</td>
+<td style="text-align: left;">Apple Watch app with complications and remote commands - Browser Builders must add the <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> <abbr title="a unique identifier that Apple users for a given app, yours has your TEAMID embedded in it">App Group</abbr> to two new identifiers<br/>see <a href="../../build/lf-browser-build/#update-to-loopfollow-v8" target="_blank">Browser Build: Update to <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> v8</a>; remote edit or delete of meals and carbs</td>
 </tr>
 <tr>
 <td style="text-align: left;">7.1</td>
@@ -926,10 +1006,17 @@
 <h2 id="version-compatibility">Version Compatibility<a class="headerlink" href="#version-compatibility" title="Link to this section for reference">¶</a></h2>
 <p>This section consolidates version requirements for <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> to work with <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> and <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>, and provides historical context for how remote control has evolved.</p>
 <p>It also lists updates to the method for using Browser Build.</p>
+<h3 id="loopfollow-version-90-and-newer"><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> Version 9.0 and newer<a class="headerlink" href="#loopfollow-version-90-and-newer" title="Link to this section for reference">¶</a></h3>
+<p>With the addition of <abbr title="a service that runs online around the clock, watches one person's glucose data and sends alarms, the badge and the Live Activity to the family's phones">LF Hub</abbr> to <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>, the build directions for browser build were updated.</p>
+<ul>
+<li>If you use Browser Build, your automatic build will fail until you run <code>Add Identifiers</code> again, add the <code>LoopFollow App Group</code> to the new <code>LoopFollow Notification Service</code> identifier and run <code>Create Certificates</code>.</li>
+<li>Instructions start here: <a href="../../build/lf-browser-build/#update-to-loopfollow-v9" target="_blank">Update to <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> v9</a></li>
+<li>The <em>iPhone</em> app still requires <abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr> 18 or newer. <a href="../../hub/lf-hub-overview/" target="_blank"><abbr title="a service that runs online around the clock, watches one person's glucose data and sends alarms, the badge and the Live Activity to the family's phones">LF Hub</abbr></a> requires <abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr> 26 or newer on every phone that uses it.</li>
+</ul>
 <h3 id="loopfollow-version-80-and-newer"><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> Version 8.0 and newer<a class="headerlink" href="#loopfollow-version-80-and-newer" title="Link to this section for reference">¶</a></h3>
 <p>With the addition of the Apple Watch app to <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>, the build directions for browser build were updated.</p>
 <ul>
-<li>If you use Browser Build, your automatic build will fail until you run <code>Add Identifiers</code> again and add the <code>LoopFollow App Group</code> to the 2 new identifiers: <code>LoopFollow Watch App</code> and <code>LoopFollow Watch Complications</code>.</li>
+<li>If you use Browser Build, your automatic build will fail until you run <code>Add Identifiers</code> again and add the <code>LoopFollow App Group</code> to the two new identifiers: <code>LoopFollow Watch App</code> and <code>LoopFollow Watch Complications</code>.</li>
 <li>Instructions start here: <a href="../../build/lf-browser-build/#update-to-loopfollow-v8" target="_blank">Update to <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> v8</a></li>
 <li>The Apple Watch app requires <abbr title="Apple watch operating system; must be compatible with phone iOS">watchOS</abbr> 10 or newer. The <em>iPhone</em> app still requires <abbr title="operating system used by Apple Mobile devices (iPhone, iPod, iPad)">iOS</abbr> 18 or newer.</li>
 </ul>

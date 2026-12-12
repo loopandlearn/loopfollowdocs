@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Documentation of LoopFollow, a companion for Loop and Trio AID systems for iOS." name="description"/>
+<meta content="Loop and Learn" name="author"/>
+<link href="https://loopfollowdocs.org/remote/remote-profiles/" rel="canonical"/>
+<link href="../remote-control-trio/" rel="prev"/>
+<link href="../remote-command-errors/" rel="next"/>
+<link href="../../assets/images/favicon.ico" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
+<title>Remote Profiles - LoopFollowDocs</title>
+<link href="../../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../assets/stylesheets/primary_color.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/extra.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="light-blue" data-md-color-primary="medium-blue" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#remote-profiles">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+</div>
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="LoopFollowDocs" class="md-header__button md-logo" data-md-component="logo" href="../.." title="LoopFollowDocs">
+<img alt="logo" src="../../assets/images/loopfollow-logo.png"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            LoopFollowDocs
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Remote Profiles
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="light-blue" data-md-color-media="(prefers-color-scheme)" data-md-color-primary="medium-blue" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</label>
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="light-blue" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="medium-blue" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_2" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</label>
+<input aria-label="Switch to auto (use System Preferences)" class="md-option" data-md-color-accent="light-blue" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="medium-blue" data-md-color-scheme="slate" id="__palette_2" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to auto (use System Preferences)">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<a aria-label="Share" class="md-search__icon md-icon" data-clipboard="" data-clipboard-text="" data-md-component="search-share" href="javascript:void(0)" tabindex="-1" title="Share">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"></path></svg>
+</a>
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/loopandlearn/loopfollowdocs/" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</div>
+<div class="md-source__repository">
+    loopandlearn/loopfollowdocs
+  </div>
+</a>
+</div>
+</nav>
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../..">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../setup/lf-setup/">
+          
+  
+  
+    
+  
+  Setup and Features
+
+        </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../remote-control-overview/">
+          
+  
+  
+    
+  
+  Remote Control
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../build/build-options/">
+          
+  
+  
+    
+  
+  Build
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../android/lf-android/">
+          
+  
+  
+    
+  
+  Android
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../privacy/lf-telemetry/">
+          
+  
+  
+    
+  
+  Privacy
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../hub/lf-hub-overview/">
+          
+  
+  
+    
+  
+  LF Hub
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../faqs/lf-faqs/">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../translate/">
+          
+  
+  
+    
+  
+  Translate
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="LoopFollowDocs" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="LoopFollowDocs">
+<img alt="logo" src="../../assets/images/loopfollow-logo.png"/>
+</a>
+    LoopFollowDocs
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/loopandlearn/loopfollowdocs/" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</div>
+<div class="md-source__repository">
+    loopandlearn/loopfollowdocs
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+<a class="md-nav__link" href="../../setup/lf-setup/">
+<span class="md-ellipsis">
+    
+  
+    Setup and Features
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Remote Control
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Remote Control
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../remote-control-overview/">
+<span class="md-ellipsis">
+    
+  
+    Remote Control Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../remote-control-loop/">
+<span class="md-ellipsis">
+    
+  
+    Loop Remote Control
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../remote-control-trio/">
+<span class="md-ellipsis">
+    
+  
+    Trio Remote Control
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Remote Profiles
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Remote Profiles
+  
+
+    
+  </span>
+</a>
+<nav aria-label="On this Page" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      On this Page
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#remote-profiles">
+<span class="md-ellipsis">
+      
+        Remote Profiles
+      
+    </span>
+</a>
+<nav aria-label="Remote Profiles" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#quick-access">
+<span class="md-ellipsis">
+      
+        Quick Access
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#words-used-on-this-page">
+<span class="md-ellipsis">
+      
+        Words used on this page
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-you-need">
+<span class="md-ellipsis">
+      
+        What you need
+      
+    </span>
+</a>
+<nav aria-label="What you need" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#on-the-caregiver-phone">
+<span class="md-ellipsis">
+      
+        On the caregiver phone
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#for-loop">
+<span class="md-ellipsis">
+      
+        For Loop
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#for-trio">
+<span class="md-ellipsis">
+      
+        For Trio
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#limits-from-the-app">
+<span class="md-ellipsis">
+      
+        Limits from the app
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#view-profiles">
+<span class="md-ellipsis">
+      
+        View profiles
+      
+    </span>
+</a>
+<nav aria-label="View profiles" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#profiles-outside-the-limits">
+<span class="md-ellipsis">
+      
+        Profiles outside the limits
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#activate-a-profile">
+<span class="md-ellipsis">
+      
+        Activate a profile
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#create-a-profile">
+<span class="md-ellipsis">
+      
+        Create a profile
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#edit-a-profile">
+<span class="md-ellipsis">
+      
+        Edit a profile
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#rename-a-profile">
+<span class="md-ellipsis">
+      
+        Rename a profile
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#delete-a-profile">
+<span class="md-ellipsis">
+      
+        Delete a profile
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-review-screen">
+<span class="md-ellipsis">
+      
+        The review screen
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#scheduled-switches">
+<span class="md-ellipsis">
+      
+        Scheduled switches
+      
+    </span>
+</a>
+<nav aria-label="Scheduled switches" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pause-or-resume-a-start">
+<span class="md-ellipsis">
+      
+        Pause or resume a start
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#change-the-starts">
+<span class="md-ellipsis">
+      
+        Change the starts
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#replies-waiting-and-refusals">
+<span class="md-ellipsis">
+      
+        Replies, waiting and refusals
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../remote-command-errors/">
+<span class="md-ellipsis">
+    
+  
+    Remote Command Errors
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+<a class="md-nav__link" href="../../build/build-options/">
+<span class="md-ellipsis">
+    
+  
+    Build
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+<a class="md-nav__link" href="../../android/lf-android/">
+<span class="md-ellipsis">
+    
+  
+    Android
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+<a class="md-nav__link" href="../../privacy/lf-telemetry/">
+<span class="md-ellipsis">
+    
+  
+    Privacy
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+<a class="md-nav__link" href="../../hub/lf-hub-overview/">
+<span class="md-ellipsis">
+    
+  
+    LF Hub
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+<a class="md-nav__link" href="../../faqs/lf-faqs/">
+<span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+<a class="md-nav__link" href="../../translate/">
+<span class="md-ellipsis">
+    
+  
+    Translate
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="On this Page" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      On this Page
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#remote-profiles">
+<span class="md-ellipsis">
+      
+        Remote Profiles
+      
+    </span>
+</a>
+<nav aria-label="Remote Profiles" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#quick-access">
+<span class="md-ellipsis">
+      
+        Quick Access
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#words-used-on-this-page">
+<span class="md-ellipsis">
+      
+        Words used on this page
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-you-need">
+<span class="md-ellipsis">
+      
+        What you need
+      
+    </span>
+</a>
+<nav aria-label="What you need" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#on-the-caregiver-phone">
+<span class="md-ellipsis">
+      
+        On the caregiver phone
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#for-loop">
+<span class="md-ellipsis">
+      
+        For Loop
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#for-trio">
+<span class="md-ellipsis">
+      
+        For Trio
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#limits-from-the-app">
+<span class="md-ellipsis">
+      
+        Limits from the app
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#view-profiles">
+<span class="md-ellipsis">
+      
+        View profiles
+      
+    </span>
+</a>
+<nav aria-label="View profiles" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#profiles-outside-the-limits">
+<span class="md-ellipsis">
+      
+        Profiles outside the limits
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#activate-a-profile">
+<span class="md-ellipsis">
+      
+        Activate a profile
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#create-a-profile">
+<span class="md-ellipsis">
+      
+        Create a profile
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#edit-a-profile">
+<span class="md-ellipsis">
+      
+        Edit a profile
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#rename-a-profile">
+<span class="md-ellipsis">
+      
+        Rename a profile
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#delete-a-profile">
+<span class="md-ellipsis">
+      
+        Delete a profile
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-review-screen">
+<span class="md-ellipsis">
+      
+        The review screen
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#scheduled-switches">
+<span class="md-ellipsis">
+      
+        Scheduled switches
+      
+    </span>
+</a>
+<nav aria-label="Scheduled switches" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pause-or-resume-a-start">
+<span class="md-ellipsis">
+      
+        Pause or resume a start
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#change-the-starts">
+<span class="md-ellipsis">
+      
+        Change the starts
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#replies-waiting-and-refusals">
+<span class="md-ellipsis">
+      
+        Replies, waiting and refusals
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<a class="md-content__button md-icon" href="https://github.com/loopandlearn/loopfollowdocs/edit/master/docs/remote/remote-profiles.md" rel="edit" title="Edit this page">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
+</a>
+<h1>Remote Profiles</h1>
+<h2 id="remote-profiles">Remote Profiles<a class="headerlink" href="#remote-profiles" title="Link to this section for reference">¶</a></h2>
+<p>With <strong>Profiles</strong> in <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> you can look at the therapy profiles saved in <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>, choose which one is in use, create, change, rename or delete profiles, and change the weekly scheduled switches between them, all from the caregiver phone.</p>
+<div class="admonition danger">
+<p class="admonition-title">Profiles change insulin dosing</p>
+<p>A profile holds the settings <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> uses to decide how much insulin to give. Activating a profile, changing the profile that is in use, or a scheduled switch changes insulin dosing <strong>right away</strong>.</p>
+<p>This page explains how the feature works. It is not medical advice. Agree on each profile, on any change to one, and on the scheduled switches with the care team before you use them, and agree with the person using <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> (or their family) on who may make remote changes.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Available in <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> 9.0 and newer</p>
+<p>Remote profile editing also needs a <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> version with therapy profiles that accepts the profile commands. See <a href="#what-you-need">What you need</a>.</p>
+</div>
+<h3 id="quick-access">Quick Access<a class="headerlink" href="#quick-access" title="Link to this section for reference">¶</a></h3>
+<ul>
+<li><a href="#words-used-on-this-page">Words used on this page</a></li>
+<li><a href="#what-you-need">What you need</a></li>
+<li><a href="#view-profiles">View profiles</a></li>
+<li><a href="#activate-a-profile">Activate a profile</a></li>
+<li><a href="#create-a-profile">Create a profile</a></li>
+<li><a href="#edit-a-profile">Edit a profile</a></li>
+<li><a href="#rename-a-profile">Rename a profile</a></li>
+<li><a href="#delete-a-profile">Delete a profile</a></li>
+<li><a href="#the-review-screen">The review screen</a></li>
+<li><a href="#scheduled-switches">Scheduled switches</a></li>
+<li><a href="#replies-waiting-and-refusals">Replies, waiting and refusals</a></li>
+</ul>
+<hr/>
+<h2 id="words-used-on-this-page">Words used on this page<a class="headerlink" href="#words-used-on-this-page" title="Link to this section for reference">¶</a></h2>
+<ul>
+<li><strong>Profile</strong>: a named set of four settings. A profile could be called <em>School</em>, <em>Weekend</em> or <em>Sport</em>. Overrides, temp targets and the pre-meal range are <strong>not</strong> part of a profile.</li>
+<li><strong>Correction range</strong> (a single <strong>glucose target</strong> in <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>): the glucose level the app aims for. In <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> it is a low and a high value for each time of day; in <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> it is one value for each time of day.</li>
+<li><strong>Carb ratio</strong>: how many grams of carbohydrate one unit of insulin covers, in g/U. A smaller number means more insulin for the same meal.</li>
+<li><strong>Basal rate</strong>: the steady background insulin the pump gives through the day, in units per hour (U/hr). The basal rates are also stored on the pump.</li>
+<li><strong>Insulin sensitivity factor (<abbr title="Insulin Sensitivity Factor; how many points your blood sugar will drop for each unit of insulin; sometimes called Correction Factor">ISF</abbr>)</strong>: how far one unit of insulin is expected to lower glucose, in mg/dL/U or mmol/L/U. A smaller number means more insulin for the same correction.</li>
+<li><strong>Time segment</strong>: each setting can change during the day. Each row starts at a time (always on a full or half hour) and lasts until the next row. The first row always starts at midnight.</li>
+<li><strong>Active profile</strong>: the profile <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> is dosing with right now. There is always exactly one.</li>
+<li><strong>Default</strong>: the profile that always exists. Before any other profile is made, Default is the active one and holds the settings that were already in the app. Default can be edited but not renamed or deleted.</li>
+<li><strong>Scheduled switch</strong>: a weekly start of a profile, for example <em>School starts every Monday at 7:00 AM</em>. The profile stays active until the next start.</li>
+</ul>
+<hr/>
+<h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Link to this section for reference">¶</a></h2>
+<h3 id="on-the-caregiver-phone">On the caregiver phone<a class="headerlink" href="#on-the-caregiver-phone" title="Link to this section for reference">¶</a></h3>
+<ul>
+<li><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> with remote control set up for <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> (see <a href="../remote-control-loop/"><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr> Remote Control</a>) or for <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> (see <a href="../remote-control-trio/"><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr> Remote Control</a>).</li>
+<li><em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> 9.0 or newer.</li>
+<li>Face ID, Touch ID or a passcode on the phone. Every profile command must be confirmed with one of them.</li>
+</ul>
+<h3 id="for-loop">For <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em><a class="headerlink" href="#for-loop" title="Link to this section for reference">¶</a></h3>
+<ul>
+<li><em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> built with the <a href="https://www.loopandlearn.org/loop-features-in-development/#profiles">Profiles Customization</a>, added with the <abbr title="A support group with mentors and developers who support the OS-AID community">Loop and Learn</abbr> Customization Select script. It adds therapy profiles to <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> (Settings → Profiles).<ul>
+<li>A <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> built with an earlier version of the customization lets <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> show and activate profiles, but not create, edit, rename or delete them, or change scheduled switches. Build <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> again with the current customization.</li>
+</ul>
+</li>
+<li>Remote commands set up and working in <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> (the same set-up as remote carbs and bolus).</li>
+<li>A pump connected in <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em>, and a <strong>maximum basal rate</strong> set in <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em>'s Therapy Settings.</li>
+</ul>
+<p><em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> tells <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> which profile commands it accepts. If it accepts none, the <strong>Profiles</strong> button is gray. Tapping it shows <em>Profiles Not Available</em> and the reason.</p>
+<h3 id="for-trio">For <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em><a class="headerlink" href="#for-trio" title="Link to this section for reference">¶</a></h3>
+<ul>
+<li>A <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> version with <strong>Therapy Profiles</strong> (Settings → Therapy Settings → Therapy Profiles). Therapy profiles are in <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>'s development <abbr title="version of code within a single repository or workspace repository">branch</abbr> (<code>dev</code>) since November 2026.</li>
+<li><em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> Remote Control enabled on the <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> phone, with the same shared secret in <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>.</li>
+<li>A pump connected in <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>.</li>
+</ul>
+<p>The <strong>Profiles</strong> button only appears on the <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> Remote Control screen when <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> says it accepts profile commands.</p>
+<p align="center"><img alt="Trio Remote Control screen with the Profiles button" src="../img/lf-trc-profiles-button.png" width="300"/></p>
+<h3 id="limits-from-the-app">Limits from the app<a class="headerlink" href="#limits-from-the-app" title="Link to this section for reference">¶</a></h3>
+<p><em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> and <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> upload the limits <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> must follow: the allowed values for each setting, the basal rates the pump supports, the maximum basal rate, the most time segments, and the glucose unit. Without these limits, <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> only shows the profiles and explains why they can't be changed. <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> shares the limits once a pump and a maximum basal rate are set up in it.</p>
+<hr/>
+<h2 id="view-profiles">View profiles<a class="headerlink" href="#view-profiles" title="Link to this section for reference">¶</a></h2>
+<p>Open the <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> remote screen and tap <strong>Profiles</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Profile list</th>
+<th style="text-align: center;">Scheduled switches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="list of profiles" src="../img/lf-profiles-list.png" width="300"/></td>
+<td style="text-align: center;"><img alt="scheduled switches under the profile list" src="../img/lf-profiles-scheduled.png" width="300"/></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Profiles</strong> lists every profile. The one in use is marked <strong>Active</strong>.<ul>
+<li>A profile marked <strong>Outside Limits</strong> in orange no longer fits the limits <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> shared. See <a href="#profiles-outside-the-limits">Profiles outside the limits</a>.</li>
+<li>After you send a switch, the profile shows <em>Sent, waiting for <abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> (or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>) until the reply arrives. A refused switch shows <em>Not activated</em>, and one without a reply <em>No reply from <abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> (or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>), until you open the profile and read the result.</li>
+</ul>
+</li>
+<li>Below the list is the time <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> last uploaded the profiles to <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em>. <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> shows what was uploaded, so a change made on the looper's phone a moment ago may not be visible yet.</li>
+<li><strong>Scheduled Switches</strong> shows the weekly starts. See <a href="#scheduled-switches">Scheduled switches</a>.</li>
+<li><strong>New Profile</strong> creates a profile. See <a href="#create-a-profile">Create a profile</a>.</li>
+</ul>
+<p>Tap a profile to see its correction range (or glucose target), carb ratios, basal rates (with the total per day) and insulin sensitivities, in the units the app uses. Glucose values in mmol/L are shown with one decimal.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">A profile that is not active</th>
+<th style="text-align: center;">Actions at the bottom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="a profile's values with a more-insulin warning" src="../img/lf-profiles-preview.png" width="300"/></td>
+<td style="text-align: center;"><img alt="rename and delete buttons" src="../img/lf-profiles-preview-actions.png" width="300"/></td>
+</tr>
+</tbody>
+</table>
+<p>If the profile would give more insulin than the active profile at some time of day, a red <strong>More insulin than "..."</strong> box lists where: for example higher basal rates, lower carb ratios, lower insulin sensitivities or a lower correction range, and the basal total per day.</p>
+<p><strong>Edit</strong> (top right) opens the editor. <strong>Rename Profile</strong> and <strong>Delete Profile</strong> are at the bottom. <strong>Activate Profile</strong> is the large button.</p>
+<h3 id="profiles-outside-the-limits">Profiles outside the limits<a class="headerlink" href="#profiles-outside-the-limits" title="Link to this section for reference">¶</a></h3>
+<p>A profile saved earlier can stop fitting the limits <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> uploads, for example when the maximum basal rate is lowered or a pump with other basal rate steps is connected. <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> and <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> refuse to activate such a profile.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Marked in the list</th>
+<th style="text-align: center;">What is outside the limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="a profile marked Outside Limits in the list" src="../img/lf-profiles-outside-limits.png" width="300"/></td>
+<td style="text-align: center;"><img alt="a profile that Loop would refuse to activate" src="../img/lf-profiles-outside-limits-preview.png" width="300"/></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The profile list marks it <strong>Outside Limits</strong>, and the profile screen says that the app would refuse to activate it and lists what is outside the limits.</li>
+<li>If it is the <strong>active</strong> profile, it stays active. Once another profile is activated, it can't be activated again until it is edited.</li>
+<li>To fix it, edit the profile. Only the settings you change are checked against the limits, so you can correct one setting at a time. In the editor, values that are outside the limits are shown in red with <em>Outside what is allowed now</em>.</li>
+<li>If settings you did not change are still outside the limits, the review says so: the save works, but the profile can't be activated until those are changed too.</li>
+</ul>
+<p>Profiles are only marked when <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> has uploaded usable limits in the same glucose unit as the profile.</p>
+<hr/>
+<h2 id="activate-a-profile">Activate a profile<a class="headerlink" href="#activate-a-profile" title="Link to this section for reference">¶</a></h2>
+<p>Activating a profile makes it the one <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> doses with.</p>
+<ol>
+<li>Tap the profile in the list and check its values.</li>
+<li>Tap <strong>Activate Profile</strong>. A confirmation says what will happen. If scheduled switches are set up, it also says until when the profile stays active, and it repeats any more-insulin warning.</li>
+<li>Tap <strong>Activate</strong>, then confirm your identity with Face ID, Touch ID or your passcode. Only then is the command sent.</li>
+</ol>
+<p align="center"><img alt="confirmation before activating a profile" src="../img/lf-profiles-activate-confirm.png" width="300"/></p>
+<p>On the looper's phone, the app checks the profile again. It then writes the profile's basal rates to the pump, and only after the pump has accepted them does it start using all four settings. If any step fails, for example because the pump can't be reached, nothing changes and you get a reply saying why.</p>
+<p>The active profile's name is shown on the <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> status screen and on the <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> home screen.</p>
+<hr/>
+<h2 id="create-a-profile">Create a profile<a class="headerlink" href="#create-a-profile" title="Link to this section for reference">¶</a></h2>
+<ol>
+<li>In the profile list, tap <strong>New Profile</strong>.</li>
+<li>Enter a name. A name can be up to 32 characters. It can't be "Default", can't contain a period (.), can't start with $, and must differ from the other profiles' names.</li>
+<li>Under <strong>Start From</strong>, choose the profile to copy. It starts as a copy of the active profile. Choosing another profile discards changes you made below.</li>
+<li>Change the values you have agreed on (see <a href="#edit-a-profile">Edit a profile</a> for how the editor works).</li>
+<li>Tap <strong>Review</strong>, check everything, then tap <strong>Send to <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em></strong> (or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>), confirm, and confirm your identity.</li>
+</ol>
+<p>A new profile is only saved. Dosing does not change until the profile is activated.</p>
+<p>There can be at most 20 profiles, Default included. At 20, <strong>New Profile</strong> is unavailable until a profile is deleted.</p>
+<p align="center"><img alt="creating a new profile" src="../img/lf-profiles-new.png" width="300"/></p>
+<hr/>
+<h2 id="edit-a-profile">Edit a profile<a class="headerlink" href="#edit-a-profile" title="Link to this section for reference">¶</a></h2>
+<p>Open a profile and tap <strong>Edit</strong>.</p>
+<div class="admonition danger">
+<p class="admonition-title">Editing the active profile changes dosing immediately</p>
+<p>If you edit the profile that is active, a red warning is shown at the top. <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> sends the new basal rates to the pump and starts using <strong>all</strong> the new values as soon as it gets the command. There is no separate "activate" step.</p>
+<p>Editing a profile that is not active only changes the saved profile. Dosing does not change until that profile is activated.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">The editor for the active profile</th>
+<th style="text-align: center;">Changing a basal rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="editing the active profile" src="../img/lf-profiles-edit.png" width="300"/></td>
+<td style="text-align: center;"><img alt="changing a basal rate with the picker" src="../img/lf-profiles-edit-basal.png" width="300"/></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Each setting is a list of times. Tap a row to open pickers for its start time and value, and tap the row again to close them. Tap <strong>Add Time</strong> to add a row, and swipe left on a row to remove it. The first row always starts at midnight and can't be removed.</li>
+<li>For <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>, each time has one <strong>Glucose Target</strong> value instead of a low and a high value.</li>
+<li>The values you can choose come from the limits <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> uploaded. Under each setting you see what is allowed, and how many times are used out of the maximum. Basal rates only offer the steps the pump supports, up to the maximum basal rate, and show the total per day.</li>
+<li>Values the app allows but considers unusual are shown in <strong>orange</strong> with <em>Unusual value. Double-check it.</em></li>
+<li>Values that are not allowed are shown in red with <em>Outside what is allowed. Change this value before sending.</em> Everything that must be fixed is also listed under <strong>Fix Before Sending</strong>, and <strong>Review</strong> stays unavailable until it is fixed.</li>
+<li>Tap <strong>Review</strong> to continue. Nothing is sent before the review.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">An unusual value</th>
+<th style="text-align: center;">A <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> glucose target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="an unusual carb ratio shown in orange" src="../img/lf-profiles-edit-unusual.png" width="300"/></td>
+<td style="text-align: center;"><img alt="editing a Trio glucose target" src="../img/lf-profiles-trio-target.png" width="300"/></td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="rename-a-profile">Rename a profile<a class="headerlink" href="#rename-a-profile" title="Link to this section for reference">¶</a></h2>
+<p>Open the profile, tap <strong>Rename Profile</strong>, enter the new name and tap <strong>Review</strong>. The review says <em>Rename "..." to "..."</em>. The values stay the same, so dosing does not change, and an active profile stays active. Scheduled switches follow the new name. The Default profile can't be renamed.</p>
+<hr/>
+<h2 id="delete-a-profile">Delete a profile<a class="headerlink" href="#delete-a-profile" title="Link to this section for reference">¶</a></h2>
+<p>Open the profile, tap <strong>Delete Profile</strong>, tap <strong>Delete</strong> in the confirmation, then confirm your identity. A deleted profile can't be brought back from <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>.</p>
+<p>If the profile is used by scheduled switches, the confirmation says so: those starts are removed too, and at those times the profile that was active before stays active until the next scheduled start.</p>
+<p>The active profile and the Default profile can't be deleted, so <strong>Delete Profile</strong> is not offered for them. To delete the active profile, first activate another one.</p>
+<p align="center"><img alt="confirmation before deleting a profile" src="../img/lf-profiles-delete-confirm.png" width="300"/></p>
+<hr/>
+<h2 id="the-review-screen">The review screen<a class="headerlink" href="#the-review-screen" title="Link to this section for reference">¶</a></h2>
+<p>Every create, edit and rename goes through <strong>Review</strong> before anything is sent.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Top of the review</th>
+<th style="text-align: center;">The changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="reviewing a change to the active profile" src="../img/lf-profiles-review-active.png" width="300"/></td>
+<td style="text-align: center;"><img alt="old and new values side by side" src="../img/lf-profiles-review-diff.png" width="300"/></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A summary says what will happen: create the profile from the one it starts from, save changes to it, or rename it.</li>
+<li>If it is the <strong>active</strong> profile, a red warning says that dosing changes right away, and the button reads <strong>Send and Apply Now</strong> in red. Otherwise it reads <strong>Send to <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em></strong> (or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>).</li>
+<li>If the change gives more insulin at some time of day, a red <strong>More insulin than "..."</strong> box lists where, compared with the profile before the change (or the profile a new one starts from).</li>
+<li>Each setting lists its times. Changed values are shown as the old value crossed out, an arrow and the new value. A new value that gives more insulin is red; other changes are orange. Unchanged settings say <em>Unchanged</em>.</li>
+<li><strong>Sent to <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em></strong> (or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>) shows the name, the old name for a rename, the version of the profile the change is based on, the units, and <strong>Exact values</strong> with the data that will be sent.</li>
+<li><strong>Can't Send</strong> lists anything that must be fixed first.</li>
+<li>A remote command must fit in one push notification. The footer shows the size of the command. If a profile has too many time segments to fit, <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> says so and won't send it. Use fewer time segments, or make the change on the looper's phone.</li>
+</ul>
+<p>When you tap the send button, a confirmation repeats what will happen. After <strong>Send</strong>, <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> first loads the profiles again from <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em>. If the profile changed, disappeared, or became active or inactive while you were editing, nothing is sent and you are asked to review it again. Otherwise you confirm your identity, and the command is sent.</p>
+<hr/>
+<h2 id="scheduled-switches">Scheduled switches<a class="headerlink" href="#scheduled-switches" title="Link to this section for reference">¶</a></h2>
+<p>A scheduled switch starts a profile at the same time every week, for example <em>School</em> every Monday at 7:00 AM and <em>Weekend</em> every Saturday at 9:00 AM. The profile stays active until the next start, also when someone switches profile by hand in between.</p>
+<div class="admonition warning">
+<p class="admonition-title">Scheduled switches change dosing without anyone looking</p>
+<p>At each start, <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> switches profile by itself, also when nobody is looking at the phone. Agree on the schedule, and on each profile in it, with the care team.</p>
+</div>
+<p>The list of starts is under <strong>Scheduled Switches</strong> in the profile list (see <a href="#view-profiles">View profiles</a>). Each start shows its day and time, the profile, and until when that profile stays active. Paused starts are gray. Below the list, <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> says which start runs next and how many are paused. The times are in the profile's time zone; when that differs from the caregiver phone's, a note says so.</p>
+<h3 id="pause-or-resume-a-start">Pause or resume a start<a class="headerlink" href="#pause-or-resume-a-start" title="Link to this section for reference">¶</a></h3>
+<p>Swipe left on a start and tap <strong>Pause</strong> (or <strong>Resume</strong>). A review shows the change and the week after saving. Tap <strong>Send to <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em></strong> (or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>), confirm, and confirm your identity.</p>
+<p>A paused start does not run until it is resumed. Nothing switches when a start is resumed; it runs again at its next time.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Swipe to pause</th>
+<th style="text-align: center;">Review of the change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="swiping left on a start shows Pause" src="../img/lf-profiles-swipe-pause.png" width="300"/></td>
+<td style="text-align: center;"><img alt="review of a paused start" src="../img/lf-profiles-scheduled-review.png" width="300"/></td>
+</tr>
+</tbody>
+</table>
+<h3 id="change-the-starts">Change the starts<a class="headerlink" href="#change-the-starts" title="Link to this section for reference">¶</a></h3>
+<p>Tap <strong>Edit Scheduled Switches</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">The starts</th>
+<th style="text-align: center;">One start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="the scheduled switches editor" src="../img/lf-profiles-scheduled-editor.png" width="300"/></td>
+<td style="text-align: center;"><img alt="editing one start" src="../img/lf-profiles-start-editor.png" width="300"/></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Tap a start to change its profile, day and time, to pause it, or to delete it with <strong>Delete Start</strong>. You can also swipe left on a start to delete it.</li>
+<li>Tap <strong>Add Start</strong> to add one. There can be at most 14 starts.</li>
+<li>Only one profile can start at a given day and time. Problems are listed under <strong>Fix Before Sending</strong>.</li>
+<li>Tap <strong>Review</strong>. The review lists the changes (added, changed, removed, paused, resumed), the week after saving, and a red warning for each profile that would start and gives more insulin than Default.</li>
+</ul>
+<p>Saving the list switches nothing right away. The new starts run at their next times.</p>
+<p>Scheduled switches can only be viewed, not changed, when <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> hasn't said it accepts changes to them, or when <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> could not read the uploaded list completely. A note under the list says why.</p>
+<hr/>
+<h2 id="replies-waiting-and-refusals">Replies, waiting and refusals<a class="headerlink" href="#replies-waiting-and-refusals" title="Link to this section for reference">¶</a></h2>
+<p>Only one profile command can be pending at a time. While <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> waits, the button shows <em>Waiting for <abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr>...</em> (or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>), and other profile buttons show <em>Another Profile Command Is Pending</em>.</p>
+<p><strong>Replies</strong> come back as a notification and an alert: <em>Profile Activated</em>, <em>Profile Saved</em>, <em>Profile Deleted</em>, <em>Scheduled Switches Saved</em>, or <em>Profile Not Activated</em> / <em>Not Saved</em> / <em>Not Deleted</em> / <em>Scheduled Switches Not Saved</em> with the reason. <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> and <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> also post a note in <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em>, and show a notification on the looper's phone.</p>
+<p><strong>Reply lost</strong>: if the reply push doesn't arrive but the profiles <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> uploads to <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em> show the change, <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> reports the command as done and says that the reply did not arrive.</p>
+<p><strong>No reply</strong>: if no reply arrives within 3 minutes, <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> shows <em>No Reply From <abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> (or <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em>). The change may still have been made. Pump communication and push notifications can be slow. Wait for the profile list to update before you send the command again.</p>
+<p><strong>Commands expire</strong>. <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> ignores a profile command that arrives more than 5 minutes after it was sent, and <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> one that is more than 10 minutes old. <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> also refuses a command it has already received.</p>
+<p><strong>Common refusals</strong> (nothing is changed when a command is refused):</p>
+<ul>
+<li>The profile, or the list of scheduled switches, changed on the looper's phone after it was uploaded. Someone changed it on the looper's phone, or another caregiver changed it, after <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> loaded it. <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> closes the screen and loads the profiles again. Open the profile, check the current values, and make the change again if it is still needed.</li>
+<li>The profile no longer exists: it was renamed or deleted on the phone.</li>
+<li>A profile with the same name already exists: choose another name.</li>
+<li>The active profile or the Default profile can't be deleted.</li>
+<li>Values outside the limits, basal rates the pump doesn't support or above the maximum basal rate, or a correction range below <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em>'s glucose safety limit. A save is only checked in the settings it changes. An activation checks the whole profile, see <a href="#profiles-outside-the-limits">Profiles outside the limits</a>.</li>
+<li>Insulin delivery is suspended. Activating a profile or changing the active profile writes basal rates to the pump, which is refused while delivery is suspended. Changes to profiles that are not active still work.</li>
+<li>Pump errors. The app writes the basal rates to the pump before anything else changes, so if the pump can't be reached, the profile is not activated or saved.</li>
+<li>Another profile change is in progress: wait and try again. This also happens while therapy settings are being saved on the looper's phone.</li>
+</ul>
+<p>For other remote command errors, see <a href="../remote-command-errors/">Remote Command Errors</a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Good practice</p>
+<ul>
+<li>Agree with the looper (or their family) when remote profile changes are OK, and tell them when you make one.</li>
+<li>After a change, check that the profile list shows the new values and the expected active profile, and keep an eye on the glucose afterwards.</li>
+<li>Keep the care team's plan for each profile, and for the scheduled switches, at hand. <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> checks that values are within the app's limits, not that they are right for the person.</li>
+</ul>
+</div>
+</article>
+</div>
+<script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+</main>
+<footer class="md-footer">
+<nav aria-label="Footer" class="md-footer__inner md-grid">
+<a aria-label="Previous: Trio Remote Control" class="md-footer__link md-footer__link--prev" href="../remote-control-trio/">
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</div>
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Previous
+              </span>
+<div class="md-ellipsis">
+                Trio Remote Control
+              </div>
+</div>
+</a>
+<a aria-label="Next: Remote Command Errors" class="md-footer__link md-footer__link--next" href="../remote-command-errors/">
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Next
+              </span>
+<div class="md-ellipsis">
+                Remote Command Errors
+              </div>
+</div>
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+</div>
+</a>
+</nav>
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Loop and Learn
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+<div class="md-social">
+<a class="md-social__link" href="https://github.com/loopandlearn/LoopFollow" rel="noopener" target="_blank" title="LoopFollow on GitHub">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</a>
+<a class="md-social__link" href="https://www.facebook.com/groups/loopfollowlnl" rel="noopener" target="_blank" title="LoopFollow on Facebook">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256c0 120 82.7 220.8 194.2 248.5V334.2h-52.8V256h52.8v-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287v175.9C413.8 494.8 512 386.9 512 256"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<div class="md-progress" data-md-component="progress" role="progressbar"></div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["announce.dismiss", "content.action.edit", "content.code.copy", "content.tabs.link", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.instant.progress", "navigation.prune", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.4.0"}</script>
+<script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script src="../../assets/javascripts/mathjax.js"></script>
+<script src="../../assets/javascripts/mkdocs-exporter.js"></script>
+<script src="../../assets/javascripts/lf-android-builder.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script src="../../js/open_in_new_tab.js"></script>
+</body>
+</html>

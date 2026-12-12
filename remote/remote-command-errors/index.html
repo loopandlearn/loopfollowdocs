@@ -6,7 +6,7 @@
 <meta content="Documentation of LoopFollow, a companion for Loop and Trio AID systems for iOS." name="description"/>
 <meta content="Loop and Learn" name="author"/>
 <link href="https://loopfollowdocs.org/remote/remote-command-errors/" rel="canonical"/>
-<link href="../remote-control-trio/" rel="prev"/>
+<link href="../remote-profiles/" rel="prev"/>
 <link href="../../build/build-options/" rel="next"/>
 <link href="../../assets/images/favicon.ico" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
@@ -331,6 +331,18 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../remote-profiles/">
+<span class="md-ellipsis">
+    
+  
+    Remote Profiles
+  
+
+    
+  </span>
+</a>
+</li>
 <li class="md-nav__item md-nav__item--active">
 <input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
 <label class="md-nav__link md-nav__link--active" for="__toc">
@@ -576,7 +588,7 @@
 <p>In this example the command took about two minutes to be processed, far longer than the window allows. The bolus was <strong>not</strong> delivered.</p>
 <div class="admonition note">
 <p class="admonition-title">A related message: Expired</p>
-<p>If the delay grows beyond 5 minutes, <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> rejects the command with a shorter message that only says <strong>Expired</strong>. The causes and remedies are the same as below.</p>
+<p>If the delay grows beyond the command's expiration, <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> rejects the command with a shorter message that only says <strong>Expired</strong>. Starting with <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> v9.0.0, bolus and carb commands expire 12 minutes after they are sent; other commands expire after 5 minutes. The causes and remedies are the same as below.</p>
 </div>
 <h4 id="why-it-happens">Why it happens<a class="headerlink" href="#why-it-happens" title="Link to this section for reference">¶</a></h4>
 <p>The command travels from <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> to <em>Apple</em>'s push servers and from there to the <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> phone, where <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> must wake up and process it. The delay is almost always on the <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> phone side:</p>
@@ -607,8 +619,24 @@
 </li>
 </ol>
 <h4 id="remote-window-customization">Remote Window customization<a class="headerlink" href="#remote-window-customization" title="Link to this section for reference">¶</a></h4>
-<p><em><abbr title="A support group with mentors and developers who support the OS-AID community">Loop and Learn</abbr></em> maintains an optional customization for the <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> app that extends the acceptance window for remote commands from about one minute to <strong>10 minutes</strong>. For caregivers who regularly hit this error, this removes most of the time pressure.</p>
-<p>The customization is applied when <strong>building <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em></strong>, so the person who builds the <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> app must add it and rebuild. It also changes how <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> treats commands that overlap with other treatments, and caregivers have to adjust how they send multiple entries. Read the description carefully and test at home before relying on it:</p>
+<p><em><abbr title="A support group with mentors and developers who support the OS-AID community">Loop and Learn</abbr></em> maintains an optional customization for the <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> app, Remote Window with Duplicate Guard. With it, <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> accepts remote bolus and carb commands for up to <strong>12 minutes</strong> after they are sent, instead of about one minute. For caregivers who regularly hit this error, this removes most of the time pressure.</p>
+<p>A late command could double a treatment if someone gave a bolus or entered carbs on the <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> phone in the meantime. So the customization also refuses a command the sender could not have known was safe:</p>
+<ul>
+<li>A bolus, when insulin you had not seen adds up to 20% or more of the requested amount. Automatic and manual boluses both count.</li>
+<li>Carbs, when any carb entry was added or edited that you had not seen.</li>
+</ul>
+<p>A command is never changed: it is enacted as sent or rejected, and the reason comes back as a returned notification and a gray dot, for example:</p>
+<blockquote>
+<p>Command rejected: 0.4 U of insulin was delivered after the command was sent (or after the newest treatment you had seen).</p>
+</blockquote>
+<p>If you get this message, look at the graph, decide again with what you now see, and send a new command if one is still needed.</p>
+<p>What <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> sends:</p>
+<ul>
+<li>Starting with <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> v9.0.0, the Bolus and Meal screens send the newest treatment <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> had downloaded when the screen opened, and the command expires after 12 minutes. <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> uses this to tell which treatments you had already seen.</li>
+<li>Commands from the <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> Apple Watch app also expire after 12 minutes but send no marker, so <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> counts only treatments dated after the command was sent.</li>
+<li>Older <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> versions, <em>LoopCaregiver</em> and the <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em> careportal send no marker and expire after 5 minutes. <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> accepts their commands for 5 minutes and counts only treatments dated after the command was sent.</li>
+</ul>
+<p>The customization is applied when <strong>building <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em></strong>, so the person who builds the <em><abbr title="With a capital L, Loop is one of several do-it-yourself artificial pancreas systems">Loop</abbr></em> app must add it and rebuild. <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> needs no setting for it. Read the description and test at home before relying on it:</p>
 <ul>
 <li><a href="https://www.loopandlearn.org/loop-features-in-development/#remote-window" target="_blank">Remote Window on loopandlearn.org</a></li>
 </ul>
@@ -625,7 +653,7 @@
 </main>
 <footer class="md-footer">
 <nav aria-label="Footer" class="md-footer__inner md-grid">
-<a aria-label="Previous: Trio Remote Control" class="md-footer__link md-footer__link--prev" href="../remote-control-trio/">
+<a aria-label="Previous: Remote Profiles" class="md-footer__link md-footer__link--prev" href="../remote-profiles/">
 <div class="md-footer__button md-icon">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
 </div>
@@ -634,7 +662,7 @@
                 Previous
               </span>
 <div class="md-ellipsis">
-                Trio Remote Control
+                Remote Profiles
               </div>
 </div>
 </a>
