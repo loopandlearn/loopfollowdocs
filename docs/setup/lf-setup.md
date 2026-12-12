@@ -27,8 +27,7 @@ The guide steps through:
 7. **Recommended alarms** — a set of useful alarms is offered with sensible defaults and a single control each: **Low glucose**, **Urgent low**, **High glucose**, **Fast drop**, and **Missed readings**. When following *Nightscout*, alarms that rely on loop/uploader data are also offered: **Not looping**, **Looping phone battery**, **IOB**, **COB**, **Sensor change**, **Pump change**, and **Pump insulin**. Alarm types you already have are not offered again.
 8. **Tabs** — arrange which features sit in the tab bar. You can always reach everything through the [Menu](#menu-screen).
 9. **Notifications** — *LoopFollow* explains why it needs notifications for alarms, then asks iOS for permission. Choose **Enable Notifications** or **Not now**.
-10. **Privacy** — optionally share anonymous diagnostics to help improve *LoopFollow*. Choose **Yes, send anonymous stats** or **No thanks**; you can change this any time in Settings → General → Diagnostics. See [Telemetry](../privacy/lf-telemetry.md){: target="_blank" } for exactly what is and isn't shared.
-11. **You're all set** — a summary with a **Finish** button, plus a few features worth exploring next.
+10. **You're all set** — a summary with a **Finish** button, plus a few features worth exploring next.
 
 ![Choose a data source step](img/onboarding-data-source.png){width="280"}
 ![Nightscout connect step](img/onboarding-nightscout.png){width="280"}
@@ -89,9 +88,10 @@ Once you’ve configured your settings, your Home screen will look as beautiful 
     * The glucose display and the Information Display show the values at that time. They are shaded gray and the time is shown with a clock symbol, so they are not mistaken for current values.
     * The forecast the looping app made at that time is drawn on the graph.
     * Rows with no stored value for that time show `—`. For *Loop*, ISF, CR and Target come from the current profile at that time of day.
+    * The Basal row shows the rate drawn on the graph at that time, including a temp basal that was running then.
     * Lift your finger to return to the current values. Alarms and the Live Activity always use the current values.
 
-To show these past values, *LoopFollow* keeps a copy of the looping app's *Nightscout* status records for the [Show Days Back](#graph) period on the phone. It downloads them once and after that only what is new. Changing the *Nightscout* address clears the copy.
+To show these past values, *LoopFollow* keeps a copy of the looping app's *Nightscout* status records for the [Show Days Back](#graph) period on the phone. It downloads them once and after that only what is new. Changing the *Nightscout* address clears the copy. When an update of *LoopFollow* stores more values in the copy, as the update that adds [insulin activity](#insulin-activity) does, the whole period is downloaded again once after updating.
 
 ### Loop Status
 
@@ -102,11 +102,27 @@ A symbol below the glucose age shows the status of the last `loop`, next to the 
 | ↻ | The last `loop` completed |
 | ⏀ | Open loop: Closed Loop is turned off in the looping app, so it suggests changes but does not adjust insulin automatically |
 | X | The last `loop` failed |
-| ⚠️ Not Looping! | No `loop` has been reported for 15 minutes or more |
+| ⚠️ Not Looping! | No `loop` has been reported for 15 minutes or more. For *Trio*, see [When Trio Counts as Looping](#when-trio-counts-as-looping) |
 
 *LoopFollow* reads open loop from what the looping app uploads to *Nightscout*: *Trio* reports it in each status record, and *Loop* reports its Closed Loop setting in the *Nightscout* profile.
 
 While in open loop, *Trio* does not upload its full insulin-on-board details, so the IOB row shows the value from *Trio*'s latest suggestion. No temporary basals are set in open loop, so the Basal row shows the scheduled basal from the profile.
+
+#### When *Trio* Counts as Looping
+
+*Trio* uploads a status record to *Nightscout* after every `loop`, also when it could not reach the pump. So *LoopFollow* (9.0 and newer) counts a *Trio* `loop` as completed only when one of these shows it:
+
+* *Trio* reports that it enacted a change on the pump
+* *Trio* uploads a temp basal or an automatic bolus (SMB) treatment, which shows the pump was reached
+* *Trio* keeps the temp basal it set and gives no bolus, while that temp basal is still running. This needs nothing from the pump, so *Trio* often uploads nothing else
+
+What this means:
+
+* A suspended pump counts as not looping, because *Trio* enacts nothing while the pump is suspended.
+* When the pump cannot be reached, Not Looping shows once *Trio* needs a change from the pump, or when the running temp basal ends.
+* A temp basal set by hand in *Trio* is uploaded like one *Trio* set, but *Trio* enacts nothing while it runs. The ⚠️ Not Looping! symbol shows about 15 minutes after a manual temp basal starts, and the Not Looping alarm after the time set in the alarm.
+
+The temp basals and automatic boluses are read with the other treatments, so keep [Download Treatments](#advanced-settings) enabled. With it off, a *Trio* loop that works but needs no pump change can show Not Looping.
 
 ### CGM Sensor States
 
@@ -277,6 +293,7 @@ These settings are accessed through the General row in the Settings screen.
 | Display App Badge | When enabled<br>- current glucose is displayed with app icon<br>- select a Background Refresh option or badge will be stale. | 
 | Persistent Notification | Typically disabled<br> When enabled, glucose is reported with every update |
 | Appearance | Choose Light, Dark or System for appearance |
+| App Icon | Choose the Home Screen icon: Classic, Pink, Lavender, Mint, Midnight, Spring, Summer, Autumn or Winter<br>Each icon follows the Home Screen's light, dark or tinted style<br>The Apple Watch app keeps the classic icon<br>See [App Icon](#app-icon) |
 | Display Small Graph | When enabled, a full history graph is displayed under the main plot. The history is determined by the Number of Days Back chosen in the Graph screen. Tap the small graph to move the main graph to that point in time; drag your finger across it to scrub the main graph in real time |
 | Color BG Text | When enabled, use colors to highlight low, in-range and high values |
 | Keep Screen Active | When enabled, override the auto-lock setting<br>This works whether the phone is plugged in or not, so be sure to lock screen manually|
@@ -288,6 +305,20 @@ These settings are accessed through the General row in the Settings screen.
 | Statistics: Stats Period | Shown when Display Stats is enabled. Options are<br>- Last 24 Hours<br>- Today (since midnight): midnight in your time zone, or in the Time Zone Override when it is on<br>The [Apple Watch](apple-watch.md#statistics) statistics use the same period |
 | Time Zone Override | When enabled, another row is displayed<br>Select the time zone for the T1D who is being followed |
 | Speak BG | When enabled, glucose is spoken aloud in selected language<br>Options are available to limit this but see also Persistent Notification |
+
+#### App Icon
+
+To change the icon on the Home Screen:
+
+1. Tap the [Menu](#menu-screen) icon, then **Settings**
+2. Tap **General**
+3. Under Display, tap **App Icon**
+4. Tap the icon you want
+
+The icon on the Home Screen changes right away, and iOS shows a short confirmation.
+
+![App Icon settings](img/lf-app-icon.png){width="300"}
+{align=center}
 
 
 ### Graph
@@ -308,14 +339,31 @@ These settings are accessed through the Graph row in the Settings screen.
 | Treatments on Small Graph | Enable or Disable |
 | Show IOB Graph | Graph of insulin on board over time; default off |
 | Show COB Graph | Graph of carbs on board over time; default off |
+| Show Insulin Activity Graph | Graph of [insulin activity](#insulin-activity) over time, in U/h; default off |
+| Insulin Model | The insulin model *LoopFollow* uses to compute insulin activity and the IOB forecast for *Loop*. Choose the same model that is selected in *Loop*<br>`Loop` only; default Rapid-Acting – Adults |
 | Show Smoothed BG | Line on the main graph with the glucose value the algorithm used at each `loop`. In *Trio* this is the smoothed glucose<br>`Trio` only; default off |
 | Show Sensitivity Ratio Graph | Graph of the sensitivity ratio over time. This is the autosens ratio, or the Dynamic ISF ratio when Dynamic ISF is on. Above 100% the looping app is more aggressive than your profile settings (it uses a lower ISF); below 100% it is less aggressive<br>`Trio` only; default off |
-| Curve Placement | Shown when an IOB, COB or Sensitivity Ratio graph is on<br>**Separate Graphs**: each curve gets its own small graph with its own scale under the main graph<br>**In Main Graph**: the curves are drawn as lines at the bottom of the main graph, below the low line, each scaled to its own range. Negative IOB is drawn upward in pink |
+| Curve Placement | Shown when an IOB, COB, Insulin Activity or Sensitivity Ratio graph is on<br>**Separate Graphs**: each curve gets its own small graph with its own scale under the main graph<br>**In Main Graph**: the curves are drawn as lines at the bottom of the main graph, below the low line, each scaled to its own range. Negative IOB is drawn upward in pink and negative insulin activity upward in brown |
 | Height | Select height of small Graph |
 | Hours of Prediction | Select prediction extent on main plot |
 | Min Basal | clamp the minimum displayed range for basal rate plot |
 | Min BG Scale | clamp the minimum displayed range for glucose scale |
 | Show Days Back | Affects the small graph display and adjusts fetch from Nightscout Site, including how much looping app history is kept on the phone for the [Main Graph](#main-graph) |
+
+#### Insulin Activity
+
+IOB (insulin on board) is how much insulin is still left to act. It jumps up as soon as a bolus is given. Insulin activity is how much insulin is acting right now, in units per hour (U/h). After a bolus it starts at zero, peaks later and then slowly tails off.
+
+Like IOB, insulin activity is shown relative to your scheduled basal rate. Zero means insulin is acting the same as it would with your scheduled basal alone. Negative values mean less than that, for example while the looping app has lowered or stopped basal. With an unchanged basal rate, insulin activity can go no lower than minus the basal rate, which means almost no insulin is acting.
+
+* *Trio* uploads insulin activity to *Nightscout*.
+* *Loop* does not, so *LoopFollow* computes it from the boluses and temp basals in *Nightscout* with the **Insulin Model** you choose. Choose the same model that is selected in *Loop*. This needs [Download Treatments](#advanced-settings) to be enabled; with it off, the Insulin Activity graph, the Ins. Activity row and the forecast stay empty for *Loop*.
+    * For *Loop*, the oldest 6 hours 10 minutes of the [Show Days Back](#graph) period stay empty (5 hours 10 minutes with Afrezza). Insulin given before that period may still be acting then, and *LoopFollow* has not downloaded it.
+
+The IOB and Insulin Activity graphs also show a dashed forecast, out to **Hours of Prediction**. It shows where IOB and insulin activity are heading if no more insulin is given, counting the insulin already delivered and the temp basal that is running until it ends. *LoopFollow* computes the forecast for *Loop*. For *Trio* it is shown when *Trio* uploads it to *Nightscout*; versions that do not upload it show no forecast.
+
+!!! warning "Not medical advice"
+    Insulin activity and the forecast are calculated from a model of how insulin is usually absorbed, not measured in the body. How fast insulin acts varies with injection site, exercise, temperature and more. Talk with your care team about questions on dosing.
 
 ### Information Display
 
@@ -329,6 +377,8 @@ These items can be chosen for display on the Home screen. A Nightscout Site is r
     * The order in the table below is the order in the LoopFollow code
     * You can drag the rows up and down to suit your preferred order
     * Tap a row to open its detail, where you set its visibility and, for supported rows, [color thresholds](#color-thresholds)
+
+When the Information Table has more rows than fit next to the glucose display, swipe up and down on the table to see the rest. It scrolls row by row: it stops with a whole row at the top, and a row that only partly fits is hidden until you scroll.
 
 | Name | Description | `Loop` / `Trio` / Both |
 |:--|:--|:-:|
@@ -354,6 +404,7 @@ These items can be chosen for display on the Home screen. A Nightscout Site is r
 | IAGE | Insulin Age | Both |
 | DB Size | *Nightscout* database size: mebibytes (MiB) used and the percentage of the site's configured limit, for example `123 MiB (25%)`. Hidden by default | Both |
 | Smoothed BG | Glucose value the algorithm used in the last `loop`. In *Trio* this is the smoothed glucose. Hidden by default | `Trio` |
+| Ins. Activity | [Insulin activity](#insulin-activity) right now, in U/h. Hidden by default | Both |
 
 !!! note "DB Size"
     The **DB Size** row and the [*Nightscout* Database Size alarm](lf-features.md#alarms){: target="_blank" } both read from *Nightscout*'s `dbsize` plugin, so your site must have that plugin enabled. The percentage is measured against the site's `DBSIZE_MAX` setting, which is **496 MiB** unless the site owner changed it. Because that setting may not match your hosting plan's real limit, the row leads with the absolute used MiB figure, which is always meaningful.
@@ -371,6 +422,7 @@ Rows that support color thresholds:
 | Row | Colors when | Default Yellow / Red |
 |:--|:-:|:--|
 | IOB | high | 3 / 5 U |
+| Ins. Activity | high | 2 / 4 U/h |
 | COB | high | 30 / 60 g |
 | Battery (phone) | low | 30 / 15 % |
 | Pump Battery | low | 30 / 15 % |
@@ -412,6 +464,8 @@ Selects the Low and High thresholds that define your target interval. The percen
 | Custom Range         | Values you enter                    |
 
 When `Custom Range` is selected, the list stays open and shows two extra rows — **Low** and **High** — entered in the glucose unit you chose above. These same Low and High values also drive the Low and High BG lines drawn on the main graph.
+
+A reading exactly on the Low or High line counts as in range and is shown in green, the same as in Time in Range. *LoopFollow* (9.0 and newer) compares the reading and the lines at the precision shown: whole numbers in mg/dL, one decimal in mmol/L. Readings that show the same number always get the same color, on the Home screen and graph, the Live Activity, the watch and in the statistics.
 
 #### Glycemic Metrics
 
@@ -499,6 +553,11 @@ Export Nightscout Settings, Export Dexcom Share Settings, Export Remote Settings
 
 > Export APNS Settings requires a valid APNS Key ID and APNS Key to be configured first. It transfers only the APNS credentials, so a caregiver setting up a second device can reuse the same key without re-entering it. Importing APNS settings overwrites the existing APNS Key ID and APNS Key on the receiving phone.
 
+> An APN key only works for apps of the Apple Developer account (team) it belongs to. With *LoopFollow* 9.0 and newer:
+>
+> * An APNS settings export carries its team. A *LoopFollow* built with another Apple Developer account refuses it with "The APNS settings … belong to a LoopFollow built with another Apple Developer account".
+> * When the looping app is built with another Apple Developer account than *LoopFollow*, Export Remote Settings also carries *LoopFollow*'s own key, so a phone with a *LoopFollow* from the same build gets it. That key never replaces a key the receiving phone already has.
+
 Export Alarm Settings will let you select up to 5 alarms at a time to export. If you re-enter the export screen after a successful export, it will mark the exported alarms so that you can export more alarms if needed
 
 ![Alarm Export](img/alarms-export-first.png){width="300"}
@@ -529,13 +588,15 @@ Features which need APN:
 * Remote Control
 * [LF Hub](../hub/lf-hub-overview.md){: target="_blank" } (on the phone that sets up the hub)
 
+A phone that joined *LF Hub* with an invite gets the *Live Activity* and alarms through the key an admin shares, and its APN settings show *Shared by LF Hub*. Remote control still needs a key entered on that phone.
+
 Details about creating APN credentials are found in the [Remote Control Overview](../remote/remote-control-overview.md#apple-push-notifications-system-apns){: target="_blank" }
 
 ### Live Activity
 
 The Live Activity feature for *LoopFollow* has the following requirements or it will not update reliably and should not be used.
 
-* **APN Credentials** must be entered
+* **APN Credentials** must be entered, or, on a phone that joined [LF Hub](../hub/lf-hub-overview.md){: target="_blank" } with an invite, shared by the hub
 * **Background Refresh** must be enabled
     * Caregivers use Silent Tune or a Bluetooth heartbeat to keep the app alive in the background, or [LF Hub](../hub/lf-hub-overview.md){: target="_blank" }, which keeps the Live Activity up to date while *LoopFollow* is closed
     * If background refresh is not working, the app notifies the user and they should assume Live Activity is also not refreshing
@@ -658,6 +719,8 @@ When you choose Share Logs, *LoopFollow* first asks you to describe the problem 
 After you tap **Share**, the description is saved to a small notice file (with the current date, app version, and build identifier) and the iOS share sheet opens with that file together with today's and yesterday's log files. You can then send everything to the device or app of your choice. Leaving the description empty is allowed; the notice file simply records that no description was provided.
 
 The log files are named `LoopFollow YYYY-MM-DD`.
+
+*LoopFollow* (9.0 and newer) keeps only today's and yesterday's log files. Older files are removed when the day changes, and the log files are kept out of iCloud and device backups.
 
 - - -
 

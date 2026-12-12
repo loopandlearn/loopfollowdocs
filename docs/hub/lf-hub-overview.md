@@ -1,7 +1,7 @@
 ## What is *LF Hub*?
 
-!!! important "In the `dev` branch"
-    *LF Hub* is available when you build the `dev` branch of *LoopFollow*. It will come to `main` in a later release. Browser builders need one more identifier first, see [Update for LF Hub](../build/lf-browser-build.md#update-for-lf-hub).
+!!! info "Available in *LoopFollow* 9.0 and newer"
+    Browser builders who update from an earlier version need one more identifier first, see [Update to LoopFollow v9](../build/lf-browser-build.md#update-to-loopfollow-v9).
 
 *LF Hub* is a service that runs online around the clock, much like a *Nightscout* site. It watches one person's glucose data for the whole family. It reads the same *Nightscout* site or *Dexcom Share* account that *LoopFollow* reads, and it sends to each family member's iPhone:
 
@@ -29,7 +29,7 @@ With *LF Hub*, a server that is always on does the watching. The phones only rec
 
 ## What you need
 
-* *LoopFollow* with *LF Hub* (the `dev` branch for now) on every phone
+* *LoopFollow* 9.0 or newer on every phone
 * *iOS* 26 or newer on every phone. *LF Hub* alarms are *iOS* system alarms (*AlarmKit*), which need *iOS* 26.
 * A hub, either hosted for you or one you run yourself, see [Get a Hub](lf-hub-get.md)
 * An APN key in *LoopFollow* under *Settings* → [*APN*](../setup/lf-setup.md#apn) on the phone that sets up the hub. This is the same key that the *Live Activity* and remote commands use.

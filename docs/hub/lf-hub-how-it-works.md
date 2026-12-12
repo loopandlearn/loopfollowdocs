@@ -2,8 +2,8 @@
 
 This page explains what *LoopFollow* does in Hub mode, what the *Ready* list means, and what happens when something stops working. For what *LF Hub* is, see [What is LF Hub](lf-hub-overview.md). For the setup steps, see [Set Up and Invite](lf-hub-onboarding.md).
 
-!!! important "In the `dev` branch"
-    *LF Hub* is available when you build the `dev` branch of *LoopFollow*. On the current release there is no *LF Hub* row in *Settings*.
+!!! info "Available in *LoopFollow* 9.0 and newer"
+    Earlier versions have no *LF Hub* row in *Settings*.
 
 - - -
 
@@ -113,7 +113,9 @@ On a member's phone, the *Nightscout* and *Dexcom* settings show *Managed by LF 
 The hub needs an APN key to send notifications to the phones.
 
 * An admin's phone sends the APN key from *Settings* → *APN* to the hub. The hub stores it encrypted.
-* Family members on *LoopFollow* built with the same Apple Developer account need no key of their own. The hub uses an admin's key for them, and their *APN* settings show *Managed by LF Hub*.
+* Family members on *LoopFollow* built with the same Apple Developer account need no key of their own. The hub uses an admin's key for them, and their *APN* settings show *Shared by LF Hub*.
+    * The *Live Activity* works on these phones too. *LoopFollow* starts it once the hub reports the key as shared, and the hub updates and renews it.
+    * The APN key fields stay editable: remote control signs its commands with a key entered on this phone, so a family member who sends remote commands still enters a key there.
 * A phone that joined with an invite never sends its own APN key. If no admin has added a key yet, its *Ready* list says so.
 * An admin's key only works for *LoopFollow* built with the same Apple Developer account. A family member who builds *LoopFollow* under their own account and joins with an invite gets no notifications from the hub, and *LoopFollow* on that phone keeps checking the alarms itself. To use *LF Hub*, that family member installs *LoopFollow* from the same build as the admin.
 
