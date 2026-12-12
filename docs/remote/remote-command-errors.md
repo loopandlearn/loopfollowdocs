@@ -40,7 +40,7 @@ Two times are shown in the message:
 In this example the command took about two minutes to be processed, far longer than the window allows. The bolus was **not** delivered.
 
 !!! note "A related message: Expired"
-    If the delay grows beyond 5 minutes, *Loop* rejects the command with a shorter message that only says **Expired**. The causes and remedies are the same as below.
+    If the delay grows beyond the command's expiration, *Loop* rejects the command with a shorter message that only says **Expired**. Starting with *LoopFollow* v9.0.0, bolus and carb commands expire 12 minutes after they are sent; other commands expire after 5 minutes. The causes and remedies are the same as below.
 
 #### Why it happens
 
@@ -69,9 +69,26 @@ The command travels from *LoopFollow* to *Apple*'s push servers and from there t
 
 #### Remote Window customization
 
-*Loop and Learn* maintains an optional customization for the *Loop* app that extends the acceptance window for remote commands from about one minute to **10 minutes**. For caregivers who regularly hit this error, this removes most of the time pressure.
+*Loop and Learn* maintains an optional customization for the *Loop* app, Remote Window with Duplicate Guard. With it, *Loop* accepts remote bolus and carb commands for up to **12 minutes** after they are sent, instead of about one minute. For caregivers who regularly hit this error, this removes most of the time pressure.
 
-The customization is applied when **building *Loop***, so the person who builds the *Loop* app must add it and rebuild. It also changes how *Loop* treats commands that overlap with other treatments, and caregivers have to adjust how they send multiple entries. Read the description carefully and test at home before relying on it:
+A late command could double a treatment if someone gave a bolus or entered carbs on the *Loop* phone in the meantime. So the customization also refuses a command the sender could not have known was safe:
+
+* A bolus, when insulin you had not seen adds up to 20% or more of the requested amount. Automatic and manual boluses both count.
+* Carbs, when any carb entry was added or edited that you had not seen.
+
+A command is never changed: it is enacted as sent or rejected, and the reason comes back as a returned notification and a gray dot, for example:
+
+> Command rejected: 0.4 U of insulin was delivered after the command was sent (or after the newest treatment you had seen).
+
+If you get this message, look at the graph, decide again with what you now see, and send a new command if one is still needed.
+
+What *LoopFollow* sends:
+
+* Starting with *LoopFollow* v9.0.0, the Bolus and Meal screens send the newest treatment *LoopFollow* had downloaded when the screen opened, and the command expires after 12 minutes. *Loop* uses this to tell which treatments you had already seen.
+* Commands from the *LoopFollow* Apple Watch app also expire after 12 minutes but send no marker, so *Loop* counts only treatments dated after the command was sent.
+* Older *LoopFollow* versions, *LoopCaregiver* and the *Nightscout* careportal send no marker and expire after 5 minutes. *Loop* accepts their commands for 5 minutes and counts only treatments dated after the command was sent.
+
+The customization is applied when **building *Loop***, so the person who builds the *Loop* app must add it and rebuild. *LoopFollow* needs no setting for it. Read the description and test at home before relying on it:
 
 * [Remote Window on loopandlearn.org](https://www.loopandlearn.org/loop-features-in-development/#remote-window){: target="_blank" }
 

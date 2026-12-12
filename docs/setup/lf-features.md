@@ -16,7 +16,7 @@ When *LoopFollow* has trouble reaching your data source or keeping itself awake 
 
 ### Clearing and dismissing
 
-* A banner clears **automatically** when its source recovers (the next successful download, or a clean heartbeat window) or when you remove that source (URL/credentials cleared, device disconnected).
+* A banner clears **automatically** when its source recovers (the next successful download, or at most one late heartbeat in the last hour) or when you remove that source (URL/credentials cleared, device disconnected).
 * Tapping **✕** hides the banner. The same problem stays hidden for about 30 minutes and then reappears if it is still occurring; a *different* problem appears right away.
 * When more than one source has a problem, the most serious message is shown first; dismissing it reveals the next one.
 
@@ -85,12 +85,16 @@ The table below lists every alarm type available in *LoopFollow*, organized by g
 
 | Alarm | Description |
 |:--|:--|
-| Low BG Alert | Alerts when BG goes below a limit, now or in the [forecast](#predictive-low-alert) |
-| High BG Alert | Alerts when BG rises above a limit |
+| Low BG Alert | Alerts when BG is at or below a limit, now or in the [forecast](#predictive-low-alert) |
+| High BG Alert | Alerts when BG is at or above a limit |
 | Fast Drop Alert | Rapid downward BG trend |
 | Fast Rise Alert | Rapid upward BG trend |
 | Missed Reading Alert | No CGM data for a configurable number of minutes |
 | Temporary Alert | One-time BG limit alert (above and/or below) |
+
+With *LoopFollow* 9.0 and newer, the BG alarms compare the reading and the limit at the precision shown: whole numbers in mg/dL, one decimal in mmol/L. A Low limit of 3.9 mmol/L fires for every reading that shows 3.9, so an alarm agrees with the number on screen. Fast Drop and Fast Rise round the change the same way, and so does [Speak BG](lf-setup.md#general).
+
+A reading exactly on an alarm limit alarms, while a reading exactly on a range line is shown in range. If your Low alarm and the Low range line use the same value, a reading on that value is green and still alarms.
 
 #### Insulin / Food
 
@@ -112,7 +116,7 @@ The table below lists every alarm type available in *LoopFollow*, organized by g
 | Pump Battery Alert | Pump battery low |
 | Pump Change Alert | Pump change due |
 | Sensor Change Alert | Sensor change due |
-| Not Looping Alert | Loop hasn't completed within a configurable number of minutes |
+| Not Looping Alert | Loop hasn't completed within a configurable number of minutes<br>For *Trio*, see [When Trio Counts as Looping](lf-setup.md#when-trio-counts-as-looping) |
 | Looping app expiration | Looping-app build is expiring soon |
 | Nightscout Database Size | *Nightscout* database has filled to or above a chosen percentage of its configured size limit (defaults to 75%, daytime only) |
 
@@ -234,7 +238,7 @@ These devices can provide a constant Bluetooth connection for your *LoopFollow* 
 * Dexcom Device (the battery can last for months after it is no longer in service with a sensor)
     * Dexcom G5/G6/ONE/Anubis transmitter
     * Dexcom G7/ONE+ sensor
-* Omnipod DASH pod within Bluetooth range (provides a heartbeat about every 3 minutes)
+* Omnipod DASH pod within Bluetooth range (provides a heartbeat about every 5 minutes)
 
 If you use *LoopFollow* on your Looping phone for the features offered, you can connect to your own Dexcom device. You don’t need to use an expired device in addition.
 

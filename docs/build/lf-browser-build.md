@@ -30,8 +30,8 @@ Detailed directions are found in the next sections, this is the summary of what 
 1. Create a `LoopFollow App Group` ([link](#create-app-group))
     * New with LoopFollow version 6.0 and newer
 1. Add the App Group to the Identifiers ([link](#add-app-group))
-    * New with LoopFollow version 8.0 and newer: the Apple Watch app adds 2 identifiers ([link](#update-to-loopfollow-v8))
-    * New in the `dev` branch: LF Hub adds 1 identifier ([link](#update-for-lf-hub))
+    * New with LoopFollow version 8.0 and newer: the Apple Watch app adds two identifiers ([link](#update-to-loopfollow-v8))
+    * New with LoopFollow version 9.0 and newer: LF Hub adds one identifier ([link](#update-to-loopfollow-v9))
 1. Create the App in App Store Connect and configure TestFlight users ([link](#create-app-in-app-store-connect))
 1. Configure TestFlight users for the *LoopFollow* app ([link](#add-users-to-testflight-for-app))
 1. `Build LoopFollow` ([link](#build-app))
@@ -143,9 +143,9 @@ New builders - just continue with the instructions as provided on this page. Ski
 
 Existing Browser Builders who have not updated:
 
-* since version 5.x or older need to follow both sets of update instructions below
-* since version 6.x or 7.x should skip to [Update to *LoopFollow* v8](#update-to-loopfollow-v8)
-* who build the `dev` branch also need [Update for LF Hub](#update-for-lf-hub)
+* since version 5.x or older need to follow all three sets of update instructions below
+* since version 6.x or 7.x should skip to [Update to *LoopFollow* v8](#update-to-loopfollow-v8) and then follow [Update to *LoopFollow* v9](#update-to-loopfollow-v9)
+* since version 8.x should skip to [Update to *LoopFollow* v9](#update-to-loopfollow-v9)
 
 ### Update to *LoopFollow* v6
 
@@ -158,7 +158,7 @@ Existing Browser Builders who have not updated:
     
     1. Run the `Add Identifiers` action again
     2. [Create the LoopFollow App Group](#create-the-loopfollow-group){: target="_blank" }
-    3. Add the LoopFollow App Group to the 2 identifiers:
+    3. Add the LoopFollow App Group to the two identifiers:
         * LoopFollow
         * LoopFollow Live Activity Extension
 
@@ -169,17 +169,15 @@ Existing Browser Builders who have not updated:
 !!! important "Updating LoopFollow to version 8.0 and newer"
     This section is for existing builders who need to update from version 6.x or 7.x.
 
-    The addition of the [Apple Watch app](../setup/apple-watch.md) requires 2 new identifiers with the LoopFollow App Group. Your build will fail until you take these one-time steps.
+    The addition of the [Apple Watch app](../setup/apple-watch.md) requires two new identifiers with the LoopFollow App Group. Your build will fail until you take these one-time steps.
 
     If you are updating from an earlier version, **sync your fork** and then:
 
     1. Run the `Add Identifiers` action again
-    2. Add the LoopFollow App Group to the 2 new identifiers, as described in [Add `App Group`](#add-app-group):
+    2. Add the LoopFollow App Group to the two new identifiers, as described in [Add `App Group`](#add-app-group):
         * LoopFollow Watch App
         * LoopFollow Watch Complications
     3. Run the `Build LoopFollow` action
-
-    If you already built a version with LF Hub with *Xcode*, *Xcode* created the identifier for you, as in the screenshots below, and `Add Identifiers` keeps its name. Its name starts with `XC`, see [Previous Xcode Builders](#previous-xcode-builders). You do not need to delete it, but check that it has the LoopFollow App Group.
 
     In the [Identifiers list](https://developer.apple.com/account/resources/identifiers/list), open each watch identifier. Its Bundle ID ends in `.watchkitapp` or `.watchkitapp.widgets`:
 
@@ -193,18 +191,19 @@ Existing Browser Builders who have not updated:
 
     If you changed anything, tap `Continue`, then `Save` and `Confirm`. If you only checked, tap `Cancel`.
 
-    If you already built this version of *LoopFollow* with *Xcode*, *Xcode* created the 2 watch identifiers for you, and `Add Identifiers` keeps their names. Their names start with `XC`, see [Previous Xcode Builders](#previous-xcode-builders). You do not need to delete them, but check that they have the LoopFollow App Group.
+    If you already built this version of *LoopFollow* with *Xcode*, *Xcode* created the two watch identifiers for you, and `Add Identifiers` keeps their names. Their names start with `XC`, see [Previous Xcode Builders](#previous-xcode-builders). You do not need to delete them, but check that they have the LoopFollow App Group.
 
     If you skip these steps, the build log says `The Apple Watch app identifiers are not set up yet` with a link to this section.
 
-### Update for LF Hub
+<a id="update-for-lf-hub"></a>
+### Update to *LoopFollow* v9
 
-!!! important "Building the `dev` branch with LF Hub"
-    This section is for builders of the `dev` branch. The same steps will be needed for the release that brings LF Hub to `main`.
+!!! important "Updating LoopFollow to version 9.0 and newer"
+    This section is for existing builders who need to update from version 8.x or older.
 
-    LF Hub alarms are rung by a new notification service extension, which needs 1 new identifier with the LoopFollow App Group. Your build will fail until you take these one-time steps.
+    [LF Hub](../hub/lf-hub-overview.md) alarms are rung by a new notification service extension, which needs one new identifier with the LoopFollow App Group. Your build will fail until you take these one-time steps.
 
-    Run each action from the branch you build: in the `Run workflow` dropdown, select `dev` under `Use workflow from`.
+    If you are updating from an earlier version, **sync your fork** and then:
 
     1. Run the `Add Identifiers` action again
     2. Add the LoopFollow App Group to the new identifier, as described in [Add `App Group`](#add-app-group):
@@ -224,7 +223,9 @@ Existing Browser Builders who have not updated:
 
     If you changed anything, tap `Continue`, then `Save` and `Confirm`. If you only checked, tap `Cancel`.
 
-    If you skip these steps, the build log says `The LoopFollow Notification Service identifier is not set up yet`.
+    If you already built a version with LF Hub with *Xcode*, *Xcode* created the identifier for you, and `Add Identifiers` keeps its name. Its name starts with `XC`, see [Previous Xcode Builders](#previous-xcode-builders). You do not need to delete it, but check that it has the LoopFollow App Group.
+
+    If you skip these steps, the build log says `The LoopFollow Notification Service identifier is not set up yet` with a link to this section.
 
 The `LoopFollow` *App Group* already exists if you previously built the *LoopFollow* app using *Xcode* with this *Apple Developer ID*. In that case, skip ahead to [Optional: App Group Description Modification](#optional-app-group-description-modification) to update the description.
 
@@ -276,7 +277,7 @@ For each Identifier in the table below, click on the Identifier and then add the
 | --- | --- |
 | <span translate="no">LoopFollow</span> | <span translate="no">com.TEAMID.LoopFollow</span> |
 | <span translate="no">LoopFollow Live Activity Extension</span> | <span translate="no">com.TEAMID.LoopFollow.LoopFollowLAExtension</span> |
-| <span translate="no">LoopFollow Notification Service</span> (`dev`) | <span translate="no">com.TEAMID.LoopFollow.LoopFollowNotificationService</span> |
+| <span translate="no">LoopFollow Notification Service</span> | <span translate="no">com.TEAMID.LoopFollow.LoopFollowNotificationService</span> |
 | <span translate="no">LoopFollow Watch App</span> | <span translate="no">com.TEAMID.LoopFollow.watchkitapp</span> |
 | <span translate="no">LoopFollow Watch Complications</span> | <span translate="no">com.TEAMID.LoopFollow.watchkitapp.widgets</span> |
 
@@ -318,7 +319,7 @@ If you did not need to make changes, the `Save` button will not be active.
 
 The full list of Identifiers should be displayed again.
 
-Repeat until the 4 Identifiers have the `LoopFollow App Group` configured, or 5 Identifiers if you build the `dev` branch.
+Repeat until the 5 Identifiers have the `LoopFollow App Group` configured.
 
 * If you miss an identifier, the `Create Certificates` step will succeed but `Build LoopFollow` will fail.
 
@@ -340,17 +341,22 @@ Refer to the table below to see how the App Group and Identifiers for LoopFollow
 
 | Name (Description) | Bundle ID |
 | --- | --- |
+| ***LoopFollow*** | |
 | <span translate="no">LoopFollow</span> | <span translate="no">com.TEAMID.LoopFollow</span> |
 | <span translate="no">LoopFollow Live Activity Extension</span> | <span translate="no">com.TEAMID.LoopFollow.LoopFollowLAExtension</span> |
-| <span translate="no">LoopFollow Notification Service</span> (`dev`) | <span translate="no">com.TEAMID.LoopFollow.LoopFollowNotificationService</span> |
+| <span translate="no">LoopFollow Notification Service</span> | <span translate="no">com.TEAMID.LoopFollow.LoopFollowNotificationService</span> |
 | <span translate="no">LoopFollow Watch App</span> | <span translate="no">com.TEAMID.LoopFollow.watchkitapp</span> |
 | <span translate="no">LoopFollow Watch Complications</span> | <span translate="no">com.TEAMID.LoopFollow.watchkitapp.widgets</span> |
+| ***LoopFollowSecond*** | |
 | <span translate="no">LoopFollowSecond</span> | <span translate="no">com.TEAMID.LoopFollow.Second</span> |
 | <span translate="no">LoopFollowSecond Live Activity Extension</span> | <span translate="no">com.TEAMID.LoopFollow.Second.LoopFollowLAExtension</span> |
+| <span translate="no">LoopFollowSecond Notification Service</span> | <span translate="no">com.TEAMID.LoopFollow.Second.LoopFollowNotificationService</span> |
 | <span translate="no">LoopFollowSecond Watch App</span> | <span translate="no">com.TEAMID.LoopFollow.Second.watchkitapp</span> |
 | <span translate="no">LoopFollowSecond Watch Complications</span> | <span translate="no">com.TEAMID.LoopFollow.Second.watchkitapp.widgets</span> |
+| ***LoopFollowThird*** | |
 | <span translate="no">LoopFollowThird</span> | <span translate="no">com.TEAMID.LoopFollow.Third</span> |
 | <span translate="no">LoopFollowThird Live Activity Extension</span> | <span translate="no">com.TEAMID.LoopFollow.Third.LoopFollowLAExtension</span> |
+| <span translate="no">LoopFollowThird Notification Service</span> | <span translate="no">com.TEAMID.LoopFollow.Third.LoopFollowNotificationService</span> |
 | <span translate="no">LoopFollowThird Watch App</span> | <span translate="no">com.TEAMID.LoopFollow.Third.watchkitapp</span> |
 | <span translate="no">LoopFollowThird Watch Complications</span> | <span translate="no">com.TEAMID.LoopFollow.Third.watchkitapp.widgets</span> |
 
