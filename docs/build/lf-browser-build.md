@@ -179,6 +179,8 @@ Existing Browser Builders who have not updated:
         * LoopFollow Watch Complications
     3. Run the `Build LoopFollow` action
 
+    If you build LoopFollow_Second or LoopFollow_Third, use that app's App Group and identifier names, such as `LoopFollowSecond App Group` and `LoopFollowSecond Watch App`. See [LoopFollow Second and Third](#loopfollow-second-and-third).
+
     In the [Identifiers list](https://developer.apple.com/account/resources/identifiers/list), open each watch identifier. Its Bundle ID ends in `.watchkitapp` or `.watchkitapp.widgets`:
 
     ![a watch identifier: the Bundle ID ends in .watchkitapp](img/watch-identifier-edit.png){width="700"}
@@ -211,6 +213,8 @@ Existing Browser Builders who have not updated:
     3. Run the `Create Certificates` action
     4. Run the `Build LoopFollow` action
 
+    If you build LoopFollow_Second or LoopFollow_Third, use that app's App Group and identifier names, such as `LoopFollowSecond App Group` and `LoopFollowSecond Notification Service`. See [LoopFollow Second and Third](#loopfollow-second-and-third).
+
     In the [Identifiers list](https://developer.apple.com/account/resources/identifiers/list), open the notification service identifier. Its Bundle ID ends in `.LoopFollowNotificationService`:
 
     ![the notification service identifier: the Bundle ID ends in .LoopFollowNotificationService](img/notification-service-identifier-edit.png){width="700"}
@@ -225,7 +229,7 @@ Existing Browser Builders who have not updated:
 
     If you already built a version with LF Hub with *Xcode*, *Xcode* created the identifier for you, and `Add Identifiers` keeps its name. Its name starts with `XC`, see [Previous Xcode Builders](#previous-xcode-builders). You do not need to delete it, but check that it has the LoopFollow App Group.
 
-    If you skip these steps, the build log says `The LoopFollow Notification Service identifier is not set up yet` with a link to this section.
+    If you skip these steps, the build log says `The LoopFollow Notification Service identifier is not set up yet` with a link to this section. For LoopFollow_Second and LoopFollow_Third, the message names `LoopFollowSecond` or `LoopFollowThird`.
 
 The `LoopFollow` *App Group* already exists if you previously built the *LoopFollow* app using *Xcode* with this *Apple Developer ID*. In that case, skip ahead to [Optional: App Group Description Modification](#optional-app-group-description-modification) to update the description.
 
@@ -359,6 +363,8 @@ Refer to the table below to see how the App Group and Identifiers for LoopFollow
 | <span translate="no">LoopFollowThird Notification Service</span> | <span translate="no">com.TEAMID.LoopFollow.Third.LoopFollowNotificationService</span> |
 | <span translate="no">LoopFollowThird Watch App</span> | <span translate="no">com.TEAMID.LoopFollow.Third.watchkitapp</span> |
 | <span translate="no">LoopFollowThird Watch Complications</span> | <span translate="no">com.TEAMID.LoopFollow.Third.watchkitapp.widgets</span> |
+
+In LoopFollow_Second and LoopFollow_Third, `Add Identifiers` from version 7.0.0 through 9.0.0 gave the identifiers it created the same names as the *LoopFollow* identifiers, such as `LoopFollow Watch App`. Their Bundle IDs are correct. When you run `Add Identifiers` again, it renames each identifier that still has one of those names to the name in the table above. Names that start with `XC` and names you changed yourself stay as they are.
 
 - - -
 
