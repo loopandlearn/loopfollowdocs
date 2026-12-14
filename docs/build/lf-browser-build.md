@@ -147,6 +147,20 @@ Existing Browser Builders who have not updated:
 * since version 6.x or 7.x should skip to [Update to *LoopFollow* v8](#update-to-loopfollow-v8) and then follow [Update to *LoopFollow* v9](#update-to-loopfollow-v9)
 * since version 8.x should skip to [Update to *LoopFollow* v9](#update-to-loopfollow-v9)
 
+<a id="update-from-v6-or-v7"></a>
+!!! tip "Updating from version 6.x or 7.x straight to 9.0"
+    You can do the v8 and v9 steps together. **Sync your fork** and then:
+
+    1. Run the `Add Identifiers` action once: it creates all the identifiers 9.0 needs
+    2. Add the LoopFollow App Group to these three identifiers, as described in [Add `App Group`](#add-app-group):
+        * LoopFollow Watch App (Bundle ID ends in `.watchkitapp`)
+        * LoopFollow Watch Complications (Bundle ID ends in `.watchkitapp.widgets`)
+        * LoopFollow Notification Service (Bundle ID ends in `.LoopFollowNotificationService`)
+    3. Run the `Create Certificates` action
+    4. Run the `Build LoopFollow` action
+
+    The screenshots for each identifier are in [Update to *LoopFollow* v8](#update-to-loopfollow-v8) and [Update to *LoopFollow* v9](#update-to-loopfollow-v9).
+
 ### Update to *LoopFollow* v6
 
 !!! important "Updating LoopFollow to version 6.0 and newer"
