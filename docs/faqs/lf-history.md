@@ -5,7 +5,7 @@
 ### Version 9.0.0
 
 !!! important "Browser Builders: one-time update"
-    LF Hub adds one identifier. Before your first build of v9.0.0, run `Add Identifiers`, add the LoopFollow App Group to the `LoopFollow Notification Service` identifier and run `Create Certificates`, as described in [Update to LoopFollow v9](../build/lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }. Until then, the automatic build fails with `The LoopFollow Notification Service identifier is not set up yet`.
+    LF Hub adds one identifier. Before your first build of v9.0.0, run `Add Identifiers`, add the LoopFollow App Group to the `LoopFollow Notification Service` identifier and run `Create Certificates`, as described in [Update to LoopFollow v9](../build/lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }. Until then, the automatic build fails with `The LoopFollow Notification Service identifier is not set up yet`. For LoopFollow_Second and LoopFollow_Third, the App Group, the identifier and the message use `LoopFollowSecond` or `LoopFollowThird`.
 
 !!! tip ""
     New with *LoopFollow* v9.0.0:
