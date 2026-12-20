@@ -92,4 +92,14 @@ The customization is applied when **building *Loop***, so the person who builds 
 
 * [Remote Window on loopandlearn.org](https://www.loopandlearn.org/loop-features-in-development/#remote-window){: target="_blank" }
 
+#### *Trio* 1.1.0 and newer
+
+*Trio* 1.1.0 and newer has the same check built in, with no customization. It accepts remote commands for up to **12 minutes** after they are sent, and refuses a bolus or carbs on the same rules as above, with the same messages. A command is never changed: it is enacted as sent or rejected.
+
+When the insulin you had not seen was given on the *Trio* phone but has not reached *Nightscout* yet, the message says so:
+
+> Command rejected: 0.4 U of insulin has not been uploaded to Nightscout yet.
+
+Wait until the insulin shows in *LoopFollow*, look at the graph and decide again.
+
 - - -
