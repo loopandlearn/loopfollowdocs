@@ -190,6 +190,27 @@ not_in_nav: |
 # Navigation (Page tree)
 nav:
 - Home: 'index.md'
+- Quick Guides:
+  - 'Overview': 'quick-guide/index.md'
+  - Build:
+    - 'Choose How to Build': 'quick-guide/build.md'
+    - 'Build on a Mac': 'quick-guide/build-mac.md'
+    - 'Update with Browser Build': 'quick-guide/update.md'
+    - 'Update from Version 9': 'quick-guide/update-from-9.md'
+    - 'Update from Version 8': 'quick-guide/update-from-8.md'
+    - 'Update from Version 6 or 7': 'quick-guide/update-from-7.md'
+  - Start:
+    - 'Connect Nightscout': 'quick-guide/nightscout.md'
+    - 'Remote Control': 'quick-guide/remote.md'
+    - 'Background Refresh': 'quick-guide/background.md'
+    - 'Alarms': 'quick-guide/alarms.md'
+    - 'Live Activity': 'quick-guide/live-activity.md'
+    - 'LF Hub': 'quick-guide/hub.md'
+    - 'Second Phone': 'quick-guide/second-phone.md'
+    - 'Apple Watch': 'quick-guide/watch.md'
+  - Troubleshoot:
+    - 'Add the App Group': 'quick-guide/identifiers.md'
+    - 'A Remote Command Failed': 'quick-guide/remote-failed.md'
 - Setup and Features:
   - Setup: 'setup/lf-setup.md'
   - Features: 'setup/lf-features.md'
