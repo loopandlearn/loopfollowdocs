@@ -271,3 +271,21 @@
 .md-typeset .lfab-msg.warn { color: #9a6700; }
 .md-typeset .lfab-box { background: var(--md-code-bg-color); border-radius: 0.2em; padding: 0.75em 1em; margin: 0.75em 0; }
 .md-typeset [hidden] { display: none !important; }
+
+/*
+ * Team ID helper on the "Add the App Group" quick guide (lf-team-id.js)
+ */
+.md-typeset .lftid-btn {
+  margin-left: 0.5em; padding: 0.1em 0.7em; border-radius: 0.2em; cursor: pointer; font: inherit; font-size: 0.85em;
+  border: 1px solid var(--md-primary-fg-color); background: var(--md-primary-fg-color); color: var(--md-primary-bg-color);
+}
+.md-typeset .lftid-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/*
+ * Big choice cards on the "Build LoopFollow" quick guide
+ */
+.md-typeset .lfq-choose.grid.cards > ul > li { text-align: center; padding: 1.2em 1em; display: flex; flex-direction: column; }
+.md-typeset .lfq-choose.grid.cards > ul > li > p:last-child { margin-top: auto; margin-bottom: 0; }
+.md-typeset .lfq-choose.grid.cards > ul > li > p:first-child { font-size: 1.15em; }
+.md-typeset .lfq-choose .md-button { display: block; margin-top: 1em; font-size: 1.05em; padding: 0.8em 1em; }
+.md-typeset .lfq-choose a.md-button[target="_blank"]::after { content: none; }

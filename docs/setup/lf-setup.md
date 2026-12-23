@@ -1,5 +1,8 @@
 ## Initial Configuration
 
+!!! tip "Short version"
+    For a short step-by-step version, see the quick guide [Connect *Nightscout*](../quick-guide/nightscout.md).
+
 The first time you open *LoopFollow*, a short **onboarding guide** walks you through the essentials. It takes about five minutes, and anything you choose can be changed later in Settings. If you are already familiar with *LoopFollow* — for example when setting up a second phone — tap **Skip** at the top of any step to jump straight to the app.
 
 !!! note "Permissions are no longer requested at launch"
@@ -519,6 +522,9 @@ For more information, see [Background Refresh](lf-features.md#background-refresh
 
 ### Import/Export
 
+!!! tip "Short version"
+    For a short step-by-step version, see the quick guide [Second Phone](../quick-guide/second-phone.md).
+
 When setting up LoopFollow for another caregiver that will use some or all of the same configuration settings, you can export or scan a QR code to transfer settings between phones.
 
 * Nightscout Site and token
@@ -593,6 +599,9 @@ A phone that joined *LF Hub* with an invite gets the *Live Activity* and alarms 
 Details about creating APN credentials are found in the [Remote Control Overview](../remote/remote-control-overview.md#apple-push-notifications-system-apns){: target="_blank" }
 
 ### Live Activity
+
+!!! tip "Short version"
+    For a short step-by-step version, see the quick guide [Live Activity](../quick-guide/live-activity.md).
 
 The Live Activity feature for *LoopFollow* has the following requirements or it will not update reliably and should not be used.
 
