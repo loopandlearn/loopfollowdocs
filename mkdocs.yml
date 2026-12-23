@@ -107,6 +107,7 @@ plugins:
         - favicon.ico
         - forge-1.3.1.min.js
         - lf-android-builder.js
+        - lf-team-id.js
         - front.html.j2
         - .keep
         - mathjax.js
@@ -124,6 +125,7 @@ extra_javascript:
   - assets/javascripts/mathjax.js
   - assets/javascripts/mkdocs-exporter.js
   - assets/javascripts/lf-android-builder.js
+  - assets/javascripts/lf-team-id.js
   - https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js
   - https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js
 
