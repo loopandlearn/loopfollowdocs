@@ -1,5 +1,8 @@
 ## Remote Command Errors
 
+!!! tip "Short version"
+    For a short step-by-step version, see the quick guide [A Remote Command Failed](../quick-guide/remote-failed.md).
+
 This page collects the error messages you can meet when sending remote commands from *LoopFollow* to *Loop* or *Trio*, what each one means, and what to do about it.
 
 Errors show up in one of three places:
