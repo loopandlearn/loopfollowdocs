@@ -4,7 +4,7 @@
 
 ### Version 9.1.0
 
-Release date: **TO BE SET**
+Release date: 28 December 2026
 
 !!! tip ""
     New with *LoopFollow* v9.1.0:
