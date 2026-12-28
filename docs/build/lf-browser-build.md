@@ -1,11 +1,36 @@
+## Browser Builds Are Failing Right Now {: #github-mac-shortage }
+
+**New to *LoopFollow*? Do not start with this method right now.** Use [Build with Xcode Cloud](lf-xcode-cloud.md) instead. It is new, but it is much easier to set up, and it does not use *GitHub*'s Macs.
+
+!!! warning "Temporary Notice, December 28, 2026"
+    **What you see**
+
+    The action waits about 15 minutes, then fails with this message: "The job was not acquired by Runner of type hosted even after multiple attempts".
+
+    **What it means**
+
+    *GitHub* had no Mac free for you. This message does not mean there is a problem with your secrets, certificates or fork.
+
+    **What to do**
+
+    * Keep the *LoopFollow* app that is on your phone. Do not delete it.
+    * Do not change or delete your secrets or certificates because of this message.
+    * Check when your app expires: in *LoopFollow*, look under [Build Information](../setup/lf-setup.md#build-information), at the bottom of the Settings screen.
+    * **Best choice: change to [Build with Xcode Cloud](lf-xcode-cloud.md).** Read the whole page before you start.
+    * If you can use an up-to-date Mac, you can [build with the Mac script](build-options.md#build-loopfollow-script-for-mac-xcode) instead. Use the same *Apple Developer* account to keep your settings.
+    * If you want to keep trying with a browser, start well before your app expires. Try again each time it fails. It may take many tries.
+
+    **LoopFollow_Second and LoopFollow_Third**
+
+    The Xcode Cloud guide does not cover them. Use a Mac if you can, or keep trying with a browser.
+
+- - -
+
 ## Overview
 
 **This page is for users who have configured an organization with their build credentials.**
 
 * If you don't know what that means, please review the entire Browser Build section in LoopDocs starting with [Browser Build Overview](https://loopkit.github.io/loopdocs/browser/bb-overview)
-
-!!! tip "Another way to build without a Mac"
-    With *LoopFollow* 9.1 and newer, you can use Apple's build service instead of *GitHub*'s. See [Build with Xcode Cloud](lf-xcode-cloud.md).
 
 ### Multiple Copies of `LoopFollow`
 
