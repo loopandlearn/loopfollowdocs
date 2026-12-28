@@ -2,10 +2,29 @@
 
 ## New Feature Highlights
 
+### Version 9.1.0
+
+Release date: 28 December 2026
+
+!!! tip ""
+    New with *LoopFollow* v9.1.0:
+
+    * [Build with Xcode Cloud](../build/lf-xcode-cloud.md){: target="_blank" }, Apple's build service, as an alternative to the *GitHub* Browser Build. A guide takes you through the setup on your *iPhone*
+    * With [LF Hub](../hub/lf-hub-overview.md){: target="_blank" }, the label above the glucose value shows where the hub got the latest reading, *Dexcom* or *Nightscout*. If your hub's version does not send this yet, the label says LF Hub
+    * `Add Identifiers` names the identifiers for LoopFollow_Second and LoopFollow_Third after the app, so they are easier to tell apart
+    * Fixes:
+        * A wrong clock no longer holds off the Not Looping alarm: `loop` times more than a minute ahead of the current time are ignored
+        * The scheduled basal line is drawn as soon as the graph appears when the app starts; before, it could take several minutes
+        * The alert when a Live Activity starts is silent on iOS 27
+        * A *Dexcom* warning goes away when LF Hub provides the glucose data
+        * When LF Hub renews the Live Activity while *LoopFollow* is not running, the old card no longer stays on the lock screen next to the new one
+        * Statistics shows glucose data for *Nightscout* sites whose readings carry only a date in milliseconds, such as those uploaded by AndroidAPS. The total daily dose is also no longer wrong on such a site when temp basal records are very short
+        * Confirm is shown in blue when you cancel an override (*Loop* and *Trio*) or activate one (*Trio*), so it stands out from Cancel
+
 ### Version 9.0.0
 
 !!! important "Browser Builders: one-time update"
-    LF Hub adds one identifier. Before your first build of v9.0.0, run `Add Identifiers`, add the LoopFollow App Group to the `LoopFollow Notification Service` identifier and run `Create Certificates`, as described in [Update to LoopFollow v9](../build/lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }. Until then, the automatic build fails with `The LoopFollow Notification Service identifier is not set up yet`.
+    LF Hub adds one identifier. Before your first build of v9.0.0, run `Add Identifiers`, add the LoopFollow App Group to the `LoopFollow Notification Service` identifier and run `Create Certificates`, as described in [Update to LoopFollow v9](../build/lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }. Until then, the automatic build fails with `The LoopFollow Notification Service identifier is not set up yet`. For LoopFollow_Second and LoopFollow_Third, the App Group, the identifier and the message use `LoopFollowSecond` or `LoopFollowThird`.
 
 !!! tip ""
     New with *LoopFollow* v9.0.0:
@@ -156,6 +175,7 @@ The feature history is summarized below in reverse chronological order.
 
 | *LoopFollow* Version | Feature Added |
 |:--|:--|
+| 9.1 | [Build with Xcode Cloud](../build/lf-xcode-cloud.md){: target="_blank" } as an alternative to Browser Build |
 | 9.0 | LF Hub - Browser Builders must add the LoopFollow App Group to one new identifier<br>see [Browser Build: Update to LoopFollow v9](../build/lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }; remote create, edit and delete of *Loop* and *Trio* profiles (*Loop* with the Profiles Customization; *Trio* 1.1.0 or newer); insulin activity graph |
 | 8.0 | Apple Watch app with complications and remote commands - Browser Builders must add the LoopFollow App Group to two new identifiers<br>see [Browser Build: Update to LoopFollow v8](../build/lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" }; remote edit or delete of meals and carbs |
 | 7.1 | "This Time" guide lines on previous days; Shortcuts actions for spoken BG; override duration for *Loop* remote overrides |
