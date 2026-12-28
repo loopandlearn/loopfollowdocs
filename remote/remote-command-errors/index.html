@@ -640,6 +640,13 @@
 <ul>
 <li><a href="https://www.loopandlearn.org/loop-features-in-development/#remote-window" target="_blank">Remote Window on loopandlearn.org</a></li>
 </ul>
+<h4 id="trio-110-and-newer"><em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> 1.1.0 and newer<a class="headerlink" href="#trio-110-and-newer" title="Link to this section for reference">¶</a></h4>
+<p><em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> 1.1.0 and newer has the same check built in, with no customization. It accepts remote commands for up to <strong>12 minutes</strong> after they are sent, and refuses a bolus or carbs on the same rules as above, with the same messages. A command is never changed: it is enacted as sent or rejected.</p>
+<p>When the insulin you had not seen was given on the <em><abbr title="an iOS app that implements the OpenAPS (oref) algorithm on an iPhone">Trio</abbr></em> phone but has not reached <em><abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr></em> yet, the message says so:</p>
+<blockquote>
+<p>Command rejected: 0.4 U of insulin has not been uploaded to <abbr title="a personal website used to view your glucose and diabetes management data.">Nightscout</abbr> yet.</p>
+</blockquote>
+<p>Wait until the insulin shows in <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>, look at the graph and decide again.</p>
 <hr/>
 </article>
 </div>
