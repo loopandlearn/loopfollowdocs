@@ -7,7 +7,7 @@
 <meta content="Loop and Learn" name="author"/>
 <link href="https://loopfollowdocs.org/build/lf-browser-build/" rel="canonical"/>
 <link href="../build-options/" rel="prev"/>
-<link href="../../android/lf-android/" rel="next"/>
+<link href="../lf-xcode-cloud/" rel="next"/>
 <link href="../../assets/images/favicon.ico" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
 <title>LoopFollow Browser Build - LoopFollowDocs</title>
@@ -588,6 +588,18 @@
 </ul>
 </nav>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../lf-xcode-cloud/">
+<span class="md-ellipsis">
+    
+  
+    LoopFollow Xcode Cloud
+  
+
+    
+  </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -922,6 +934,10 @@
 <ul>
 <li>If you don't know what that means, please review the entire Browser Build section in LoopDocs starting with <a href="https://loopkit.github.io/loopdocs/browser/bb-overview">Browser Build Overview</a></li>
 </ul>
+<div class="admonition tip">
+<p class="admonition-title">Another way to build without a Mac</p>
+<p>With <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> 9.1 and newer, you can use Apple's build service instead of <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em>'s. See <a href="../lf-xcode-cloud/">Build with <abbr title="program used to build an app">Xcode</abbr> Cloud</a>.</p>
+</div>
 <h3 id="multiple-copies-of-loopfollow">Multiple Copies of <code>LoopFollow</code><a class="headerlink" href="#multiple-copies-of-loopfollow" title="Link to this section for reference">¶</a></h3>
 <p>For the convenience of caregivers who follow more than one person, you can build up to three instances of <code>LoopFollow</code>.</p>
 <h3 id="customize-loopfollow">Customize <code>LoopFollow</code><a class="headerlink" href="#customize-loopfollow" title="Link to this section for reference">¶</a></h3>
@@ -1141,6 +1157,7 @@
 </li>
 <li>Run the <code>Build LoopFollow</code> action</li>
 </ol>
+<p>If you build LoopFollow_Second or LoopFollow_Third, use that app's <abbr title="a unique identifier that Apple users for a given app, yours has your TEAMID embedded in it">App Group</abbr> and identifier names, such as <code>LoopFollowSecond App Group</code> and <code>LoopFollowSecond Watch App</code>. See <a href="#loopfollow-second-and-third"><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> Second and Third</a>.</p>
 <p>In the <a href="https://developer.apple.com/account/resources/identifiers/list"><abbr title="names of modules found on your Apple Developer Identifiers page that are required for GitHub build method">Identifiers</abbr> list</a>, open each watch identifier. Its Bundle ID ends in <code>.watchkitapp</code> or <code>.watchkitapp.widgets</code>:</p>
 <p><img alt="a watch identifier: the Bundle ID ends in .watchkitapp" src="../img/watch-identifier-edit.png" width="700"/></p>
 <p>Scroll down to <code>App Groups</code>. When the box is checked and the notes say <code>Enabled App Groups (1)</code>, tap <code>Edit</code> to check that it is the <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> <abbr title="a unique identifier that Apple users for a given app, yours has your TEAMID embedded in it">App Group</abbr>:</p>
@@ -1166,6 +1183,7 @@
 <li>Run the <code>Create Certificates</code> action</li>
 <li>Run the <code>Build LoopFollow</code> action</li>
 </ol>
+<p>If you build LoopFollow_Second or LoopFollow_Third, use that app's <abbr title="a unique identifier that Apple users for a given app, yours has your TEAMID embedded in it">App Group</abbr> and identifier names, such as <code>LoopFollowSecond App Group</code> and <code>LoopFollowSecond Notification Service</code>. See <a href="#loopfollow-second-and-third"><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> Second and Third</a>.</p>
 <p>In the <a href="https://developer.apple.com/account/resources/identifiers/list"><abbr title="names of modules found on your Apple Developer Identifiers page that are required for GitHub build method">Identifiers</abbr> list</a>, open the notification service identifier. Its Bundle ID ends in <code>.LoopFollowNotificationService</code>:</p>
 <p><img alt="the notification service identifier: the Bundle ID ends in .LoopFollowNotificationService" src="../img/notification-service-identifier-edit.png" width="700"/></p>
 <p>Scroll down to <code>App Groups</code>. When the box is checked and the notes say <code>Enabled App Groups (1)</code>, tap <code>Edit</code> to check that it is the <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> <abbr title="a unique identifier that Apple users for a given app, yours has your TEAMID embedded in it">App Group</abbr>:</p>
@@ -1173,7 +1191,7 @@
 <p><img alt="the LoopFollow App Group selected for the notification service identifier" src="../img/notification-service-identifier-app-group-assignment.png" width="600"/></p>
 <p>If you changed anything, tap <code>Continue</code>, then <code>Save</code> and <code>Confirm</code>. If you only checked, tap <code>Cancel</code>.</p>
 <p>If you already built a version with <abbr title="a service that runs online around the clock, watches one person's glucose data and sends alarms, the badge and the Live Activity to the family's phones">LF Hub</abbr> with <em><abbr title="program used to build an app">Xcode</abbr></em>, <em><abbr title="program used to build an app">Xcode</abbr></em> created the identifier for you, and <code>Add Identifiers</code> keeps its name. Its name starts with <code>XC</code>, see <a href="#previous-xcode-builders">Previous <abbr title="program used to build an app">Xcode</abbr> Builders</a>. You do not need to delete it, but check that it has the <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> <abbr title="a unique identifier that Apple users for a given app, yours has your TEAMID embedded in it">App Group</abbr>.</p>
-<p>If you skip these steps, the build log says <code>The LoopFollow Notification Service identifier is not set up yet</code> with a link to this section.</p>
+<p>If you skip these steps, the build log says <code>The LoopFollow Notification Service identifier is not set up yet</code> with a link to this section. For LoopFollow_Second and LoopFollow_Third, the message names <code>LoopFollowSecond</code> or <code>LoopFollowThird</code>.</p>
 </div>
 <p>The <code>LoopFollow</code> <em><abbr title="a unique identifier that Apple users for a given app, yours has your TEAMID embedded in it">App Group</abbr></em> already exists if you previously built the <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> app using <em><abbr title="program used to build an app">Xcode</abbr></em> with this <em>Apple Developer ID</em>. In that case, skip ahead to <a href="#optional-app-group-description-modification">Optional: <abbr title="a unique identifier that Apple users for a given app, yours has your TEAMID embedded in it">App Group</abbr> Description Modification</a> to update the description.</p>
 <h2 id="create-the-loopfollow-group">Create the <abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr> Group<a class="headerlink" href="#create-the-loopfollow-group" title="Link to this section for reference">¶</a></h2>
@@ -1438,6 +1456,7 @@ Refer to the table below to see how the <abbr title="a unique identifier that Ap
 </tr>
 </tbody>
 </table>
+<p>In LoopFollow_Second and LoopFollow_Third, <code>Add Identifiers</code> from version 7.0.0 through 9.0.0 gave the identifiers it created the same names as the <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> identifiers, such as <code>LoopFollow Watch App</code>. Their Bundle IDs are correct. When you run <code>Add Identifiers</code> again, it renames each identifier that still has one of those names to the name in the table above. Names that start with <code>XC</code> and names you changed yourself stay as they are.</p>
 <hr/>
 <h2 id="create-app-in-app-store-connect">Create App in App Store Connect<a class="headerlink" href="#create-app-in-app-store-connect" title="Link to this section for reference">¶</a></h2>
 <p>You must create an App in App Store Connect if you don't already have one.</p>
@@ -1566,13 +1585,13 @@ Refer to the table below to see how the <abbr title="a unique identifier that Ap
               </div>
 </div>
 </a>
-<a aria-label="Next: LoopFollow for Android" class="md-footer__link md-footer__link--next" href="../../android/lf-android/">
+<a aria-label="Next: LoopFollow Xcode Cloud" class="md-footer__link md-footer__link--next" href="../lf-xcode-cloud/">
 <div class="md-footer__title">
 <span class="md-footer__direction">
                 Next
               </span>
 <div class="md-ellipsis">
-                LoopFollow for Android
+                LoopFollow Xcode Cloud
               </div>
 </div>
 <div class="md-footer__button md-icon">
