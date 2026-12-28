@@ -6,8 +6,8 @@
 <meta content="Documentation of LoopFollow, a companion for Loop and Trio AID systems for iOS." name="description"/>
 <meta content="Loop and Learn" name="author"/>
 <link href="https://loopfollowdocs.org/build/lf-browser-build/" rel="canonical"/>
-<link href="../build-options/" rel="prev"/>
-<link href="../lf-xcode-cloud/" rel="next"/>
+<link href="../lf-xcode-cloud/" rel="prev"/>
+<link href="../../android/lf-android/" rel="next"/>
 <link href="../../assets/images/favicon.ico" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
 <title>LoopFollow Browser Build - LoopFollowDocs</title>
@@ -25,7 +25,7 @@
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#overview">
+<a class="md-skip" href="#github-mac-shortage">
           Skip to content
         </a>
 </div>
@@ -320,6 +320,18 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../lf-xcode-cloud/">
+<span class="md-ellipsis">
+    
+  
+    LoopFollow Xcode Cloud
+  
+
+    
+  </span>
+</a>
+</li>
 <li class="md-nav__item md-nav__item--active">
 <input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
 <label class="md-nav__link md-nav__link--active" for="__toc">
@@ -349,6 +361,15 @@
       On this Page
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#github-mac-shortage">
+<span class="md-ellipsis">
+      
+        Browser Builds Are Failing Right Now
+      
+    </span>
+</a>
+</li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#overview">
 <span class="md-ellipsis">
@@ -588,18 +609,6 @@
 </ul>
 </nav>
 </li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../lf-xcode-cloud/">
-<span class="md-ellipsis">
-    
-  
-    LoopFollow Xcode Cloud
-  
-
-    
-  </span>
-</a>
-</li>
 </ul>
 </nav>
 </li>
@@ -682,6 +691,15 @@
       On this Page
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#github-mac-shortage">
+<span class="md-ellipsis">
+      
+        Browser Builds Are Failing Right Now
+      
+    </span>
+</a>
+</li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#overview">
 <span class="md-ellipsis">
@@ -929,15 +947,32 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1>LoopFollow Browser Build</h1>
+<h2 id="github-mac-shortage">Browser Builds Are Failing Right Now<a class="headerlink" href="#github-mac-shortage" title="Link to this section for reference">¶</a></h2>
+<p><strong>New to <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>? Do not start with this method right now.</strong> Use <a href="../lf-xcode-cloud/">Build with <abbr title="program used to build an app">Xcode</abbr> Cloud</a> instead. It is new, but it is much easier to set up, and it does not use <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em>'s Macs.</p>
+<div class="admonition warning">
+<p class="admonition-title">Temporary Notice, December 28, 2026</p>
+<p><strong>What you see</strong></p>
+<p>The action waits about 15 minutes, then fails with this message: "The job was not acquired by Runner of type hosted even after multiple attempts".</p>
+<p><strong>What it means</strong></p>
+<p><em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em> had no Mac free for you. This message does not mean there is a problem with your secrets, certificates or <abbr title="a copy of code in a github repository other than the original">fork</abbr>.</p>
+<p><strong>What to do</strong></p>
+<ul>
+<li>Keep the <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> app that is on your phone. Do not delete it.</li>
+<li>Do not change or delete your secrets or certificates because of this message.</li>
+<li>Check when your app expires: in <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em>, look under <a href="../../setup/lf-setup/#build-information">Build Information</a>, at the bottom of the Settings screen.</li>
+<li><strong>Best choice: change to <a href="../lf-xcode-cloud/">Build with <abbr title="program used to build an app">Xcode</abbr> Cloud</a>.</strong> Read the whole page before you start.</li>
+<li>If you can use an up-to-date Mac, you can <a href="../build-options/#build-loopfollow-script-for-mac-xcode">build with the Mac script</a> instead. Use the same <em>Apple Developer</em> account to keep your settings.</li>
+<li>If you want to keep trying with a browser, start well before your app expires. Try again each time it fails. It may take many tries.</li>
+</ul>
+<p><strong>LoopFollow_Second and LoopFollow_Third</strong></p>
+<p>The <abbr title="program used to build an app">Xcode</abbr> Cloud guide does not cover them. Use a Mac if you can, or keep trying with a browser.</p>
+</div>
+<hr/>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Link to this section for reference">¶</a></h2>
 <p><strong>This page is for users who have configured an organization with their build credentials.</strong></p>
 <ul>
 <li>If you don't know what that means, please review the entire Browser Build section in LoopDocs starting with <a href="https://loopkit.github.io/loopdocs/browser/bb-overview">Browser Build Overview</a></li>
 </ul>
-<div class="admonition tip">
-<p class="admonition-title">Another way to build without a Mac</p>
-<p>With <em><abbr title="LoopFollow combines custom alerts and display from many open-source apps such as Loop, Trio and Nightscout">LoopFollow</abbr></em> 9.1 and newer, you can use Apple's build service instead of <em><abbr title="an online service for storing repositories, accessible from a browser">GitHub</abbr></em>'s. See <a href="../lf-xcode-cloud/">Build with <abbr title="program used to build an app">Xcode</abbr> Cloud</a>.</p>
-</div>
 <h3 id="multiple-copies-of-loopfollow">Multiple Copies of <code>LoopFollow</code><a class="headerlink" href="#multiple-copies-of-loopfollow" title="Link to this section for reference">¶</a></h3>
 <p>For the convenience of caregivers who follow more than one person, you can build up to three instances of <code>LoopFollow</code>.</p>
 <h3 id="customize-loopfollow">Customize <code>LoopFollow</code><a class="headerlink" href="#customize-loopfollow" title="Link to this section for reference">¶</a></h3>
@@ -1572,7 +1607,7 @@ Refer to the table below to see how the <abbr title="a unique identifier that Ap
 </main>
 <footer class="md-footer">
 <nav aria-label="Footer" class="md-footer__inner md-grid">
-<a aria-label="Previous: LoopFollow Build" class="md-footer__link md-footer__link--prev" href="../build-options/">
+<a aria-label="Previous: LoopFollow Xcode Cloud" class="md-footer__link md-footer__link--prev" href="../lf-xcode-cloud/">
 <div class="md-footer__button md-icon">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
 </div>
@@ -1581,17 +1616,17 @@ Refer to the table below to see how the <abbr title="a unique identifier that Ap
                 Previous
               </span>
 <div class="md-ellipsis">
-                LoopFollow Build
+                LoopFollow Xcode Cloud
               </div>
 </div>
 </a>
-<a aria-label="Next: LoopFollow Xcode Cloud" class="md-footer__link md-footer__link--next" href="../lf-xcode-cloud/">
+<a aria-label="Next: LoopFollow for Android" class="md-footer__link md-footer__link--next" href="../../android/lf-android/">
 <div class="md-footer__title">
 <span class="md-footer__direction">
                 Next
               </span>
 <div class="md-ellipsis">
-                LoopFollow Xcode Cloud
+                LoopFollow for Android
               </div>
 </div>
 <div class="md-footer__button md-icon">
