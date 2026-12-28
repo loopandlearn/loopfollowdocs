@@ -201,6 +201,7 @@ nav:
 - Build:
   - 'LoopFollow Build': 'build/build-options.md'
   - 'LoopFollow Browser Build': 'build/lf-browser-build.md'
+  - 'LoopFollow Xcode Cloud': 'build/lf-xcode-cloud.md'
 - Android:
   - 'LoopFollow for Android': 'android/lf-android.md'
 - Privacy:

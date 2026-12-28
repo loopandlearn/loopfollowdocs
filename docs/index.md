@@ -30,7 +30,7 @@ The toolbar at the bottom of the Home and Menu screens has 4 user-configurable i
 
 #### New Features
 
-The released version of *LoopFollow* is 9.0.0 and is built with the `main` branch.
+The released version of *LoopFollow* is 9.1.0 and is built with the `main` branch.
 
 See [New Feature Highlights](faqs/lf-history.md#new-feature-highlights){: target="_blank" }
 
@@ -44,7 +44,7 @@ The *LoopFollow* app will run on any iPhone or iPad that supports iOS 18 or newe
 
 ## Build Options
 
-*LoopFollow* can be built with a [Browser on any computer](build/build-options.md#building-options){: target="_blank" } or using [Xcode on a Mac](build/build-options.md#build-loopfollow-script-for-mac-xcode){: target="_blank" }.
+*LoopFollow* can be built with a [Browser on any computer](build/build-options.md#building-options){: target="_blank" }, with [Xcode Cloud from an *iPhone*](build/lf-xcode-cloud.md){: target="_blank" } or using [Xcode on a Mac](build/build-options.md#build-loopfollow-script-for-mac-xcode){: target="_blank" }.
 
 ### Community Support and Build Help
 

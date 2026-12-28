@@ -1,12 +1,13 @@
 ## Building Options
 
-*LoopFollow* can be built using either the Browser Build or the Mac-Xcode Build method.  A paid Apple Developer account is required to use the Browser Build method.  Regardless of how you build, you can customize your *LoopFollow* app’s name.
+*LoopFollow* can be built using the Browser Build, Xcode Cloud or Mac-Xcode Build method.  A paid Apple Developer account is required to use Browser Build or Xcode Cloud.  Regardless of how you build, you can customize your *LoopFollow* app’s name.
 
 * Browser Build: 
     * If you have never built, see [*LoopFollow* Browser Build](lf-browser-build.md)
     * If you are updating from v8.x, you need to follow the one-time steps to [Update to *LoopFollow* v9](lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
         * If you are updating from v6.x or v7.x, you need to follow the one-time steps to [Update to *LoopFollow* v8](lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" } and [Update to *LoopFollow* v9](lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
         * If you are updating from v5.x or older, you must follow the one-time steps to [Update to *LoopFollow* v6](lf-browser-build.md#update-to-loopfollow-v6){: target="_blank" }, [Update to *LoopFollow* v8](lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" } and [Update to *LoopFollow* v9](lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
+* Xcode Cloud: [Build with Xcode Cloud](lf-xcode-cloud.md), Apple's build service, set up from your *iPhone* (*LoopFollow* 9.1 and newer)
 * Mac-Xcode: [Build *LoopFollow* Script for Mac-Xcode](#build-loopfollow-script-for-mac-xcode)
 
 ### Build *LoopFollow* Script for Mac-Xcode
@@ -51,7 +52,7 @@ You can run *LoopFollow* on your Mac if you choose.
 
 ### Run *LoopFollow* on Mac using TestFlight
 
-If you used the Browser Build method, follow these instructions to run *LoopFollow* on your Mac computer using TestFlight. (You can also use an iPad.)
+If you used the Browser Build or Xcode Cloud method, follow these instructions to run *LoopFollow* on your Mac computer using TestFlight. (You can also use an iPad.)
 
 * You need to install the TestFlight app on your computer
 * The TestFlight app on the Mac shows the same set of builds and uses the same installation procedure as shown in LoopDocs for installing apps on a phone from TestFlight

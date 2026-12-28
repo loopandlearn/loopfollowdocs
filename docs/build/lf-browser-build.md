@@ -4,6 +4,9 @@
 
 * If you don't know what that means, please review the entire Browser Build section in LoopDocs starting with [Browser Build Overview](https://loopkit.github.io/loopdocs/browser/bb-overview)
 
+!!! tip "Another way to build without a Mac"
+    With *LoopFollow* 9.1 and newer, you can use Apple's build service instead of *GitHub*'s. See [Build with Xcode Cloud](lf-xcode-cloud.md).
+
 ### Multiple Copies of `LoopFollow`
 
 For the convenience of caregivers who follow more than one person, you can build up to three instances of `LoopFollow`.
