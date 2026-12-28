@@ -19,6 +19,10 @@ Many loopers use *LoopFollow* for themselves because of the flexible (and loud) 
 * Works with your Apple Watch
 * Runs on an iPhone, iPad or a Mac computer
 
+#### Quick Guides
+
+New to *LoopFollow*, or looking for one task? The [Quick Guides](quick-guide/index.md) are short step-by-step versions of the most common tasks. Each one links to the full documentation.
+
 #### Home
 
 An example of the Home screen for *LoopFollow* v5.0 and newer is shown in the graphic below:

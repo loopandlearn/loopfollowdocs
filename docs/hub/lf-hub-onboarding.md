@@ -1,5 +1,8 @@
 ## Set Up and Invite
 
+!!! tip "Short version"
+    For a short step-by-step version, see the quick guide [LF Hub](../quick-guide/hub.md).
+
 This page shows every step, from the first phone to the rest of the family. The screenshots follow a made-up person, *Alex*, from a parent's phone and a grandparent's phone.
 
 You need a running hub (see [Get a Hub](lf-hub-get.md)) and, on every phone, *LoopFollow* with *LF Hub* on *iOS* 26 or newer.

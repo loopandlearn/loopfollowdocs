@@ -1,5 +1,8 @@
 ## Remote Control Overview
 
+!!! tip "Short version"
+    For a short step-by-step version, see the quick guide [Remote Control](../quick-guide/remote.md).
+
 *LoopFollow* remote commands are sent directly using the [Apple Push Notification System (APNS)](#apple-push-notifications-system-apns) for all Open-Source Automated Insulin Delivery systems that support this feature.
 
 * *Trio* and *Loop* accept a direct APNS message sent from *LoopFollow*

@@ -1,5 +1,8 @@
 ## Apple Watch
 
+!!! tip "Short version"
+    For a short step-by-step version, see the quick guide [Apple Watch](../quick-guide/watch.md).
+
 *LoopFollow* includes an *Apple Watch* app. It shows the same glucose information as the *LoopFollow* app on your *iPhone*, adds glucose to your watch face, and can send [remote commands](../remote/remote-control-overview.md) to *Loop* or *Trio*.
 
 Normally the watch gets everything from *LoopFollow* on the paired *iPhone*. When the *iPhone* is switched off or out of reach, the watch keeps working on its own over Wi-Fi or cellular, see [Without the iPhone](#without-the-iphone).

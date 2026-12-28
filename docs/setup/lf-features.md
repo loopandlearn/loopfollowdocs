@@ -24,6 +24,9 @@ When *LoopFollow* has trouble reaching your data source or keeping itself awake 
 
 ## Alarms
 
+!!! tip "Short version"
+    For a short step-by-step version, see the quick guide [Alarms](../quick-guide/alarms.md).
+
 When you select the Alarms Feature, the initial screen will be blank. By tapping on the plus sign upper right, you can add as many alarms as desired. There is quick access to the overall [Alarm Settings](lf-setup.md#alarms) by tapping the gear icon on this screen.
 
 Both the alarms list and the **Add Alarm** sheet have a search field. On the alarms list, type to filter your configured alarms by name or alarm type. In the **Add Alarm** sheet, type to filter the available alarm types by name, description, or group — non-matching groups are hidden. When nothing matches, a **No Results** message is shown.
@@ -208,6 +211,9 @@ The Statistics screen displays a variety of plots and values. This requires an a
 - - -
 
 ## Background Refresh
+
+!!! tip "Short version"
+    For a short step-by-step version, see the quick guide [Background Refresh](../quick-guide/background.md).
 
 *LoopFollow* has traditionally provided an option to play a silent audio as a trick to allow it to wake up when in the background or when the phone is locked. This has several drawbacks including battery drain and limited reliability.
 

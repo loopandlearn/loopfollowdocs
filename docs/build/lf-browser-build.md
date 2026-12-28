@@ -180,6 +180,9 @@ Existing Browser Builders who have not updated:
 <a id="update-for-the-apple-watch-app"></a>
 ### Update to *LoopFollow* v8
 
+!!! tip "Short version"
+    For a short step-by-step version, see the quick guide [Update from Version 6 or 7](../quick-guide/update-from-7.md).
+
 !!! important "Updating LoopFollow to version 8.0 and newer"
     This section is for existing builders who need to update from version 6.x or 7.x.
 
@@ -211,6 +214,9 @@ Existing Browser Builders who have not updated:
 
 <a id="update-for-lf-hub"></a>
 ### Update to *LoopFollow* v9
+
+!!! tip "Short version"
+    For a short step-by-step version, see the quick guide [Update with Browser Build](../quick-guide/update.md).
 
 !!! important "Updating LoopFollow to version 9.0 and newer"
     This section is for existing builders who need to update from version 8.x or older.
@@ -280,6 +286,9 @@ If you get an error saying `An Application Group with Identifier 'group.com.TEAM
     | LoopFollow App Group | group com TEAMID LoopFollow| group.com.TEAMID.LoopFollow |
 
 ## Add `App Group`
+
+!!! tip "Short version"
+    For a short step-by-step version, see the quick guide [Add the App Group](../quick-guide/identifiers.md).
 
 You will need to add the `LoopFollow App Group` to the App Group capability for each Identifier.
 

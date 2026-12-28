@@ -1,5 +1,8 @@
 ## Building Options
 
+!!! tip "Short version"
+    For a short step-by-step version, see the quick guide [Build *LoopFollow*](../quick-guide/build.md).
+
 *LoopFollow* can be built using either the Browser Build or the Mac-Xcode Build method.  A paid Apple Developer account is required to use the Browser Build method.  Regardless of how you build, you can customize your *LoopFollow* app’s name.
 
 * Browser Build: 
@@ -10,6 +13,9 @@
 * Mac-Xcode: [Build *LoopFollow* Script for Mac-Xcode](#build-loopfollow-script-for-mac-xcode)
 
 ### Build *LoopFollow* Script for Mac-Xcode
+
+!!! tip "Short version"
+    For a short step-by-step version, see the quick guide [Build on a Mac](../quick-guide/build-mac.md).
 
 Carefully read the information in the terminal before making any choices.
 
