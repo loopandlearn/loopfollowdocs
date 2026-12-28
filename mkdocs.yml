@@ -200,8 +200,8 @@ nav:
   - 'Remote Command Errors': 'remote/remote-command-errors.md'
 - Build:
   - 'LoopFollow Build': 'build/build-options.md'
-  - 'LoopFollow Browser Build': 'build/lf-browser-build.md'
   - 'LoopFollow Xcode Cloud': 'build/lf-xcode-cloud.md'
+  - 'LoopFollow Browser Build': 'build/lf-browser-build.md'
 - Android:
   - 'LoopFollow for Android': 'android/lf-android.md'
 - Privacy:

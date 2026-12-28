@@ -44,7 +44,13 @@ The *LoopFollow* app will run on any iPhone or iPad that supports iOS 18 or newe
 
 ## Build Options
 
-*LoopFollow* can be built with a [Browser on any computer](build/build-options.md#building-options){: target="_blank" }, with [Xcode Cloud from an *iPhone*](build/lf-xcode-cloud.md){: target="_blank" } or using [Xcode on a Mac](build/build-options.md#build-loopfollow-script-for-mac-xcode){: target="_blank" }.
+Right now, start with Xcode Cloud. See [Building Options](build/build-options.md#building-options){: target="_blank" } to compare the methods.
+
+1. [Xcode Cloud](build/lf-xcode-cloud.md){: target="_blank" }, set up from your *iPhone*: new, and the best choice for most people right now
+1. [Xcode on a Mac](build/build-options.md#build-loopfollow-script-for-mac-xcode){: target="_blank" }: a good choice if you have an up-to-date Mac
+1. [Browser Build](build/lf-browser-build.md){: target="_blank" }: most builds fail right now, because *GitHub* is short of Macs
+
+If your method works for you, you do not need to change.
 
 ### Community Support and Build Help
 

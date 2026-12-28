@@ -1,14 +1,58 @@
 ## Building Options
 
-*LoopFollow* can be built using the Browser Build, Xcode Cloud or Mac-Xcode Build method.  A paid Apple Developer account is required to use Browser Build or Xcode Cloud.  Regardless of how you build, you can customize your *LoopFollow* app’s name.
+You build *LoopFollow* yourself. There are three ways to do it. **Right now, start with [Xcode Cloud](#xcode-cloud).** It is new, but it is much easier to set up than Browser Build, and it works while *GitHub* is short of Macs.
 
-* Browser Build: 
-    * If you have never built, see [*LoopFollow* Browser Build](lf-browser-build.md)
-    * If you are updating from v8.x, you need to follow the one-time steps to [Update to *LoopFollow* v9](lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
-        * If you are updating from v6.x or v7.x, you need to follow the one-time steps to [Update to *LoopFollow* v8](lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" } and [Update to *LoopFollow* v9](lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
-        * If you are updating from v5.x or older, you must follow the one-time steps to [Update to *LoopFollow* v6](lf-browser-build.md#update-to-loopfollow-v6){: target="_blank" }, [Update to *LoopFollow* v8](lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" } and [Update to *LoopFollow* v9](lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
-* Xcode Cloud: [Build with Xcode Cloud](lf-xcode-cloud.md), Apple's build service, set up from your *iPhone* (*LoopFollow* 9.1 and newer)
-* Mac-Xcode: [Build *LoopFollow* Script for Mac-Xcode](#build-loopfollow-script-for-mac-xcode)
+You get the same *LoopFollow* app with every method, and you can change to another method later. If you use the same *Apple Developer* account and install over the app on your phone, your settings are kept.
+
+### Which One Is for Me?
+
+1. **Most people: [Xcode Cloud](#xcode-cloud).** You need an *iPhone*, a paid *Apple Developer* account and a free *GitHub* account. You do not need a Mac
+1. **You have an up-to-date Mac: [Mac-Xcode](#build-loopfollow-script-for-mac-xcode)** is also a good choice. The app lasts a year instead of 90 days
+1. **Not for a new setup right now: [Browser Build](#browser-build).** Most of these builds fail, because *GitHub* does not have enough Macs
+
+If you already use *LoopFollow* and your method works for you, you do not need to change.
+
+!!! info "Do you use LoopFollow_Second or LoopFollow_Third?"
+    The Xcode Cloud guide does not cover them. Use a Mac if you can. If not, use Browser Build and be patient: it may take many tries.
+
+### Compare the Methods
+
+| | Xcode Cloud | Mac-Xcode | Browser Build |
+|:--|:--|:--|:--|
+| **Status** | New, still in testing | Works | Most builds fail right now |
+| **What you need** | An *iPhone* | A Mac with recent *macOS* and *Xcode* | Any computer or tablet |
+| ***Apple Developer* account** | Paid | Paid | Paid |
+| ***GitHub* account** | Yes | No | Yes |
+| **First setup** | One guide, on your *iPhone* | Install *Xcode*, then run a script | Many steps |
+| **Where the app is built** | On a Mac at Apple | On your Mac | On a Mac at *GitHub* |
+| **The app expires after** | 90 days | 1 year (90 days if you install with *TestFlight*) | 90 days |
+| **New versions** | You sync your fork and start a build | You run the script again | Automatic, when the build works |
+| **LoopFollow_Second and LoopFollow_Third** | No | Yes | Yes |
+
+Whichever method you use, you can customize your *LoopFollow* app’s name.
+
+- - -
+
+## Xcode Cloud
+
+Apple builds the app from your copy of *LoopFollow* at *GitHub* and sends it to *TestFlight*.
+
+!!! warning "This Method Is New"
+    Only a few people have used it so far, and the steps may change. Know this before you start:
+
+    * The app expires after 90 days, so set a reminder to build every month
+    * No build starts by itself
+    * You need *LoopFollow* 9.1.0 or newer
+
+**Start here:** [Build with Xcode Cloud](lf-xcode-cloud.md)
+
+- - -
+
+## Mac-Xcode
+
+You use a script and Apple's free *Xcode* app on your own Mac. The shortage at *GitHub* does not affect you.
+
+* You must keep *macOS* and *Xcode* up to date, so an older Mac may not work
 
 ### Build *LoopFollow* Script for Mac-Xcode
 
@@ -39,6 +83,25 @@ You are prompted to enter a custom name if you want or you can continue using th
 * Each time you download using the script, the name you selected the first time is remembered, but editing instructions are provided
 
 To test a specific feature that is only found in the dev branch, choose option 4. This is not typical, and only builds to the app associated with Looper #1
+
+- - -
+
+## Browser Build
+
+You use a web browser to start the build at *GitHub*. The app comes to your phone with *TestFlight*.
+
+!!! warning "Most Builds Fail Right Now"
+    *GitHub* does not have enough Macs. This is temporary. We do not suggest that you set up this method now. See [Browser Builds Are Failing Right Now](lf-browser-build.md#github-mac-shortage).
+
+**More about this method:** [*LoopFollow* Browser Build](lf-browser-build.md)
+
+If you use Browser Build and update from an older version, there are one-time steps:
+
+* If you are updating from v8.x, you need to follow the one-time steps to [Update to *LoopFollow* v9](lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
+* If you are updating from v6.x or v7.x, you need to follow the one-time steps to [Update to *LoopFollow* v8](lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" } and [Update to *LoopFollow* v9](lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
+* If you are updating from v5.x or older, you must follow the one-time steps to [Update to *LoopFollow* v6](lf-browser-build.md#update-to-loopfollow-v6){: target="_blank" }, [Update to *LoopFollow* v8](lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" } and [Update to *LoopFollow* v9](lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }
+
+If you change to Xcode Cloud, you do not need these steps for *LoopFollow*: the guide adds what is missing.
 
 - - -
 

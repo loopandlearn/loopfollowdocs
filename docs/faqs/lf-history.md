@@ -9,7 +9,7 @@ Release date: 28 December 2026
 !!! tip ""
     New with *LoopFollow* v9.1.0:
 
-    * [Build with Xcode Cloud](../build/lf-xcode-cloud.md){: target="_blank" }, Apple's build service, as an alternative to the *GitHub* Browser Build. A guide takes you through the setup on your *iPhone*
+    * [Build with Xcode Cloud](../build/lf-xcode-cloud.md){: target="_blank" }, Apple's build service. It is new, and suggested first while *GitHub* is short of Macs. A guide takes you through the setup on your *iPhone*
     * With [LF Hub](../hub/lf-hub-overview.md){: target="_blank" }, the label above the glucose value shows where the hub got the latest reading, *Dexcom* or *Nightscout*. If your hub's version does not send this yet, the label says LF Hub
     * `Add Identifiers` names the identifiers for LoopFollow_Second and LoopFollow_Third after the app, so they are easier to tell apart
     * Fixes:
@@ -175,7 +175,7 @@ The feature history is summarized below in reverse chronological order.
 
 | *LoopFollow* Version | Feature Added |
 |:--|:--|
-| 9.1 | [Build with Xcode Cloud](../build/lf-xcode-cloud.md){: target="_blank" } as an alternative to Browser Build |
+| 9.1 | [Build with Xcode Cloud](../build/lf-xcode-cloud.md){: target="_blank" }, suggested first while *GitHub* is short of Macs |
 | 9.0 | LF Hub - Browser Builders must add the LoopFollow App Group to one new identifier<br>see [Browser Build: Update to LoopFollow v9](../build/lf-browser-build.md#update-to-loopfollow-v9){: target="_blank" }; remote create, edit and delete of *Loop* and *Trio* profiles (*Loop* with the Profiles Customization; *Trio* 1.1.0 or newer); insulin activity graph |
 | 8.0 | Apple Watch app with complications and remote commands - Browser Builders must add the LoopFollow App Group to two new identifiers<br>see [Browser Build: Update to LoopFollow v8](../build/lf-browser-build.md#update-to-loopfollow-v8){: target="_blank" }; remote edit or delete of meals and carbs |
 | 7.1 | "This Time" guide lines on previous days; Shortcuts actions for spoken BG; override duration for *Loop* remote overrides |
