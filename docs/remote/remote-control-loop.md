@@ -419,10 +419,19 @@ The graphic below shows a properly configured *LoopFollow* when *Loop* was insta
 
 ## Troubleshooting
 
+* [Commands are sent but nothing happens](#commands-are-sent-but-nothing-happens)
 * [Loop Remote Control is not available or stopped working](#loop-remote-control-is-not-available-or-stopped-working)
 * [Run Diagnostics](#run-diagnostics)
 * [Common send errors](#common-send-errors)
 * [Remote Command Errors](remote-command-errors.md){: target="_blank" } for messages returned by the *Loop* phone after the command was sent
+
+### Commands Are Sent but Nothing Happens
+
+If *LoopFollow* reports that the command was sent, but nothing shows up in *Loop* or *Nightscout* and no error comes back, check that notifications are allowed for *Loop*.
+
+On the *Loop* phone, go to *iOS* Settings > Apps > Loop > Notifications and make sure **Allow Notifications** is on. Remote commands arrive as push notifications, so *Loop* may never receive them when notifications are off.
+
+Before you send a command again, check in *Loop* or *Nightscout* that the first one was not carried out.
 
 ### Loop Remote Control is not available or stopped working
 
