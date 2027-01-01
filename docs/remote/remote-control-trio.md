@@ -351,9 +351,18 @@ If you took those steps and still have missing rows, return to [Configure *LoopF
 
 This section covers known troubleshooting issues:
 
+* Commands are sent but nothing happens: [Check notifications](#commands-are-sent-but-nothing-happens)
 * *Nightscout* not displaying *Trio* data: [Configure Nightscout for Trio (OpenAPS)](#configure-nightscout-for-trio-openaps)
 * Was able to select *Trio* Remote Control in *LoopFollow* but it is no longer working: [Stop *Nightscout* access from other apps](#stop-nightscout-uploads-from-other-apps)
 * Cannot select *Trio* Remote Control in *LoopFollow*: [Update Profile](#update-profile)
+
+### Commands Are Sent but Nothing Happens
+
+If *LoopFollow* reports that the command was sent, but nothing shows up in *Trio* or *Nightscout* and no error comes back, check that notifications are allowed for *Trio*.
+
+On the *Trio* phone, go to *iOS* Settings > Apps > Trio > Notifications and make sure **Allow Notifications** is on. Remote commands arrive as push notifications, so *Trio* may never receive them when notifications are off.
+
+Before you send a command again, check in *Trio* or *Nightscout* that the first one was not carried out.
 
 ### Configure Nightscout for Trio (OpenAPS)
 
